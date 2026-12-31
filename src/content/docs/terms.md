@@ -19,7 +19,7 @@ Further details are in the [legal notice](/impressum/).
 
 Aperio is free and open-source software. Its source code is licensed under the
 MIT licence or the Apache License 2.0, at your choice, as stated in the
-[project repository](https://github.com/Timtam/aperio). Those licences govern
+[project repository](https://github.com/aperio-cal/aperio). Those licences govern
 the source code and builds you make from it; these terms do not restrict them.
 
 Aperio is provided **free of charge**. There is no entitlement to particular

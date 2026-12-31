@@ -63,5 +63,5 @@ moving the focus, for example:
 ## Feedback
 
 If you find a place that doesn't work well with your screen reader, we'd love
-a note on the [project on GitHub](https://github.com/Timtam/aperio).
+a note on the [project on GitHub](https://github.com/aperio-cal/aperio).
 Accessibility is a central goal of Aperio.

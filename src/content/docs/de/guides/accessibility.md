@@ -67,5 +67,5 @@ sich der Fokus bewegt, zum Beispiel:
 
 Findest du eine Stelle, die sich mit deinem Screenreader nicht gut bedienen
 lässt, freuen wir uns über einen Hinweis im
-[Projekt auf GitHub](https://github.com/Timtam/aperio). Barrierefreiheit ist
+[Projekt auf GitHub](https://github.com/aperio-cal/aperio). Barrierefreiheit ist
 ein zentrales Ziel von Aperio.

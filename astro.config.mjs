@@ -135,7 +135,7 @@ export default defineConfig({
         {
           icon: 'github',
           label: 'GitHub',
-          href: 'https://github.com/Timtam/aperio',
+          href: 'https://github.com/aperio-cal/aperio',
         },
       ],
       editLink: {
