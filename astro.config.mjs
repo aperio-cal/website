@@ -3,18 +3,17 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 // Deploy target: GitHub Pages under Aperio's own domain (2026-11-17), at the
-// root. It used to be the project site at timtam.github.io/aperio/; GitHub
-// redirects that to the domain, and `OLD_BASE_REDIRECT` below takes the old
-// /aperio/ prefix off. Should the base ever move again, `BASE` is the one
+// root. It used to be a project site under /aperio/, and `OLD_BASE_REDIRECT`
+// below takes that prefix off a link that still carries it. Should the base ever move again, `BASE` is the one
 // switch: the rehype plugin below re-bases content links and Starlight
 // re-bases its own navigation.
 const SITE = 'https://aperiocal.app';
 const BASE = '/';
 
 /**
- * Old links keep working: every page used to live under /aperio/, and GitHub
- * redirects timtam.github.io/aperio/x to aperiocal.app/aperio/x, which no
- * longer exists. A static host can only answer that with its 404 page, so
+ * Old links keep working: every page used to live under /aperio/, and links to
+ * aperiocal.app/aperio/x went around while GitHub passed the old site's address
+ * on to the domain. A static host can only answer them with its 404 page, so
  * every page (the 404 page among them) carries this: on a path under the old
  * prefix, go to the same path without it. Nothing else ever lives there.
  */
