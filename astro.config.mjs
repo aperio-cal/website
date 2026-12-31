@@ -140,7 +140,7 @@ export default defineConfig({
         },
       ],
       editLink: {
-        baseUrl: 'https://github.com/Timtam/aperio/edit/main/web/',
+        baseUrl: 'https://github.com/aperio-cal/website/edit/main/',
       },
       sidebar: [
         {

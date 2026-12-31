@@ -18,8 +18,7 @@ automatically. Search is Pagefind (runs in the browser).
 ## Develop
 
 ```bash
-cd web
-npm install
+npm ci
 npm run dev      # http://localhost:4321
 npm run build    # static output in dist/
 npm run preview  # serve the built dist/
@@ -30,19 +29,19 @@ documentation.
 
 ## Deployment
 
-`.github/workflows/docs.yml` builds **this** site and deploys it to GitHub
-Pages on every push to `web/**`, at the root of Aperio's own domain:
+`.github/workflows/site.yml` builds the site, checks its internal links and
+deploys it to GitHub Pages on every push to `main`, at the root of Aperio's own domain:
 **<https://aperiocal.app/>** (since 2026-11-17; `base` is `/`).
 
 ### The domain
 
 - The custom domain is set in the repository's Pages settings, not by a
   `CNAME` file: a site deployed by a workflow ignores one. The domain is
-  verified for the GitHub account (a `_github-pages-challenge-…` TXT record),
+  verified for the organisation `aperio-cal` (a `_github-pages-challenge-…` TXT record),
   and GitHub issues its certificate; HTTPS is enforced (`.app` works only
   over HTTPS anyway).
 - DNS (at the registrar, netcup): four `A` and four `AAAA` records for the
-  apex pointing at GitHub Pages, `www` as a `CNAME` to `timtam.github.io`, no
+  apex pointing at GitHub Pages, `www` as a `CNAME` to `aperio-cal.github.io`, no
   wildcard record.
 - The site used to be the project site at `timtam.github.io/aperio/`. GitHub
   redirects that to the domain with the path kept, so an old link arrives at
@@ -54,3 +53,12 @@ Pages on every push to `web/**`, at the root of Aperio's own domain:
   change, change them by hand.
 - Still open: the terms page (`/terms`, `/de/terms`) is a draft with
   placeholders.
+
+## Contributing
+
+A change people see in an app or an adapter has its pull request for the help here, and
+names it. Issues belong to [the core's repository](https://github.com/Timtam/aperio/issues).
+
+## Licence
+
+[MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), as you like.
