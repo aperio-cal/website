@@ -96,8 +96,9 @@ it over the C ABI as a plugin (see below). It takes the core's crates from this
 repository by git. An app names each adapter it brings, with a tag, and points
 those crates at its own copy of the core (`[patch]`), so there is exactly one.
 
-Beside the crates: `shared/` is the TypeScript both apps use, `locales/` holds the
-texts, and `web/` this documentation and the landing page.
+Beside the crates: `shared/` is the TypeScript both apps use, and `locales/` holds
+the texts. This documentation and the landing page are
+[aperio-cal/website](https://github.com/aperio-cal/website).
 
 Each app is a repository of its own and has this one in it as the submodule
 `core/`, which points at one commit.

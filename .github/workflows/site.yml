@@ -13,9 +13,13 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
+# Only one Pages deploy at a time; cancel superseded in-progress runs. Keyed by
+# ref so a PR's check run cannot cancel main's deploy.
 concurrency:
-  group: site-${{ github.ref }}
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -45,3 +49,22 @@ jobs:
       # else in the tree notices.
       - name: Check internal links
         run: npm run check:links
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    # Only main deploys. A pull request builds the site and checks its links —
+    # that is the point of running here — and stops there.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -29,26 +29,24 @@ documentation.
 
 ## Deployment
 
-`.github/workflows/site.yml` builds the site and checks its internal links. It is to
-deploy it as well, at the root of Aperio's own domain, **<https://aperiocal.app/>**.
-Until the domain has moved here, what is there comes from `web/` in
-[the core's repository](https://github.com/Timtam/aperio).
+`.github/workflows/site.yml` builds the site, checks its internal links and, on
+`main`, deploys it to GitHub Pages at the root of Aperio's own domain:
+**<https://aperiocal.app/>** (`base` is `/`).
 
 ### The domain
 
 - The custom domain is set in the repository's Pages settings, not by a
   `CNAME` file: a site deployed by a workflow ignores one. The domain is
-  verified for the GitHub account that publishes (a `_github-pages-challenge-…` TXT
-  record), and GitHub issues its certificate; HTTPS is enforced (`.app` works only
+  verified for the organisation `aperio-cal` (a `_github-pages-challenge-aperio-cal`
+  TXT record), and GitHub issues its certificate; HTTPS is enforced (`.app` works only
   over HTTPS anyway).
 - DNS (at the registrar, netcup): four `A` and four `AAAA` records for the
-  apex pointing at GitHub Pages, `www` as a `CNAME` to that account's `github.io`, no
+  apex pointing at GitHub Pages, `www` as a `CNAME` to `aperio-cal.github.io`, no
   wildcard record.
-- The site used to be the project site at `timtam.github.io/aperio/`. GitHub
-  redirects that to the domain with the path kept, so an old link arrives at
-  `aperiocal.app/aperio/…`. Every page carries a small script
-  (`OLD_BASE_REDIRECT` in `astro.config.mjs`) that drops that prefix; the
-  404 page is the one that runs it.
+- Until 2026-11-17 the site was the project site at `timtam.github.io/aperio/`.
+  Every page still carries a small script (`OLD_BASE_REDIRECT` in
+  `astro.config.mjs`) that drops the prefix `/aperio` from an old link that
+  arrives here; the 404 page is the one that runs it.
 - Hero links (`src/content/docs/index.mdx`, `src/content/docs/de/index.mdx`)
   come from frontmatter and bypass the rehype re-basing: should `BASE` ever
   change, change them by hand.

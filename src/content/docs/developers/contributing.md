@@ -41,8 +41,9 @@ A PR should:
 
 1. Be focused — one logical change.
 2. Pass the full local gate (see below) before review.
-3. Update documentation for any user-visible or developer-visible change
-   (the PR template carries a docs checklist — `DESIGN.md` § 24.6).
+3. Name its pull request for this documentation, in
+   [aperio-cal/website](https://github.com/aperio-cal/website), wherever users or
+   developers see a change (`DESIGN.md` § 24.6).
 4. Describe the change and how it was tested.
 
 ## Accessibility is a gate, not a nice-to-have
