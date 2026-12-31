@@ -60,8 +60,10 @@ names it. You do not see its events on the tablet then.
 
 ## Using it
 
-- Below the title you switch between **Day**, **Week**, **Tasks** and **Menu**.
-- You **turn the pages** of long screens instead of scrolling.
+- Below the title you switch between **Day**, **Week** and **Tasks**.
+- In the week, a tap on the name of a day opens that day.
+- What does not fit on one page is in several: you **turn the pages** instead of
+  scrolling.
 - At the top right you add something: an event for the day that is shown in the
   calendar, a task in the task list. A new event can still be switched to a task
   and back.
@@ -70,7 +72,19 @@ names it. You do not see its events on the tablet then.
 - To **close** Aperio, drag down from the middle of the top edge. Save first: what
   stands in an open form is lost otherwise.
 
-In the menu you hide calendars and task lists. That applies to this tablet only.
+### View
+
+Under **View** you choose what you see. That applies to this tablet only:
+
+- Aperio shows the **day** and the **week** as a **list** or on the **hour grid**.
+- You read the **week on the grid** **upright** or **sideways**. For sideways, turn
+  the tablet to the left.
+- You hide single **calendars and task lists**, and show them again.
+
+The hour grid goes from 7:00 to 22:00. If you set other hours on the computer or
+the phone, under "Visible hours", they apply here as well. What is earlier stands
+above the hours, together with all-day events and tasks without a time. What is
+later stands below.
 
 ## What is different on the tablet
 

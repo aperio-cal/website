@@ -63,9 +63,10 @@ dir. Seine Termine siehst du auf dem Tablet dann nicht.
 
 ## Bedienen
 
-- Unter der Überschrift wechselst du zwischen **Tag**, **Woche**, **Aufgaben** und
-  **Menü**.
-- Lange Seiten **blätterst** du um, statt zu rollen.
+- Unter der Überschrift wechselst du zwischen **Tag**, **Woche** und
+  **Aufgaben**.
+- In der Woche öffnet ein Tipp auf den Namen eines Tages diesen Tag.
+- Was nicht auf eine Seite passt, **blätterst** du um, statt zu rollen.
 - Oben rechts legst du etwas an: im Kalender einen Termin für den gezeigten Tag,
   bei den Aufgaben eine Aufgabe. Im neuen Termin kannst du noch zur Aufgabe
   wechseln und zurück.
@@ -75,8 +76,19 @@ dir. Seine Termine siehst du auf dem Tablet dann nicht.
 - Zum **Schließen** ziehst du oben in der Mitte nach unten. Speichere vorher:
   Was in einem offenen Formular steht, ist sonst weg.
 
-Im Menü blendest du Kalender und Aufgabenlisten aus. Das gilt nur für dieses
-Tablet.
+### Ansicht
+
+Unter **Ansicht** stellst du ein, was du siehst. Das gilt nur für dieses Tablet:
+
+- **Tag** und **Woche** zeigt Aperio als **Liste** oder im **Stundenraster**.
+- Die **Woche im Raster** liest du im **Hochformat** oder im **Querformat**. Für
+  das Querformat drehst du das Tablet nach links.
+- Einzelne **Kalender und Aufgabenlisten** blendest du aus und wieder ein.
+
+Das Stundenraster reicht von 7 bis 22 Uhr. Hast du am Computer oder am Handy unter
+„Sichtbare Stunden“ andere eingestellt, gelten diese auch hier. Was früher liegt,
+steht über den Stunden, zusammen mit ganztägigen Terminen und Aufgaben ohne
+Uhrzeit. Was später liegt, steht darunter.
 
 ## Was auf dem Tablet anders ist
 
