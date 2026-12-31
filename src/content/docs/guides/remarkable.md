@@ -49,7 +49,7 @@ version of the system. Until it does, Aperio does not start.
 ## The first start
 
 Aperio asks **where you are**. The tablet does not know your time zone. Search for
-a city and tap it. You can change it later in the menu.
+a city and tap it. You can change it later in the settings.
 
 Then tap **Join the sync**. Enter the same location and the same passphrase as on
 your other devices. After that your accounts are there with their credentials, and
@@ -77,14 +77,30 @@ names it. You do not see its events on the tablet then.
 Under **View** you choose what you see. That applies to this tablet only:
 
 - Aperio shows the **day** and the **week** as a **list** or on the **hour grid**.
-- You read the **week on the grid** **upright** or **sideways**. For sideways, turn
-  the tablet to the left.
 - You hide single **calendars and task lists**, and show them again.
 
 The hour grid goes from 7:00 to 22:00. If you set other hours on the computer or
 the phone, under "Visible hours", they apply here as well. What is earlier stands
 above the hours, together with all-day events and tasks without a time. What is
 later stands below.
+
+If you **turn the tablet**, Aperio lays everything out anew. Sideways, the days of
+the week are wider.
+
+### Settings
+
+You find the **Settings** in the **Menu**. They apply on all your devices:
+
+- **General:** language, first day of the week, time steps, week numbers, and how
+  often Aperio looks for changes.
+- **Calendars:** the visible hours, cancelled events, and whether hidden calendars
+  are offered for a new event.
+- **Tasks:** what a tap on the box does, whether tasks and subtasks follow each
+  other, two or three priorities and more. Under **Per task list** you decide some
+  of it for a single list.
+
+Only the **time zone** is for this tablet alone. Reminders, sounds, accounts and
+the sync you still set on the computer or the phone.
 
 ## What is different on the tablet
 
@@ -105,7 +121,8 @@ at them.
 ## Updating and removing
 
 For a new version, close Aperio on the tablet and go through the steps under
-[Installing](#installing) once more. Your data stays.
+[Installing](#installing) once more. You do not need "Reload" for it. Your data
+stays.
 
 To remove Aperio and its data:
 

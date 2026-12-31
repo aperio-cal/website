@@ -52,7 +52,7 @@ neuen Systemversion erst nachziehen. Bis dahin startet Aperio nicht.
 ## Der erste Start
 
 Aperio fragt, **wo du bist**. Das Tablet kennt deine Zeitzone nicht. Such eine
-Stadt und tippe sie an. Später änderst du sie im Menü.
+Stadt und tippe sie an. Später änderst du sie in den Einstellungen.
 
 Tippe dann auf **Dem Abgleich beitreten**. Gib denselben Ort und dieselbe
 Passphrase ein wie auf deinen anderen Geräten. Danach sind deine Konten samt
@@ -81,14 +81,30 @@ dir. Seine Termine siehst du auf dem Tablet dann nicht.
 Unter **Ansicht** stellst du ein, was du siehst. Das gilt nur für dieses Tablet:
 
 - **Tag** und **Woche** zeigt Aperio als **Liste** oder im **Stundenraster**.
-- Die **Woche im Raster** liest du im **Hochformat** oder im **Querformat**. Für
-  das Querformat drehst du das Tablet nach links.
 - Einzelne **Kalender und Aufgabenlisten** blendest du aus und wieder ein.
 
 Das Stundenraster reicht von 7 bis 22 Uhr. Hast du am Computer oder am Handy unter
 „Sichtbare Stunden“ andere eingestellt, gelten diese auch hier. Was früher liegt,
 steht über den Stunden, zusammen mit ganztägigen Terminen und Aufgaben ohne
 Uhrzeit. Was später liegt, steht darunter.
+
+**Drehst du das Tablet**, ordnet Aperio alles neu an. Im Querformat sind die Tage
+der Woche breiter.
+
+### Einstellungen
+
+Die **Einstellungen** findest du im **Menü**. Sie gelten auf allen deinen Geräten:
+
+- **Allgemein:** Sprache, Wochenanfang, Zeitschritte, Kalenderwochen und wie oft
+  Aperio nach Neuem sieht.
+- **Kalender:** die sichtbaren Stunden, abgesagte Termine und ob ausgeblendete
+  Kalender für einen neuen Termin angeboten werden.
+- **Aufgaben:** was ein Tipp auf das Kästchen macht, ob Aufgaben und
+  Unteraufgaben einander folgen, zwei oder drei Prioritäten und mehr. Unter **Pro
+  Aufgabenliste** legst du einiges davon für eine einzelne Liste fest.
+
+Nur die **Zeitzone** gilt allein für dieses Tablet. Erinnerungen, Klänge, Konten
+und den Abgleich stellst du weiter am Computer oder am Handy ein.
 
 ## Was auf dem Tablet anders ist
 
@@ -110,8 +126,8 @@ kennt und es in der Hand hat, kommt an sie heran.
 ## Aktualisieren und entfernen
 
 Für eine neue Version schließt du Aperio auf dem Tablet und gehst dann noch
-einmal die Schritte unter [Installieren](#installieren) durch. Deine Daten
-bleiben.
+einmal die Schritte unter [Installieren](#installieren) durch. „Reload“ brauchst
+du dafür nicht. Deine Daten bleiben.
 
 Zum Entfernen löschst du Aperio und seine Daten:
 
