@@ -29,19 +29,20 @@ documentation.
 
 ## Deployment
 
-`.github/workflows/site.yml` builds the site, checks its internal links and
-deploys it to GitHub Pages on every push to `main`, at the root of Aperio's own domain:
-**<https://aperiocal.app/>** (since 2026-11-17; `base` is `/`).
+`.github/workflows/site.yml` builds the site and checks its internal links. It is to
+deploy it as well, at the root of Aperio's own domain, **<https://aperiocal.app/>**.
+Until the domain has moved here, what is there comes from `web/` in
+[the core's repository](https://github.com/Timtam/aperio).
 
 ### The domain
 
 - The custom domain is set in the repository's Pages settings, not by a
   `CNAME` file: a site deployed by a workflow ignores one. The domain is
-  verified for the organisation `aperio-cal` (a `_github-pages-challenge-…` TXT record),
-  and GitHub issues its certificate; HTTPS is enforced (`.app` works only
+  verified for the GitHub account that publishes (a `_github-pages-challenge-…` TXT
+  record), and GitHub issues its certificate; HTTPS is enforced (`.app` works only
   over HTTPS anyway).
 - DNS (at the registrar, netcup): four `A` and four `AAAA` records for the
-  apex pointing at GitHub Pages, `www` as a `CNAME` to `aperio-cal.github.io`, no
+  apex pointing at GitHub Pages, `www` as a `CNAME` to that account's `github.io`, no
   wildcard record.
 - The site used to be the project site at `timtam.github.io/aperio/`. GitHub
   redirects that to the domain with the path kept, so an old link arrives at
