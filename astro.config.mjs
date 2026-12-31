@@ -172,6 +172,7 @@ export default defineConfig({
               translations: { de: 'Referenz' },
               items: [
                 { label: 'Mobile app', translations: { de: 'Mobile App' }, slug: 'guides/mobile' },
+                { label: 'reMarkable', slug: 'guides/remarkable' },
                 { label: 'Keyboard Shortcuts', translations: { de: 'Tastaturkürzel' }, slug: 'guides/keyboard-shortcuts' },
                 { label: 'Accessibility', translations: { de: 'Barrierefreiheit' }, slug: 'guides/accessibility' },
                 { label: 'Troubleshooting & Logs', translations: { de: 'Fehlersuche & Protokolle' }, slug: 'guides/troubleshooting' },
