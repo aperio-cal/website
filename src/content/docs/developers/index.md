@@ -33,9 +33,10 @@ backend, or a video-conferencing integration), read the
 
 | Repository | What it holds |
 |---|---|
-| [Timtam/aperio](https://github.com/Timtam/aperio) | The core, what the apps share, this documentation, and the issues of all of them |
+| [Timtam/aperio](https://github.com/Timtam/aperio) | The core, what the apps share, and the issues of all of them |
 | [aperio-cal/desktop](https://github.com/aperio-cal/desktop) | The app for Windows, macOS and Linux |
 | [aperio-cal/mobile](https://github.com/aperio-cal/mobile) | The app for iOS and Android |
+| [aperio-cal/website](https://github.com/aperio-cal/website) | The landing page and this documentation |
 | [aperio-cal/caldav](https://github.com/aperio-cal/caldav) | Adapter: CalDAV and CardDAV: iCloud, Nextcloud, mailbox.org and others |
 | [aperio-cal/dropbox](https://github.com/aperio-cal/dropbox) | Adapter: Dropbox, a place for the sync |
 | [aperio-cal/ews](https://github.com/aperio-cal/ews) | Adapter: Microsoft Exchange over EWS |
@@ -59,6 +60,6 @@ backend, or a video-conferencing integration), read the
 | [Testing](/developers/testing/) | Unit and adapter tests, the accessibility test matrix, CI. |
 | [Adapters](/developers/adapters/overview/) | Per-provider notes: protocol, auth, quirks, how to test. |
 
-The authoritative design spec is `DESIGN.md` at the repository root. This
+The authoritative design spec is `DESIGN.md` in the core's repository. This
 book distills the parts a contributor needs day to day; when in doubt,
 `DESIGN.md` wins.
