@@ -20,7 +20,7 @@ Weitere Angaben stehen im [Impressum](/de/impressum/).
 
 Aperio ist freie und quelloffene Software. Der Quellcode steht unter der
 MIT-Lizenz oder der Apache-Lizenz 2.0, nach deiner Wahl, wie im
-[Projekt-Repository](https://github.com/Timtam/aperio) angegeben. Für den
+[Projekt-Repository](https://github.com/aperio-cal/aperio) angegeben. Für den
 Quellcode und daraus selbst erstellte Fassungen gelten diese Lizenzen; diese
 Bedingungen schränken sie nicht ein.
 

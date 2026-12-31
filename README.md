@@ -56,7 +56,7 @@ documentation.
 ## Contributing
 
 A change people see in an app or an adapter has its pull request for the help here, and
-names it. Issues belong to [the core's repository](https://github.com/Timtam/aperio/issues).
+names it. Issues belong to [the core's repository](https://github.com/aperio-cal/aperio/issues).
 
 ## Licence
 

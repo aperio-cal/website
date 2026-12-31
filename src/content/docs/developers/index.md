@@ -33,7 +33,7 @@ backend, or a video-conferencing integration), read the
 
 | Repository | What it holds |
 |---|---|
-| [Timtam/aperio](https://github.com/Timtam/aperio) | The core, what the apps share, and the issues of all of them |
+| [aperio-cal/aperio](https://github.com/aperio-cal/aperio) | The core, what the apps share, and the issues of all of them |
 | [aperio-cal/desktop](https://github.com/aperio-cal/desktop) | The app for Windows, macOS and Linux |
 | [aperio-cal/mobile](https://github.com/aperio-cal/mobile) | The app for iOS and Android |
 | [aperio-cal/website](https://github.com/aperio-cal/website) | The landing page and this documentation |
