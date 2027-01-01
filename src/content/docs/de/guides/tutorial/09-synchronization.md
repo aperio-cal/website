@@ -77,6 +77,15 @@ Fingerabdruck steht beim Konto, daneben **Pin verwerfen**: Danach fragt die
 nächste Verbindung wie beim ersten Mal. Der Pin gehört allein diesem Gerät
 und wird nirgendwohin übertragen.
 
+Liegt der Datensatz nicht mehr an seinem Ort – ein Netzlaufwerk ohne
+Verbindung, ein abgezogener Stick, ein geleerter Ordner –, meldet die
+Synchronisation einen Fehler und schreibt dort nichts. Deine Änderungen
+bleiben auf diesem Gerät und gehen hinaus, sobald der Datensatz wieder da
+ist. Kommt er nicht wieder, wähle das Konto mit **… erneut versuchen** noch
+einmal: Aperio fragt, ob dort ein neuer Datensatz mit dem beginnen soll, was
+auf diesem Gerät ist. War der alte verschlüsselt, fragt es vorher nach einer
+Passphrase für den neuen.
+
 Welches Konto ein Gerät verwendet, ist eine **gerätelokale** Entscheidung:
 Die Konten selbst wandern zwischen deinen Geräten, die Wahl des Ziels nicht.
 So kann ein Laptop über das Internet und ein Rechner über eine Freigabe im

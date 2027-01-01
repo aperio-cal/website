@@ -74,6 +74,14 @@ is shown on that account, with **Forget pin** next to it: after that, the
 next connection asks as it did the first time. The pin belongs to this
 device alone and is never sent anywhere.
 
+If the dataset is no longer in its place – a network drive that is not
+connected, a stick that was pulled out, an emptied folder –, syncing reports
+an error and writes nothing there. Your changes stay on this device and go out
+as soon as the dataset is back. If it does not come back, choose the account
+again with **Try … again**: Aperio asks whether a new dataset should begin
+there with what is on this device. If the old one was encrypted, it first asks
+for a passphrase for the new one.
+
 Which account a device uses is a **device-local** decision: the accounts
 themselves travel between your devices, the choice of target does not. So a
 laptop can reach the same dataset over the internet while a desktop reaches
