@@ -87,7 +87,7 @@ Apple's well-known endpoints.
   write that needs it while the server is still busy stops as busy, with the
   wait the second probe was given, rather than
   dropping a meeting's invitees. A free/busy query says busy instead of
-  "availability unknown", which read as every attendee free. An answer to
+  "availability unknown". An answer to
   an invitation whose read is busy sent nothing and says busy. Well-known
   discovery reads a 429, or a 503 with `Retry-After`, as busy, not as a
   missing well-known, and a busy

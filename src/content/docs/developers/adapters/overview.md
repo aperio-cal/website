@@ -258,12 +258,12 @@ when caching:
 > request order), CalDAV/iCloud an RFC 6638 iTIP `VFREEBUSY` POSTed to the
 > principal's `schedule-outbox-URL` (busy periods parsed out of the
 > `schedule-response`), Google `POST /freeBusy`, Graph `POST
-> /me/calendar/getSchedule`. All degrade gracefully: a mailbox the server
-> can't resolve yields an empty slot list rather than failing the call.
-> Everything else that keeps the provider from answering must fail the call:
-> empty slots read as everyone free. The host turns the slots into a verdict
-> per attendee (`host_core::free_busy`); a failed call is said with its
-> reason.
+> /me/calendar/getSchedule`. An empty list of `slots` means free. A mailbox
+> the server can't resolve, or may not tell of, gets `slots: None` (or is
+> left out of the answer) and does not fail the call: the host calls it
+> unknown, never free. Everything that keeps the provider from answering at
+> all must fail the call. The host turns the slots into a verdict per
+> attendee (`host_core::free_busy`); a failed call is said with its reason.
 
 > **RSVP** rides three pieces: read-side population of `Event.organizer` +
 > `attendee_responses` (per provider — CalDAV `ATTENDEE;PARTSTAT`, EWS
