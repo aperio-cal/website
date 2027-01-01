@@ -350,8 +350,7 @@ reaches through `series_steps::Provider`:
   (`BusyReach::Family`: Calendar, Tasks and People are limited apart); a busy
   token endpoint reaches the whole account. The contact typeahead says so only when none of
   its three sources answered and one was busy; any answer gives what it
-  found. A group's member lookup fails where a source gave no answer, a busy
-  one first. Both name the longest wait any source named.
+  found. It names the longest wait any source named.
 - **A refused write says why.** A 403 on a write is Google's refusal, with
   its reason (`to_write_error`): signing in again gives no rights. Only a 403
   for a scope the sign-in was not granted stays a sign-in failure
@@ -393,14 +392,13 @@ reaches through `series_steps::Provider`:
     the move's answer.
   - A contact group is created and then given its members
     (`members:modify`). A group edit reads the group first, and renames it
-    only when the name changed, so a members-only edit is one request. Both
-    find every member by address before anything is written, with the three
-    searches of the typeahead: a source that answered it has nothing for
-    this account (an HTTP 4xx other than a refused sign-in; an account
-    without a directory) gives no hits, but one that gave no such answer —
-    busy, a used-up limit, never sent, a server error — fails the save with
-    nothing written. Before, such a member was left out of a new group, or
-    taken out of an edited one.
+    only when the name changed, so a members-only edit is one request. Google
+    calls a member by the resource name of a contact (`people/c…`), which
+    travels as the member's `reference`, so somebody without an address, or
+    with one that two contacts share, stays who they are. Whoever was typed is
+    looked up by any address among the account's contacts before anything is
+    written; where that read fails, so does the save. An address no contact has
+    cannot be in a Google group and is left out.
   - A person's update carries the `etag` its edit was made from in the body.
     Google answers `400 FAILED_PRECONDITION` where the person has another by
     now, which is `Conflict`: Aperio reads the contacts again and lays the edit

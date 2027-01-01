@@ -559,7 +559,7 @@ Aperio asks of every adapter, as tests it runs itself.
 | [Microsoft Graph](/developers/adapters/microsoft/) | `adapter-microsoft-graph` | calendars, contacts | Microsoft Graph (OAuth2) |
 | [Exchange (EWS)](/developers/adapters/ews/) | `adapter-ews` | calendars, tasks, contacts | Exchange Web Services (SOAP) |
 | [Vikunja](/developers/adapters/vikunja/) | `adapter-vikunja` | tasks | Vikunja REST API |
-| [Todoist](/developers/adapters/todoist/) | `adapter-todoist` | tasks | Todoist REST v2 (+ Sync API) |
+| [Todoist](/developers/adapters/todoist/) | `adapter-todoist` | tasks | Todoist API v1 |
 
 There is also an iCal/ICS subscription adapter (`adapter-ical`,
 read-only calendar feeds).

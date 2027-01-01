@@ -244,7 +244,12 @@ not write repeat rules there yet. Create a series in another calendar. If a
 series is about to go there all the same, because you move, copy or import it
 or because you had chosen the repeat before the calendar, Aperio says that
 this calendar cannot store repeating appointments and changes nothing: a
-series you wanted to move stays where it is.
+series you wanted to move stays where it is. Series you made in the calendar
+app of your phone are shown occurrence by occurrence. Changing or deleting one
+there always means **this occurrence only**; change the whole series in the
+calendar app. On Android this does not work for a series in a calendar that
+syncs with no account, nor for one that has not synced yet: Aperio then says so
+and changes nothing.
 
 When editing or deleting a recurring event, Aperio asks up front whether the
 change should apply to **this occurrence only**, **this and all following**, or

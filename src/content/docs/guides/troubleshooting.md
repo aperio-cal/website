@@ -725,3 +725,10 @@ this can take up to a minute. It closes by itself, and then the form shows and
 says the result. The form is protected against spam
 without a visible puzzle: Aperio solves a small computation itself. Builds of
 Aperio you compiled yourself carry no key for the form and say so in its place.
+
+## Version and licences
+
+The last entry of the settings is **About Aperio**: the version of the app and of
+its core, Aperio's licence, and the way to this site and to the source code. All
+libraries the app is built from follow below. Open one to read its licence and to
+get to its page.
