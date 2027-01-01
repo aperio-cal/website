@@ -434,9 +434,9 @@ else the field is not shown at all.
 
 ### Letting Aperio assign you automatically
 
-When a list's backend knows who *you* are (**Vikunja** and **Todoist**), Aperio can keep
-ownership in sync. With **Settings → Tasks → "Assign shared-list tasks to me"**
-on (the default):
+When a list's backend knows who *you* are (**Vikunja** and **Todoist**), Aperio
+can keep ownership in sync. With **Settings → Tasks → "Assign shared-list tasks
+to me"** on (the default):
 
 - Setting an **unassigned** task to **in progress** or **done** assigns it to
   **you**; reopening it removes **only your** assignment (a colleague's stays).

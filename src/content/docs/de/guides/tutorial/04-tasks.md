@@ -414,8 +414,8 @@ Aperio automatisch die nächste Fälligkeit.
 >
 > **Wiederholung aus Todoist:** Eine Aufgabe, die du in Todoist wiederholen
 > lässt, steht in Aperio an ihrem nächsten Tag. Hakst du sie ab, legt Todoist
-> sie auf den Tag, der nach ihrer Regel folgt. Die Regel bleibt, auch wenn du in Aperio den Tag
-> änderst.
+> sie auf den Tag, der nach ihrer Regel folgt. Die Regel bleibt, auch wenn du in
+> Aperio den Tag änderst.
 
 Nicht jede Aufgabe wiederholt sich an einem festen Kalendertag – manche
 kommen **bei Bedarf** zurück und sollen als Erinnerung wieder im **Backlog**
@@ -493,9 +493,9 @@ Vikunja und Todoist; überall sonst erscheint das Feld gar nicht.
 
 ### Aperio dich automatisch zuweisen lassen
 
-Wenn der Anbieter einer Liste weiß, wer *du* bist (**Vikunja** und **Todoist**), kann
-Aperio die Zuordnung für dich pflegen. Mit **Einstellungen → Aufgaben →
-„In geteilten Listen mir zuweisen"** an (Standard):
+Wenn der Anbieter einer Liste weiß, wer *du* bist (**Vikunja** und
+**Todoist**), kann Aperio die Zuordnung für dich pflegen. Mit
+**Einstellungen → Aufgaben → „In geteilten Listen mir zuweisen"** an (Standard):
 
 - Setzt du eine **niemandem zugewiesene** Aufgabe auf **in Arbeit** oder
   **erledigt**, weist sie sich **dir** zu; setzt du sie zurück auf *offen*,
