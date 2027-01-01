@@ -7,7 +7,7 @@ wurde, dass er **mit einem Screenreader vollständig nutzbar** ist – ohne in
 den Lesemodus wechseln zu müssen. Gleichzeitig ist es eine schnelle,
 native Desktop-App. Es gibt sie außerdem als **mobile App** für iOS und
 Android – siehe [Mobile App](/de/guides/mobile/) – und für ein E-Ink-Tablet,
-das [reMarkable Paper Pro Move](/de/guides/remarkable/).
+das [reMarkable](/de/guides/remarkable/).
 
 Dieses Handbuch führt dich Schritt für Schritt durch alle Kernfunktionen.
 Du brauchst keine Vorkenntnisse.

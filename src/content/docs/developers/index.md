@@ -37,7 +37,7 @@ backend, or a video-conferencing integration), read the
 | [aperio-cal/aperio](https://github.com/aperio-cal/aperio) | The core, what the apps share, and the issues of all of them |
 | [aperio-cal/desktop](https://github.com/aperio-cal/desktop) | The app for Windows, macOS and Linux |
 | [aperio-cal/mobile](https://github.com/aperio-cal/mobile) | The app for iOS and Android |
-| [aperio-cal/remarkable](https://github.com/aperio-cal/remarkable) | The app for the reMarkable Paper Pro Move |
+| [aperio-cal/remarkable](https://github.com/aperio-cal/remarkable) | The app for the tablets of reMarkable |
 | [aperio-cal/website](https://github.com/aperio-cal/website) | The landing page and this documentation |
 | [aperio-cal/caldav](https://github.com/aperio-cal/caldav) | Adapter: CalDAV and CardDAV: iCloud, Nextcloud, mailbox.org and others |
 | [aperio-cal/dropbox](https://github.com/aperio-cal/dropbox) | Adapter: Dropbox, a place for the sync |
