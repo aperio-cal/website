@@ -125,7 +125,7 @@ export default defineConfig({
     starlight({
       head: [{ tag: 'script', content: OLD_BASE_REDIRECT }],
       title: 'Aperio',
-      tagline: 'Accessible, keyboard-first calendar, tasks & contacts.',
+      tagline: 'Accessible calendar, tasks & contacts for computer, phone and reMarkable.',
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },
@@ -172,6 +172,7 @@ export default defineConfig({
               translations: { de: 'Referenz' },
               items: [
                 { label: 'Mobile app', translations: { de: 'Mobile App' }, slug: 'guides/mobile' },
+                { label: 'reMarkable', slug: 'guides/remarkable' },
                 { label: 'Keyboard Shortcuts', translations: { de: 'Tastaturkürzel' }, slug: 'guides/keyboard-shortcuts' },
                 { label: 'Accessibility', translations: { de: 'Barrierefreiheit' }, slug: 'guides/accessibility' },
                 { label: 'Troubleshooting & Logs', translations: { de: 'Fehlersuche & Protokolle' }, slug: 'guides/troubleshooting' },
