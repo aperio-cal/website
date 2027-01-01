@@ -2,7 +2,7 @@
 title: "Aperio on the reMarkable"
 ---
 
-Aperio also runs on the **reMarkable Paper Pro Move**. You see your events and
+Aperio also runs on the **tablets of reMarkable**. You see your events and
 tasks there, add new ones, change and delete them. Calendars, task lists and
 accounts come from the [sync](/guides/tutorial/09-synchronization/) of your other
 devices, or you set them up on the tablet.
@@ -11,16 +11,19 @@ This app is made for sighted people: the tablet has no screen reader. With a
 screen reader, use Aperio on the computer or the [phone](/guides/mobile/).
 
 :::note[State of January 2027]
-There is no finished version to download yet. The app runs on a tablet already,
-and this page shows how you get it there yourself: with the file that GitHub
+There is no finished version to download yet. The app runs on a Paper Pro Move
+already, and this page shows how you get it there yourself: with the file that GitHub
 builds from every change, or with one you build. Expect changes, and the odd
 fault.
 :::
 
 ## What you need
 
-- A **reMarkable Paper Pro Move** with the system version **3.28 or 3.29**. The
-  app is tried with 3.29. It does not run on the other reMarkable tablets yet.
+- A **reMarkable tablet** with the system version **3.28 or 3.29**. The app is
+  tried on the **Paper Pro Move** with 3.29. We build it for the **Paper Pro**,
+  the **Paper Pure** and the **reMarkable 1 and 2** as well, but nobody has tested
+  it there yet. If you try it, please
+  [tell us how it went](https://github.com/aperio-cal/aperio/issues).
 - A **computer with a terminal** and the USB cable. Windows, macOS and Linux
   have `ssh` and `scp` on board.
 - A free **GitHub account**, for the finished file.
@@ -34,6 +37,8 @@ fault.
 ## Preparing the tablet
 
 ### 1. Turn on developer mode
+
+The reMarkable 1 and 2 do not need it. Start with the second step there.
 
 :::caution
 Turning on developer mode **erases everything on the tablet**. Sync or back up
@@ -85,13 +90,15 @@ GitHub builds the app from every change. You have to be signed in there.
 1. Open the
    [latest successful builds](https://github.com/aperio-cal/remarkable/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess)
    and choose the topmost.
-2. At the bottom of that page, under **Artifacts**, download **aperio**. GitHub
-   keeps it for 90 days.
+2. At the bottom of that page, under **Artifacts**, download the file for your
+   tablet. GitHub keeps it for 90 days.
+   - **aperio-paper** for the Paper Pro, the Paper Pro Move and the Paper Pure,
+   - **aperio-remarkable-1-2** for the reMarkable 1 and 2.
 3. Unpack the ZIP file. It holds `aperio.tar`. Leave that one packed.
 
 ### Building it yourself
 
-Instead, you can build the file. That works on a **64-bit ARM computer with
+For the Paper models you can build the file instead. That works on a **64-bit ARM computer with
 Linux**, such as a Raspberry Pi with a 64-bit system, or a virtual machine on a
 Mac with Apple silicon. Its glibc must not be newer than 2.39, or the program does
 not start on the tablet: Ubuntu 22.04 and 24.04 and Debian 12 fit. Ours is built on
@@ -215,6 +222,8 @@ Cleaning up old data and the log are only on the computer and the phone.
 
 ## If it does not start
 
+- **The page stays white:** it may be the file for the other tablets. Look up
+  [which one you need](#the-finished-file).
 - **AppLoad is not there** after a restart: press the power button three times.
 - **Aperio is not in AppLoad:** tap "Reload". If it is still missing, look whether
   the folder `/home/root/xovi/exthome/appload/aperio` exists on the tablet.
@@ -239,6 +248,10 @@ Everything is on the tablet, in `/home/root/.local/share/aperio`. The credential
 are in a file there that only the user `root` can read. The tablet has no key store
 of its own. Whoever has your tablet in their hands and knows its password can get
 at them.
+
+The Paper models encrypt their storage themselves. We assume that the reMarkable 1
+and 2 do not: whoever finds such a tablet could read the credentials. So Aperio
+asks you there once, before it stores the first ones.
 
 ## Updating and removing
 
