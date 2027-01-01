@@ -10,46 +10,135 @@ deiner anderen Geräte, oder du richtest sie auf dem Tablet ein.
 Die App ist für Sehende gemacht: Das Tablet hat keinen Screenreader. Mit
 Screenreader nimmst du Aperio am Computer oder am [Handy](/de/guides/mobile/).
 
+:::note[Stand Januar 2027]
+Eine fertige Version zum Herunterladen gibt es noch nicht. Die App läuft aber
+schon auf einem Tablet, und diese Seite zeigt, wie du sie selbst dorthin
+bekommst: mit der Datei, die GitHub aus jeder Änderung baut, oder mit einer, die
+du selbst baust. Rechne mit Änderungen und mit dem einen oder anderen Fehler.
+:::
+
 ## Was du brauchst
 
-- Ein **reMarkable Paper Pro Move** im **Entwicklermodus**. Beim Einschalten
-  dieses Modus löscht das Tablet alles, was darauf ist. Sichere deine Notizen
-  vorher.
-- **AppLoad**, das Aperio auf dem Tablet startet. Du installierst es mit
-  [Vellum](https://github.com/vellum-dev/vellum). AppLoad 0.6 läuft auf den
-  Systemversionen 3.28 und 3.29.
-- Einen Computer und das USB-Kabel, um Aperio auf das Tablet zu kopieren.
-- Einen **Abgleich**, den das Tablet selbst erreicht: WebDAV, SFTP oder FTPS.
-  Google Drive und Dropbox gehen dort noch nicht, weil du dich dafür im Browser
+- Ein **reMarkable Paper Pro Move** mit der Systemversion **3.28 oder 3.29**.
+  Ausprobiert ist die App mit 3.29. Auf den anderen Tablets von reMarkable läuft
+  sie noch nicht.
+- Einen **Computer mit einem Terminal** und das USB-Kabel. Windows, macOS und
+  Linux bringen `ssh` und `scp` mit.
+- Ein kostenloses **GitHub-Konto** für die fertige Datei.
+- Für deine Kalender entweder den **Abgleich** deiner anderen Geräte über WebDAV,
+  SFTP oder FTPS oder Konten, die du auf dem Tablet einrichtest. Google Drive und
+  Dropbox gehen als Abgleich dort noch nicht, weil du dich dafür im Browser
   anmelden müsstest.
-- Die **neueste Version** von Aperio auf deinen anderen Geräten. Aktualisiere sie,
-  bevor das Tablet beitritt. Ältere gleichen danach nicht mehr ab, bis auch sie
-  aktualisiert sind.
+- Die **neueste Version** von Aperio auf deinen anderen Geräten, wenn das Tablet
+  ihrem Abgleich beitreten soll. Aktualisiere sie vorher. Ältere gleichen danach
+  nicht mehr ab, bis auch sie aktualisiert sind.
 
-Schalte die **automatischen Updates** des Tablets aus. AppLoad muss mit jeder
-neuen Systemversion erst nachziehen. Bis dahin startet Aperio nicht.
+## Das Tablet vorbereiten
 
-## Installieren
+### 1. Den Entwicklermodus einschalten
 
-1. Lade `Aperio-…-remarkable.tar` von der
-   [Seite mit den Veröffentlichungen](https://github.com/aperio-cal/remarkable/releases)
-   herunter und nenne die Datei `aperio.tar`.
-2. Verbinde das Tablet mit dem USB-Kabel und öffne auf dem Computer ein Terminal
-   in dem Ordner, in dem die Datei liegt.
-3. Kopiere sie auf das Tablet. Das Passwort steht in den Einstellungen des
-   Tablets.
+:::caution
+Beim Einschalten des Entwicklermodus **löscht das Tablet alles, was darauf ist**.
+Gleiche deine Notizen vorher ab oder sichere sie. Der Modus schwächt außerdem den
+Schutz des Tablets, zeigt bei jedem Start eine Warnung, und was du darin änderst,
+deckt die Garantie des Herstellers nicht ab. Lies dir vorher
+[die Seite von reMarkable dazu](https://developer.remarkable.com/documentation/developer-mode)
+durch (englisch).
+:::
+
+1. Öffne auf dem Tablet **Settings**, **General**, **Paper Tablet**, **Software**,
+   **Advanced**, **Developer mode** und folge den Schritten dort. Je nach Sprache
+   des Tablets heißen die Punkte anders.
+2. Schalte die **automatischen Updates** des Tablets aus. AppLoad, das Aperio
+   startet, muss mit jeder neuen Systemversion erst nachziehen. Bis dahin startet
+   Aperio nicht.
+3. Schreib dir das **Passwort** auf. Es steht unter **Settings**, **General**,
+   **Help**, **About**, **Copyrights and licenses** im Abschnitt „General
+   information“.
+
+### 2. AppLoad installieren
+
+AppLoad ist eine freie Erweiterung, die Apps auf dem Tablet startet. Sie kommt aus
+der Paketverwaltung **Vellum**. Beides gehört weder zu Aperio noch zu reMarkable.
+
+1. Verbinde das Tablet mit dem USB-Kabel, öffne auf dem Computer ein Terminal und
+   melde dich am Tablet an:
+
+   ```sh
+   ssh root@10.11.99.1
+   ```
+
+2. Installiere Vellum so, wie
+   [seine eigene Anleitung](https://github.com/vellum-dev/vellum-cli#installation)
+   es beschreibt (englisch).
+3. Installiere dann AppLoad und dazu eine Erweiterung, die es startet:
+
+   ```sh
+   vellum add appload tripletap
+   ```
+
+4. **Drück den Einschaltknopf dreimal** schnell hintereinander. Das Tablet startet
+   seine Oberfläche neu, und AppLoad steht im Menü. Dasselbe machst du nach jedem
+   Neustart des Tablets.
+
+## Aperio besorgen
+
+### Die fertige Datei
+
+GitHub baut die App aus jeder Änderung. Du musst dort angemeldet sein.
+
+1. Öffne die
+   [letzten erfolgreichen Läufe](https://github.com/aperio-cal/remarkable/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess)
+   und wähle den obersten.
+2. Lade unten auf der Seite unter **Artifacts** die Datei **aperio** herunter.
+   GitHub bewahrt sie 90 Tage auf.
+3. Entpack die ZIP-Datei. Darin liegt `aperio.tar`. Die bleibt gepackt.
+
+### Selbst bauen
+
+Du kannst die Datei auch selbst bauen. Das geht auf einem **Computer mit
+64-Bit-ARM und Linux**, etwa einem Raspberry Pi mit 64-Bit-System, oder in einer
+virtuellen Maschine auf einem Mac mit Apple-Chip. Seine glibc darf nicht neuer
+sein als 2.39, sonst startet das Programm auf dem Tablet nicht: Ubuntu 22.04 und
+24.04 und Debian 12 passen. Unsere Datei entsteht unter Ubuntu 22.04.
+
+Du brauchst [Rust](https://rustup.rs), Git und einen C-Compiler
+(`build-essential`).
+
+```sh
+git clone --recurse-submodules https://github.com/aperio-cal/remarkable
+cd remarkable
+cargo build --release --locked
+cargo xtask bundle target/release/aperio aperio
+tar -cf aperio.tar aperio
+```
+
+### Ohne Tablet ausprobieren
+
+Auf jedem Computer mit Rust läuft die App auch in einem Terminal. Was du antippen
+würdest, hat dort eine Nummer.
+
+```sh
+cargo run -- --text irgendein-ordner de
+```
+
+## Auf das Tablet kopieren
+
+1. Verbinde das Tablet mit dem USB-Kabel und öffne auf dem Computer ein Terminal
+   in dem Ordner, in dem `aperio.tar` liegt.
+2. Kopiere die Datei. Das Passwort ist das von oben.
 
    ```sh
    scp -O aperio.tar root@10.11.99.1:/tmp/
    ```
 
-4. Pack sie dort aus:
+3. Entpack sie dort:
 
    ```sh
    ssh root@10.11.99.1 tar -xf /tmp/aperio.tar -C /home/root/xovi/exthome/appload
    ```
 
-5. Öffne AppLoad auf dem Tablet, tippe oben rechts auf „Reload“ und dann auf
+4. Öffne AppLoad auf dem Tablet, tippe oben rechts auf „Reload“ und dann auf
    Aperio.
 
 ## Der erste Start
@@ -133,6 +222,17 @@ abgleicht und ob es zuletzt geklappt hat. Dort kannst du:
 
 Das Aufräumen alter Daten und das Protokoll gibt es nur am Computer und am Handy.
 
+## Wenn es nicht startet
+
+- **AppLoad fehlt** nach einem Neustart: Drück den Einschaltknopf dreimal.
+- **Aperio fehlt in AppLoad:** Tippe auf „Reload“. Fehlt es weiter, sieh nach, ob
+  es auf dem Tablet den Ordner `/home/root/xovi/exthome/appload/aperio` gibt.
+- **Nach einem Update des Systems** startet beides nicht: Melde dich mit `ssh` am
+  Tablet an und führe `vellum upgrade` aus. Kennt AppLoad die neue Version noch
+  nicht, musst du darauf warten.
+
+Findest du sonst etwas, [melde es bitte](https://github.com/aperio-cal/aperio/issues).
+
 ## Was auf dem Tablet anders ist
 
 - **Keine Erinnerungen.** Das Tablet kann sich nicht zu einer Uhrzeit melden. Die
@@ -152,9 +252,9 @@ kennt und es in der Hand hat, kommt an sie heran.
 
 ## Aktualisieren und entfernen
 
-Für eine neue Version schließt du Aperio auf dem Tablet und gehst dann noch
-einmal die Schritte unter [Installieren](#installieren) durch. „Reload“ brauchst
-du dafür nicht. Deine Daten bleiben.
+Für eine neue Version schließt du Aperio auf dem Tablet, besorgst dir die neue
+Datei und [kopierst sie](#auf-das-tablet-kopieren) wie beim ersten Mal. „Reload“
+brauchst du dafür nicht. Deine Daten bleiben.
 
 Zum Entfernen löschst du Aperio und seine Daten:
 

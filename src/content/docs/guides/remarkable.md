@@ -10,43 +10,129 @@ devices, or you set them up on the tablet.
 This app is made for sighted people: the tablet has no screen reader. With a
 screen reader, use Aperio on the computer or the [phone](/guides/mobile/).
 
+:::note[State of January 2027]
+There is no finished version to download yet. The app runs on a tablet already,
+and this page shows how you get it there yourself: with the file that GitHub
+builds from every change, or with one you build. Expect changes, and the odd
+fault.
+:::
+
 ## What you need
 
-- A **reMarkable Paper Pro Move** in **developer mode**. Turning that mode on
-  erases everything on the tablet. Back up your notes first.
-- **AppLoad**, which starts Aperio on the tablet. You install it with
-  [Vellum](https://github.com/vellum-dev/vellum). AppLoad 0.6 runs on the system
-  versions 3.28 and 3.29.
-- A computer and the USB cable, to copy Aperio to the tablet.
-- A **sync** the tablet can reach by itself: WebDAV, SFTP or FTPS. Google Drive
-  and Dropbox do not work there yet, because you would have to sign in with a
-  browser.
-- The **newest version** of Aperio on your other devices. Update them before the
-  tablet joins. Older ones stop syncing after that, until they are updated too.
+- A **reMarkable Paper Pro Move** with the system version **3.28 or 3.29**. The
+  app is tried with 3.29. It does not run on the other reMarkable tablets yet.
+- A **computer with a terminal** and the USB cable. Windows, macOS and Linux
+  have `ssh` and `scp` on board.
+- A free **GitHub account**, for the finished file.
+- For your calendars either the **sync** of your other devices, over WebDAV, SFTP
+  or FTPS, or accounts you set up on the tablet. Google Drive and Dropbox do not
+  work as a sync there yet, because you would have to sign in with a browser.
+- The **newest version** of Aperio on your other devices, if the tablet is to join
+  their sync. Update them first. Older ones stop syncing after that, until they
+  are updated too.
 
-Turn the tablet's **automatic updates** off. AppLoad has to follow every new
-version of the system. Until it does, Aperio does not start.
+## Preparing the tablet
 
-## Installing
+### 1. Turn on developer mode
 
-1. Download `Aperio-…-remarkable.tar` from the
-   [releases page](https://github.com/aperio-cal/remarkable/releases) and name the
-   file `aperio.tar`.
-2. Connect the tablet with the USB cable, and open a terminal on the computer in
-   the folder that holds the file.
-3. Copy it to the tablet. The password is in the tablet's settings.
+:::caution
+Turning on developer mode **erases everything on the tablet**. Sync or back up
+your notes first. It also weakens the protection of the tablet, shows a warning
+at every start, and what you change in this mode is not covered by the
+manufacturer's warranty. Read
+[reMarkable's page about it](https://developer.remarkable.com/documentation/developer-mode)
+before you decide.
+:::
+
+1. On the tablet, open **Settings**, **General**, **Paper Tablet**, **Software**,
+   **Advanced**, **Developer mode**, and follow the steps there.
+2. Turn the **automatic updates** of the tablet off. AppLoad, which starts Aperio,
+   has to follow every new version of the system. Until it does, Aperio does not
+   start.
+3. Write down the **password**. It is under **Settings**, **General**, **Help**,
+   **About**, **Copyrights and licenses**, in the section "General information".
+
+### 2. Install AppLoad
+
+AppLoad is a free extension that starts apps on the tablet. It comes from the
+package manager **Vellum**. Neither belongs to Aperio or to reMarkable.
+
+1. Connect the tablet with the USB cable, open a terminal on the computer and sign
+   in to the tablet:
+
+   ```sh
+   ssh root@10.11.99.1
+   ```
+
+2. Install Vellum as
+   [its own guide](https://github.com/vellum-dev/vellum-cli#installation) says.
+3. Then install AppLoad, and with it an extension that starts it:
+
+   ```sh
+   vellum add appload tripletap
+   ```
+
+4. **Press the power button three times** quickly. The tablet starts its interface
+   anew, and AppLoad is in the menu. You do the same after every restart of the
+   tablet.
+
+## Getting Aperio
+
+### The finished file
+
+GitHub builds the app from every change. You have to be signed in there.
+
+1. Open the
+   [latest successful builds](https://github.com/aperio-cal/remarkable/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess)
+   and choose the topmost.
+2. At the bottom of that page, under **Artifacts**, download **aperio**. GitHub
+   keeps it for 90 days.
+3. Unpack the ZIP file. It holds `aperio.tar`. Leave that one packed.
+
+### Building it yourself
+
+Instead, you can build the file. That works on a **64-bit ARM computer with
+Linux**, such as a Raspberry Pi with a 64-bit system, or a virtual machine on a
+Mac with Apple silicon. Its glibc must not be newer than 2.39, or the program does
+not start on the tablet: Ubuntu 22.04 and 24.04 and Debian 12 fit. Ours is built on
+Ubuntu 22.04.
+
+You need [Rust](https://rustup.rs), Git and a C compiler (`build-essential`).
+
+```sh
+git clone --recurse-submodules https://github.com/aperio-cal/remarkable
+cd remarkable
+cargo build --release --locked
+cargo xtask bundle target/release/aperio aperio
+tar -cf aperio.tar aperio
+```
+
+### Trying it without a tablet
+
+On any computer with Rust the app also runs in a terminal. What you would tap has a
+number there.
+
+```sh
+cargo run -- --text some-folder en
+```
+
+## Copying it to the tablet
+
+1. Connect the tablet with the USB cable, and open a terminal on the computer in
+   the folder that holds `aperio.tar`.
+2. Copy the file. The password is the one from above.
 
    ```sh
    scp -O aperio.tar root@10.11.99.1:/tmp/
    ```
 
-4. Unpack it there:
+3. Unpack it there:
 
    ```sh
    ssh root@10.11.99.1 tar -xf /tmp/aperio.tar -C /home/root/xovi/exthome/appload
    ```
 
-5. Open AppLoad on the tablet, tap "Reload" at the top right, and then Aperio.
+4. Open AppLoad on the tablet, tap "Reload" at the top right, and then Aperio.
 
 ## The first start
 
@@ -127,6 +213,17 @@ worked the last time. There you can:
 
 Cleaning up old data and the log are only on the computer and the phone.
 
+## If it does not start
+
+- **AppLoad is not there** after a restart: press the power button three times.
+- **Aperio is not in AppLoad:** tap "Reload". If it is still missing, look whether
+  the folder `/home/root/xovi/exthome/appload/aperio` exists on the tablet.
+- **After an update of the system** neither starts: sign in to the tablet by `ssh`
+  and run `vellum upgrade`. If AppLoad does not support the new version yet, you
+  have to wait for it.
+
+Anything else you find, please [report it](https://github.com/aperio-cal/aperio/issues).
+
 ## What is different on the tablet
 
 - **No reminders.** The tablet cannot speak up at a certain time. The reminders of
@@ -145,9 +242,9 @@ at them.
 
 ## Updating and removing
 
-For a new version, close Aperio on the tablet and go through the steps under
-[Installing](#installing) once more. You do not need "Reload" for it. Your data
-stays.
+For a new version, close Aperio on the tablet, get the new file and
+[copy it](#copying-it-to-the-tablet) as you did the first time. You do not need
+"Reload" for it. Your data stays.
 
 To remove Aperio and its data:
 

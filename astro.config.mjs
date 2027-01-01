@@ -125,7 +125,7 @@ export default defineConfig({
     starlight({
       head: [{ tag: 'script', content: OLD_BASE_REDIRECT }],
       title: 'Aperio',
-      tagline: 'Accessible, keyboard-first calendar, tasks & contacts.',
+      tagline: 'Accessible calendar, tasks & contacts for computer, phone and reMarkable.',
       defaultLocale: 'root',
       locales: {
         root: { label: 'English', lang: 'en' },
