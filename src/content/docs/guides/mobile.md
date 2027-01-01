@@ -59,7 +59,7 @@ concepts), adapted to the way VoiceOver and TalkBack work:
   - With **TalkBack**, open the **actions menu** (swipe up then right) and
     choose an action.
 - **Live announcements.** Status changes are announced without moving the focus
-  – "Task done", "Event saved", the synchronization result, due reminders –
+  – "Task done", that an event was created, the synchronization result, due reminders –
   exactly as on the desktop. When you page to days whose events the app has
   not read yet, it says "Loading …" after half a second, and the days fill in
   as soon as their events are read – also while your accounts are being

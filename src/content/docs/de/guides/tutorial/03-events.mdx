@@ -2,21 +2,79 @@
 title: "03 – Termine"
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
 In diesem Kapitel legst du Termine an, bearbeitest und verschiebst sie und
 richtest Wiederholungen ein.
 
 ## Einen Termin anlegen
 
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
 1. Wechsle in eine Kalenderansicht (z. B. **Woche**, siehe
    [Kapitel 06](/de/guides/tutorial/06-views/)).
-2. Navigiere mit den Pfeiltasten zum gewünschten Tag bzw. zur Uhrzeit.
-3. Lege ein Ereignis an: **Termin schnell anlegen** (`Strg+N`) öffnet den
-   Schnell-Dialog, **Neuer Termin** (`Strg+Umschalt+N`) das vollständige
-   Formular – oder über das Kontextmenü. Der gerade markierte Zeitpunkt
-   wird als Startzeit vorgeschlagen.
-4. Im Dialog gibst du mindestens einen **Titel** ein.
+2. Navigiere mit den Pfeiltasten zum gewünschten Tag.
+3. Drücke `Strg+N` oder wähle **Neuer Termin** in der Werkzeugleiste: Der
+   Schnell-Dialog **Termin schnell anlegen** öffnet sich für diesen Tag.
+   `Strg+Umschalt+N` öffnet gleich das vollständige Formular. In der Wochen- und
+   der Monatsansicht geht auch `Eingabe` auf einem leeren Tag, in der
+   Monatsansicht außerdem ein Doppelklick auf einen Tag; Aperio fragt dann, ob
+   du einen Termin oder eine Aufgabe willst.
+4. Gib mindestens einen **Titel** ein.
+5. **Anlegen** legt den Termin an. Im Schnell-Dialog führt **Weitere
+   Details …** stattdessen ins vollständige Formular.
 
-Im Termin-Dialog kannst du außerdem festlegen:
+> **Screenreader-Hinweis:** Beim Anlegen springt der Fokus in das
+> Titelfeld des Dialogs. Mit `Tab`/`Umschalt+Tab` gehst du die Felder
+> durch; `Esc` bricht ab, ohne zu speichern. Ist der Termin angelegt,
+> bestätigt es eine Live-Region, z. B. „Termin „Mittagessen“ wurde angelegt.“
+> In der Ansicht werden Termine beim Markieren mit Titel, Uhrzeit und Kalender
+> angesagt.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+1. Öffne den Tab **Kalender** und geh zum gewünschten Tag (siehe
+   [Kapitel 06](/de/guides/tutorial/06-views/)).
+2. Wähle **Neuer Termin**. Ein Schnell-Formular öffnet sich für diesen Tag.
+3. Gib mindestens einen **Titel** ein. Startdatum, Startzeit und Kalender stehen
+   auch da.
+4. **Anlegen** legt den Termin an. **Weitere Details …** führt stattdessen in
+   den vollständigen Editor; dort stehen **Speichern** und **Abbrechen** immer
+   oben.
+
+In der Wochenansicht, der Monatsansicht und der Agenda steht **Neuer Termin**
+auch unter den Aktionen jeder Tagesüberschrift. Ohne Screenreader drückst du
+lange auf die Überschrift.
+
+> **Screenreader-Hinweis:** Im Schnell-Formular ist der Fokus im Titelfeld, und
+> die Tastatur ist offen. Mit VoiceOver legst du durch Doppeltippen mit zwei
+> Fingern überall in einer Kalenderansicht einen neuen Termin für diesen Tag an;
+> TalkBack hat keine solche Geste. Ist der Termin angelegt, hörst du es, z. B.
+> „Termin „Mittagessen“ wurde angelegt.“
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+1. Öffne **Tag** oder **Woche** und blättere zum gewünschten Tag.
+2. Tippe oben rechts auf **Neuer Termin**. Das Formular öffnet sich für den Tag,
+   der gezeigt wird, in der Woche für heute, oder für ihren ersten Tag, wenn
+   heute nicht darin liegt.
+3. Tippe auf eine Zeile, um sie auszufüllen: den **Titel**, den jeder Termin
+   braucht, und Tag und Uhrzeit. Den Tag wählst du in einem Monat, die Uhrzeit in
+   einem Raster aus Stunden und danach aus Minuten.
+4. Tippe oben auf **Speichern**.
+
+Oben im Formular kannst du noch von **Termin** zu **Aufgabe** wechseln. Schließt
+du Aperio, während ein Formular offen ist, geht verloren, was du getippt hast.
+Felder für Erinnerungen, Klänge und Online-Meetings hat das Tablet nicht; trag
+sie am Computer oder am Handy nach.
+
+</TabItem>
+</Tabs>
+
+Im vollständigen Formular kannst du außerdem festlegen:
 
 - **Beginn und Ende** (oder **Ganztägig**) mit ihren Zeitzonen (siehe
   [Die Zeitzone eines Termins](#die-zeitzone-eines-termins)),
@@ -33,8 +91,7 @@ Im Termin-Dialog kannst du außerdem festlegen:
 > Mitternacht und über mehrere Tage hinweg. Änderst du das **Ende**, ändert
 > sich nur die Dauer; ein Ende vor dem Beginn wird auf den Beginn gesetzt. Neue
 > Termine starten zur nächsten halben Stunde (an einem anderen Tag: 9:00 Uhr)
-> und dauern eine Stunde. Das gilt auf dem Desktop und in der mobilen App
-> gleichermaßen.
+> und dauern eine Stunde. Das ist auf jedem Gerät gleich.
 
 > **Schließen, ohne zu speichern:** Hast du etwas geändert, fragt Aperio beim
 > Schließen „Änderungen verwerfen?“. **Weiter bearbeiten** führt zurück ins
@@ -43,20 +100,48 @@ Im Termin-Dialog kannst du außerdem festlegen:
 > du getippt, aber noch nicht hinzugefügt hast: ein Teilnehmer oder eine
 > Unteraufgabe.
 
-> **Eigene Farbe:** Neben dem Farb-Label-Auswahlfeld findest du die
-> Schaltfläche **„Andere Farbe…"**. Damit komponierst du spontan eine
-> beliebige Farbe (Hex-Wert oder Farbfeld) und wendest sie direkt an – ohne
-> erst in die Einstellungen zu müssen. Optional übernimmst du sie dabei als
-> benanntes Label in deine Palette. Dieselbe Möglichkeit bietet in der
-> Seitenleiste das Kontextmenü **Farbe → Andere…** an Kalendern und Listen.
+**Eine eigene Farbe** kannst du jedem Termin geben, einem neuen oder einem, den
+es schon gibt:
 
-> **Einzelnen Termin umfärben:** Neben dem Dialog kannst du einen Termin
-> direkt über sein **Rechtsklick-Menü** (Untermenü **Farbe**) umfärben, am
-> Handy über **Farbe** unter seinen Aktionen – praktisch für eine schnelle
-> Anpassung ohne das volle Formular. Bei einem
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **Im Formular:** Wähle ein Farb-Label. Neben dem Auswahlfeld ist die
+  Schaltfläche **Andere Farbe…**. Damit komponierst du spontan eine beliebige
+  Farbe (Hex-Wert oder Farbfeld) und wendest sie direkt an – ohne erst in die
+  Einstellungen zu müssen. Optional übernimmst du sie dabei als benanntes Label
+  in deine Palette.
+- **Ohne das Formular:** Öffne das Kontextmenü des Termins (Rechtsklick oder
+  `Umschalt+F10`) und wähle im Untermenü **Farbe** ein Label.
+
+In der Seitenleiste haben auch Kalender und Listen im Kontextmenü den Eintrag
+**Farbe**; mit **Andere…** komponierst du dort eine beliebige.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Im Editor:** Wähle unter **Farbe** ein Farb-Label.
+- **Ohne den Editor:** Wähle **Farbe** unter den Aktionen des Termins. Ohne
+  Screenreader drückst du lange auf den Termin.
+
+Ist die gewünschte Farbe nicht dabei, lege sie zuerst als Label an, unter
+**Einstellungen → Farb-Labels**. Ein Termin, der am Desktop eine andere Farbe
+bekommen hat, behält sie.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Tippe auf den Termin, um ihn zu öffnen, und wähle eine unter **Farb-Label**.
+**(Kein Label)** nimmt die Farbe wieder weg. Eine beliebige Farbe komponierst du
+am Computer.
+
+</TabItem>
+</Tabs>
+
+> **Einzelnen Termin umfärben:** Bei einem
 > Serientermin gilt die Farbe der ganzen Serie; ein einzeln geändertes
 > Vorkommen bekommt sie zusätzlich selbst, damit auch der Termin, den du
-> angeklickt hast, sie zeigt. Wo der
+> gewählt hast, sie zeigt. Wo der
 > Anbieter des Kalenders eine Pro-Termin-Farbe speichern kann (lokale
 > Kalender und farbfähige CalDAV-Server), reist die Farbe mit dem Termin und
 > erscheint auch in anderen Clients. Bei iCloud, Google, Exchange/Outlook und
@@ -67,34 +152,32 @@ Im Termin-Dialog kannst du außerdem festlegen:
 > Pro-Termin-Farben setzt, werden diese jetzt ebenfalls angezeigt – nur
 > lesend, da ein abonnierter Feed nicht bearbeitet werden kann.
 
-Mit **Speichern** wird der Termin angelegt; eine Live-Region bestätigt
-„Termin gespeichert".
-
 > **Teilnehmer benachrichtigen:** Organisierst du einen Termin, ist jemand
 > anderes eingeladen und unterstützt der Kalender den serverseitigen Versand
 > (iCloud, Google, Exchange/Outlook, Microsoft 365), kann der Anbieter die
 > Teilnehmer benachrichtigen – Aperio selbst versendet keine E-Mails. Bei
-> Google und Exchange/Outlook erscheint das Kontrollkästchen **Teilnehmer
-> benachrichtigen** (standardmäßig aktiv); ist es gesetzt, verschickt der
+> Google und Exchange/Outlook erscheint die Auswahl **Teilnehmer
+> benachrichtigen** (standardmäßig an); ist sie an, verschickt der
 > Anbieter beim Speichern Einladungen bzw. Aktualisierungen. iCloud und
 > Microsoft 365 informieren die Teilnehmer von sich aus über jede Änderung und
-> können nicht still speichern. Statt des Kontrollkästchens sagt der Dialog
+> können nicht still speichern. Statt der Auswahl sagt das Formular
 > das, zum Beispiel „iCloud informiert die Teilnehmer über jede Änderung“.
-> Diesen Satz erreichst du mit Tab, und er wird angesagt, wenn er beim
-> Bearbeiten erscheint, etwa wenn du den ersten Teilnehmer hinzufügst.
+> Diesen Satz erreicht dein Screenreader wie ein Feld, und er wird angesagt,
+> wenn er beim Bearbeiten erscheint, etwa wenn du den ersten Teilnehmer
+> hinzufügst.
 >
 > Der Organisator zählt nie als Teilnehmer: Ein Termin, den du in Outlook
 > angelegt hast und bei dem Outlook dich als einzigen Teilnehmer führt, hat in
 > Aperio keine Teilnehmer. Trägst du ihn selbst ein, sagt Aperio, dass er
 > ohnehin zum Termin gehört. Bei einer Besprechung, die jemand anderes
 > organisiert, kann nur diese Person Aktualisierungen verschicken; dort
-> erscheinen weder das Kontrollkästchen noch der Satz. Entfernst du den
-> letzten Teilnehmer, bleiben Kontrollkästchen oder Satz stehen, damit er
+> erscheinen weder die Auswahl noch der Satz. Entfernst du den
+> letzten Teilnehmer, bleiben Auswahl oder Satz stehen, damit er
 > eine Absage bekommen kann. Änderst du nur Titel oder Zeit, lässt Aperio die
 > Teilnehmerliste beim Anbieter genau, wie sie ist, samt ihren Antworten.
 >
-> **Löschen fragt immer erst nach**, egal ob du es im Editor, im Kalender oder
-> im Kontextmenü beginnst, und Abbrechen lässt alles, wie es ist. Bei einem
+> **Löschen fragt immer erst nach**, egal wo du es beginnst, und Abbrechen
+> lässt alles, wie es ist. Bei einem
 > Termin einer **Serie** ist die Frage, wie viel davon weg soll: **Nur diesen
 > Termin**, **Diesen und alle folgenden** (die früheren bleiben) oder die
 > **Ganze Serie**. Löschst du im Editor eines Vorkommens, gilt der Umfang, den
@@ -105,17 +188,15 @@ Mit **Speichern** wird der Termin angelegt; eine Live-Region bestätigt
 > benachrichtigt werden oder ob sie ohne Benachrichtigung entfernt wird. So
 > kannst du gezielt eine einzelne Wiederholung absagen (die Teilnehmer bekommen
 > genau für dieses Datum eine Absage), die Serie ab einem Datum beenden oder
-> alles absagen, und entscheidest jeweils, ob eine E-Mail rausgeht. Im
-> Kontextmenü und am Handy unter den Aktionen stehen dafür zwei Einträge:
-> **Absagen & Teilnehmer benachrichtigen** und **Ohne Benachrichtigung
-> entfernen**. Wählst du dort, ist diese Frage schon beantwortet. Bei iCloud und Microsoft 365 verschickt das Löschen die
+> alles absagen, und entscheidest jeweils, ob eine E-Mail rausgeht.
+> Bei iCloud und Microsoft 365 verschickt das Löschen die
 > Absage immer. Dort gibt es nichts zu wählen: Die Frage sagt, wer die
 > Teilnehmer informiert. Hat der Termin ein Online-Meeting, das mit weg kann,
 > fragt Aperio danach zuletzt.
 >
 > Verschickst du die Einladung selbst (siehe „Einladungen selbst
 > verschicken“), benachrichtigt der Kalenderserver niemanden, auch iCloud
-> nicht und auch nicht beim Löschen. Weder Kontrollkästchen noch Satz
+> nicht und auch nicht beim Löschen. Weder Auswahl noch Satz
 > erscheinen; die Aktualisierung oder Absage bietet dann Aperio an.
 
 > **Eine Einladung, die jemand anderes organisiert:** Bei iCloud – und auf
@@ -125,9 +206,7 @@ Mit **Speichern** wird der Termin angelegt; eine Live-Region bestätigt
 > Aperio so eine Besprechung schreibgeschützt: Titel, Kalender, Zeiten, Ort,
 > Beschreibung und die Gästeliste stehen alle da, jedes als eigener Halt für
 > den Screenreader, aber keines lässt sich ändern. Eine Zeile über den Feldern
-> sagt, warum. Die Beschreibung ist ein schreibgeschütztes Textfeld: Am Desktop
-> bleibt NVDA im Fokusmodus, die Pfeiltasten lesen sie Zeile für Zeile,
-> `Strg+Pfeil` Wort für Wort, und `Tab` führt weiter zum nächsten Feld.
+> sagt, warum.
 >
 > Was du weiter tun kannst: antworten (Zusagen, Vorläufig, Absagen), eigene
 > Erinnerungen setzen – angehängte, die der Kalender behält, oder eigene, die
@@ -141,10 +220,9 @@ Mit **Speichern** wird der Termin angelegt; eine Live-Region bestätigt
 > **Löschen und absagen**. Beim Überspringen eines einzelnen Termins steht
 > derselbe Satz über den gewohnten Umfang-Schaltflächen. Die Serie eines
 > anderen früher zu beenden, wird nicht angeboten – der Server würde es
-> ablehnen. Auf einen anderen Tag oder eine andere Zeit ziehen geht ebenfalls
-> nicht, und Aperio sagt das. In einen anderen Kalender verschieben geht
-> weiter, im Dialog **Verschieben oder kopieren** wie durch Ziehen auf einen
-> Kalender in der Seitenleiste; vorher fragt Aperio, denn deine Kopie wird
+> ablehnen. Auf einen anderen Tag oder eine andere Zeit verschieben geht
+> ebenfalls nicht, und Aperio sagt das. In einen anderen Kalender verschieben
+> geht weiter; vorher fragt Aperio, denn deine Kopie wird
 > dabei gelöscht, und die verschobene Kopie hat keine Teilnehmer. Der
 > Organisator bekommt eine Absage – außer bei einer Einladung, von der dein
 > Kalender ihm nichts sagt (etwa einer aus einer Datei importierten); dann
@@ -164,33 +242,23 @@ Mit **Speichern** wird der Termin angelegt; eine Live-Region bestätigt
 > nur Aperio meldet, und eine Farbe vergeben; **Speichern** schreibt nur das,
 > nie etwas in den Kalender, auch bei einem Termin ohne Titel. Ein Vorkommen
 > einer Serie öffnet die Serie mit den Zeiten dieses Vorkommens, ohne nach
-> dem Umfang zu fragen, auch aus einer Erinnerung. Löschen, Antworten und das
-> Benachrichtigen von Teilnehmern gibt es hier nicht. In den Ansichten sagen
-> die Entf-Taste, Strg+D und das Ziehen, dass sich der Kalender nicht
-> bearbeiten lässt. **Kopieren nach …** im Kontextmenü legt eine Kopie in
-> einem deiner Kalender an; **Verschieben oder kopieren** bietet hier nur das
-> Kopieren an.
->
-> Am Handy gilt dasselbe: Die Zeile bietet Ansehen, **Kopieren nach …**,
-> Gruppieren und **Farbe** an, aber weder Löschen noch Verschieben. An Termine
-> aus einem schreibgeschützten Kalender des Telefons selbst (Feiertage, Geburtstage, ein im System abonnierter
-> Kalender) erinnert Aperio nicht, deshalb bietet es dort keine Erinnerungen
-> an; die stellst du in der Kalender-App des Telefons ein. Die Farbe lässt
-> sich ändern.
+> dem Umfang zu fragen, auch aus einer Erinnerung. Löschen, Verschieben,
+> Antworten und das Benachrichtigen von Teilnehmern gibt es hier nicht. Eine
+> Kopie in einem deiner eigenen Kalender kannst du anlegen.
 
 > **Verfügbarkeit prüfen:** Hat ein Termin Teilnehmer und unterstützt der
 > Kalender die Server-Terminplanung, erscheint die Schaltfläche
 > **Verfügbarkeit prüfen**, unter **Teilnehmer benachrichtigen**, wenn es da
 > ist, und auch bei einer Besprechung, die jemand anderes organisiert. Sie
 > fragt für das aktuell
-> eingestellte Zeitfenster ab, welche Teilnehmer **frei** oder **belegt**
-> sind, und zeigt das Ergebnis pro Teilnehmer mit einer Zusammenfassung an
-> (die Live-Region kündigt es an). Antwortet ein Anbieter nicht (fehlende
-> Berechtigung), gilt der Teilnehmer als „frei/unbekannt".
+> eingestellte Zeitfenster ab, welche Teilnehmer **frei** oder
+> **beschäftigt** sind, und zeigt das Ergebnis pro Teilnehmer mit einer
+> Zusammenfassung an, die dein Screenreader ansagt. Antwortet ein
+> Anbieter nicht (fehlende Berechtigung), gilt der Teilnehmer als frei.
 
 > **Einladungen beantworten (RSVP):** Öffnest du ein Meeting, zu dem du
-> eingeladen wurdest (iCloud, Google, Exchange/Outlook), erscheint oben im
-> Dialog **Deine Antwort** mit den Schaltflächen **Zusagen**, **Vorläufig**
+> eingeladen wurdest (iCloud, Google, Exchange/Outlook), erscheint dort
+> **Deine Antwort** mit den Schaltflächen **Zusagen**, **Vorläufig**
 > und **Absagen** – die aktuelle Antwort ist hervorgehoben. Deine Antwort
 > geht automatisch an den Organisator. Bei einer Serie gilt sie für das, was
 > du geöffnet hast: **Nur diesen Termin** antwortet nur diesem einen Termin,
@@ -203,39 +271,134 @@ Mit **Speichern** wird der Termin angelegt; eine Live-Region bestätigt
 > siehst du stattdessen den Antwortstatus aller Teilnehmer; der Organisator
 > ist nicht darunter.
 
+**Einladungen und schreibgeschützte Kalender auf deinem Gerät:**
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **Antworten:** **Deine Antwort** steht oben im Dialog.
+- **Lesen:** Jedes Feld ist ein Halt, den du mit `Tab` erreichst. Die
+  Beschreibung ist ein schreibgeschütztes Textfeld: NVDA bleibt im Fokusmodus,
+  die Pfeiltasten lesen sie Zeile für Zeile, `Strg+Pfeil` Wort für Wort, und
+  `Tab` führt weiter zum nächsten Feld.
+- **Eine Einladung in einen anderen Kalender verschieben:** **Verschieben
+  nach …** im Kontextmenü des Termins öffnet den Dialog **Verschieben oder
+  kopieren**. Du kannst den Termin auch auf einen Kalender in der Seitenleiste
+  ziehen.
+- **In einem schreibgeschützten Kalender** sagen die Entf-Taste, `Strg+D` und das
+  Ziehen, dass sich der Kalender nicht bearbeiten lässt. **Kopieren nach …** im
+  Kontextmenü legt eine Kopie in einem deiner Kalender an; **Verschieben oder
+  kopieren** bietet hier nur das Kopieren an.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Antworten:** **Deine Antwort** steht weit unten im Editor, hinter den
+  Teilnehmern.
+- **Lesen:** Jedes Feld ist ein Halt, mit seinem Namen und seinem Inhalt.
+- **Eine Einladung in einen anderen Kalender verschieben:** Wähle
+  **Verschieben/Kopieren** unter den Aktionen des Termins.
+- **In einem schreibgeschützten Kalender** sind die Aktionen des Termins
+  **Termin ansehen**, **Kopieren nach …**, Gruppieren und **Farbe**, aber weder
+  Löschen noch Verschieben.
+
+An Termine aus einem schreibgeschützten Kalender des Handys selbst (Feiertage,
+Geburtstage, ein im System abonnierter Kalender) erinnert Aperio nicht, deshalb
+bietet es dort keine Erinnerungen an; die stellst du in der Kalender-App des
+Handys ein. Die Farbe lässt sich ändern.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Tippe auf den Termin, um ihn zu lesen. Du kannst ihm eine Farbe geben und eine
+Einladung am Ende des Formulars löschen. Antworten, Erinnerungen setzen, einen
+Klang wählen, die Verfügbarkeit prüfen und kopieren geht am Tablet nicht; das
+machst du am Computer oder am Handy.
+
+</TabItem>
+</Tabs>
+
 ## Termine bearbeiten, verschieben, löschen
 
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
 - **Bearbeiten:** Termin markieren und mit `Eingabe` öffnen, ihn
-  **doppelklicken** oder über das Kontextmenü **Bearbeiten** wählen.
+  **doppelklicken** oder im Kontextmenü (Rechtsklick oder `Umschalt+F10`)
+  **Bearbeiten …** wählen.
 - **Verschieben:** Im Dialog die Zeiten ändern – das funktioniert
-  zuverlässig und screenreader-freundlich. Per Maus kannst du einen Termin
-  auch auf einen **anderen Tag** in der Wochen- oder Monatsansicht ziehen,
-  dann behält er seine Dauer und seine Uhrzeit in seiner Zeitzone. Liegt
-  zwischen dem alten und dem neuen Tag eine Zeitumstellung, kann er auf
-  deinem Gerät dabei eine Stunde früher oder später beginnen, und Aperio sagt
-  die neue Uhrzeit an. Rückt er dadurch über Mitternacht, zählt Aperio die
-  Tage so, dass er auf dem Tag landet, auf den du ihn ziehst; zeigt dein
-  Gerät ihn an diesem Tag gar nicht, nennt die Ansage den Tag, an dem er
-  steht. Ziehst du ihn in das Stundenraster der
-  Tages- oder Wochenansicht, bekommt er die Uhrzeit, an der du ihn
-  loslässt. Auf einen **Kalender in der Seitenleiste** gezogen, wandert er in
-  diesen Kalender, bei einer Serie immer die ganze Serie; die Ansage sagt es
-  dazu. Behält der Zielkalender einige seiner Erinnerungen nicht
-  (etwa eine nach Beginn bei Google oder eine zweite bei Exchange), fragt
-  Aperio vorher, beim Ziehen wie im Dialog **Verschieben oder kopieren**
-  („Trotzdem verschieben?“ bzw. „Trotzdem kopieren?“). Bei Serienterminen fragt Aperio, ob nur dieser Termin oder
-  die ganze Serie verschoben werden soll. Die ganze Serie verschiebt jeden
-  Termin um so viele Tage, wie du ziehst: Aus „jeden Montag“ wird „jeden
-  Dienstag“, und das Enddatum wandert mit. Liegt die Serie auf deinem Gerät
-  nahe Mitternacht, kann der gezogene Termin in Wochen zwischen zwei
-  Zeitumstellungen dabei einen Tag daneben stehen; die Ansage nennt dann Tag
-  und Uhrzeit. Manche Regeln lassen sich so nicht
-  verschieben, etwa „am zweiten Sonntag jedes Monats“ oder ein Tag nach dem
-  28.; dann sagt Aperio, warum, und bietet an, nur diesen Termin zu
-  verschieben. Siehe auch **Einzeln geänderte oder gelöschte Termine** unten.
-- **Löschen:** Termin markieren und **Löschen** wählen (Standard: `Entf`).
-  Vor dem Löschen wird nachgefragt. Hat der Termin ein
-  [Webex-Meeting](/de/guides/webex/), fragt Aperio auch, ob es mitgehen soll.
+  zuverlässig und screenreader-freundlich. Per Maus kannst du den Termin auch
+  ziehen, siehe unten.
+- **In einen anderen Kalender verschieben oder kopieren:** Im Kontextmenü
+  **Verschieben nach …** oder **Kopieren nach …** wählen, oder im Dialog einen
+  anderen Kalender.
+- **Löschen:** Termin markieren und **Löschen** wählen (Standard: `Entf`), auch
+  im Kontextmenü. Bei einer Besprechung, deren Teilnehmer benachrichtigt werden
+  können, stehen dort stattdessen zwei Einträge: **Absagen & Teilnehmer
+  benachrichtigen** und **Ohne Benachrichtigung entfernen**. Wählst du dort, ist
+  die Frage nach der Benachrichtigung schon beantwortet.
+
+**Mit der Maus ziehen:** Ziehst du einen Termin in der Wochen- oder
+Monatsansicht auf einen **anderen Tag**, behält er seine Dauer und seine Uhrzeit
+in seiner Zeitzone. Liegt zwischen dem alten und dem neuen Tag eine
+Zeitumstellung, kann er auf deinem Gerät dabei eine Stunde früher oder später
+beginnen, und Aperio sagt die neue Uhrzeit an. Rückt er dadurch über
+Mitternacht, zählt Aperio die Tage so, dass er auf dem Tag landet, auf den du
+ihn ziehst; zeigt dein Gerät ihn an diesem Tag gar nicht, nennt die Ansage den
+Tag, an dem er steht. Ziehst du ihn in das Stundenraster der Tages- oder
+Wochenansicht, bekommt er die Uhrzeit, an der du ihn loslässt. Auf einen
+**Kalender in der Seitenleiste** gezogen, wandert er in diesen Kalender, bei
+einer Serie immer die ganze Serie; die Ansage sagt es dazu.
+
+Ziehst du einen Serientermin, fragt Aperio, ob nur dieser Termin oder die ganze
+Serie verschoben werden soll. Die ganze Serie verschiebt jeden Termin um so
+viele Tage, wie du ziehst: Aus „jeden Montag“ wird „jeden Dienstag“, und das
+Enddatum wandert mit. Liegt die Serie auf deinem Gerät nahe Mitternacht, kann
+der gezogene Termin in Wochen zwischen zwei Zeitumstellungen dabei einen Tag
+daneben stehen; die Ansage nennt dann Tag und Uhrzeit. Manche Regeln lassen sich
+so nicht verschieben, etwa „am zweiten Sonntag jedes Monats“ oder ein Tag nach
+dem 28.; dann sagt Aperio, warum, und bietet an, nur diesen Termin zu
+verschieben.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Bearbeiten:** Tippe auf den Termin, mit Screenreader doppelt.
+- **Verschieben:** Ändere im Editor die Zeiten.
+- **In einen anderen Kalender verschieben oder kopieren:** Wähle
+  **Verschieben/Kopieren** oder **Kopieren nach …** unter den Aktionen des
+  Termins, oder im Editor einen anderen Kalender.
+- **Löschen:** Wähle **Löschen** unter den Aktionen des Termins oder am Ende des
+  Editors. Bei einer Besprechung, deren Teilnehmer benachrichtigt werden können,
+  gibt es stattdessen zwei Aktionen: **Absagen & Teilnehmer benachrichtigen**
+  und **Ohne Benachrichtigung entfernen**. Wählst du eine davon, ist die Frage
+  nach der Benachrichtigung schon beantwortet.
+
+Zu den Aktionen kommst du so: Mit VoiceOver wischst du nach oben oder unten, mit
+TalkBack öffnest du das Aktionsmenü. Ohne Screenreader drückst du lange auf den
+Termin.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+- **Bearbeiten:** Tippe auf den Termin.
+- **Verschieben:** Ändere im Formular den Tag, die Uhrzeit oder den Kalender und
+  tippe auf **Speichern**.
+- **Löschen:** Öffne den Termin und tippe am Ende des Formulars auf **Löschen**.
+
+Kopieren lassen sich Termine am Tablet nicht; das machst du am Computer oder am
+Handy.
+
+</TabItem>
+</Tabs>
+
+Vor dem Löschen wird nachgefragt. Hat der Termin ein
+[Webex-Meeting](/de/guides/webex/), fragt Aperio auch, ob es mitgehen soll.
+Verschiebst oder kopierst du einen Termin in einen Kalender, der einige seiner
+Erinnerungen nicht behält (etwa eine nach Beginn bei Google oder eine zweite bei
+Exchange), fragt Aperio vorher, zum Beispiel „Trotzdem verschieben?“ oder
+„Trotzdem kopieren?“. Lies **Einzeln geänderte oder gelöschte Termine** unten,
+bevor du eine ganze Serie verschiebst.
 
 Hat jemand anderes den Termin inzwischen geändert, oder du selbst auf einem
 anderen Gerät, bleibt beides erhalten: dein neuer Titel und der neue Ort von
@@ -248,7 +411,7 @@ ihn siehst.
 
 ## Wiederkehrende Termine
 
-Im Termin-Dialog unter **Wiederholung** wählst du ein Muster:
+Im Formular des Termins unter **Wiederholung** wählst du ein Muster:
 
 - täglich, wöchentlich (mit Wochentagen), monatlich, jährlich,
 - ein **Ende** (nie, nach X Malen, bis zu einem Datum).
@@ -260,23 +423,57 @@ letzten Sonntag an. Kommt eine Serie aus einem anderen Kalender oder einer
 Datei und hat eine Wiederholung, die der Kalender nicht speichern kann, etwa
 am 1. und am 15., sagt Aperio das beim Speichern und ändert nichts.
 
-Die Kalender unter **Dieses Gerät** auf dem Handy bieten keine Wiederholung
-an: Dort schreibt Aperio noch keine Wiederholungen. Lege eine Serie in einem
-anderen Kalender an. Soll trotzdem eine Serie dorthin, weil du sie
-verschiebst, kopierst oder importierst oder weil du die Wiederholung vor dem
-Kalender gewählt hast, sagt Aperio, dass dieser Kalender keine Serientermine
-speichern kann, und ändert nichts: Eine Serie, die du verschieben wolltest,
-bleibt, wo sie ist. Serien, die du in der Kalender-App deines Handys angelegt
-hast, zeigt Aperio Termin für Termin. Änderst oder löschst du dort einen, gilt
-das immer **nur für diesen Termin**; die ganze Serie änderst du in der
-Kalender-App. Auf Android geht das nicht bei Serien in einem Kalender, der mit
-keinem Konto abgeglichen wird, und bei solchen, die noch nicht abgeglichen sind:
-Dann sagt Aperio es und ändert nichts.
-
 Beim Bearbeiten oder Löschen eines wiederkehrenden Termins fragt Aperio vorab,
 ob sich die Änderung auf **nur diesen Termin**, **diesen und alle folgenden**
 oder die **ganze Serie** beziehen soll – dieselben drei Umfänge wie bei anderen
-Kalendern (Google, Outlook). **Diesen und alle folgenden** teilt die Serie am
+Kalendern (Google, Outlook). Der Titel des Formulars nennt deine Wahl, etwa
+**Nur diesen Termin bearbeiten**.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **Die Frage** ist ein Dialog mit einer Schaltfläche für jeden Umfang.
+- **Das Formular** liest beim Öffnen seinen Titel vor. Es wiederholt deine Wahl
+  im schreibgeschützten Feld **Anwenden auf**, das du wie jedes andere Feld mit
+  `Tab` erreichst.
+- **Duplizieren:** Markiere einen Termin der Serie und drücke `Strg+D`, oder
+  wähle **Duplizieren** im Kontextmenü.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Die Frage** ist ein Pop-up des Systems; auf Android ist sie ein Dialog von
+  Aperio, denn das Pop-up von Android zeigt nur drei Knöpfe.
+- **Der Editor** wiederholt deine Wahl im Feld **Anwenden auf**.
+- **Duplizieren:** Wähle **Duplizieren** unter den Aktionen eines Termins der
+  Serie.
+
+Die Kalender unter **Dieses Gerät** bieten keine Wiederholung an: Dort schreibt
+Aperio noch keine Wiederholungen. Lege eine Serie in einem anderen Kalender an.
+Soll trotzdem eine Serie dorthin, weil du sie verschiebst, kopierst oder
+importierst oder weil du die Wiederholung vor dem Kalender gewählt hast, sagt
+Aperio, dass dieser Kalender keine Serientermine speichern kann, und ändert
+nichts: Eine Serie, die du verschieben wolltest, bleibt, wo sie ist. Serien, die
+du in der Kalender-App deines Handys angelegt hast, zeigt Aperio Termin für
+Termin. Änderst oder löschst du dort einen, gilt das immer **nur für diesen
+Termin**; die ganze Serie änderst du in der Kalender-App. Auf Android geht das
+nicht bei Serien in einem Kalender, der mit keinem Konto abgeglichen wird, und
+bei solchen, die noch nicht abgeglichen sind: Dann sagt Aperio es und ändert
+nichts.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+- **Die Frage** ist eine Seite mit einem Knopf für jeden Umfang.
+- **Die Wiederholung** hat eine eigene Seite: Tippe im Formular auf ihre Zeile.
+
+Duplizieren lassen sich Serien am Tablet nicht; das machst du am Computer oder
+am Handy.
+
+</TabItem>
+</Tabs>
+
+**Diesen und alle folgenden** teilt die Serie am
 gewählten Termin: Die früheren Termine bleiben unangetastet, dieser und jeder
 spätere werden geändert (beim Bearbeiten übernimmt ab hier eine neue Serie) oder
 entfernt (beim Löschen). Die neue Serie wiederholt sich so, wie es das Feld für
@@ -357,13 +554,10 @@ Wiederholung. Statt des Felds steht dort eine Zeile zum Lesen, etwa
 „Wiederholung: jeden Mittwoch. Ändern lässt sie sich unter „Ganze Serie“ oder
 „Diesen und alle folgenden“.“ Sie nennt die gespeicherte Regel der Serie mit
 ihrem letzten Termin, auf der Uhr der Serie. Für einen Termin, den eine andere
-Kalender-App einzeln geändert hat, steht keine Zeile da. Der Titel des Editors nennt deine Wahl, etwa **Nur diesen
-Termin bearbeiten**, und wird beim Öffnen vorgelesen. Am Desktop wiederholt das
-Formular sie im schreibgeschützten Feld **Anwenden auf**, das du wie jedes andere
-Feld mit `Tab` erreichst.
+Kalender-App einzeln geändert hat, steht keine Zeile da.
 
 > **Einzeln geänderte oder gelöschte Termine:** Verschiebst du eine ganze Serie
-> auf einen anderen Tag oder eine andere Uhrzeit, per Ziehen oder im Dialog,
+> auf einen anderen Tag oder eine andere Uhrzeit, per Ziehen oder im Formular,
 > bleiben manche Einzeltermine an ihrem alten Datum hängen: Termine, die in
 > einem externen Kalender (iCloud, Google) für sich geändert wurden, und
 > Termine, die in einem Google-Kalender gelöscht wurden, auch wenn du sie in
@@ -371,16 +565,16 @@ Feld mit `Tab` erreichst.
 > auftauchen, ein geänderter doppelt erscheinen, und an der alten Stelle kann
 > ein anderer Termin fehlen. Aperio kann das nicht reparieren. Sieh dir die
 > Serie danach in der App des Kalenders an; dort lassen sich solche
-> Einzeländerungen rückgängig machen. Bei Exchange fragt Aperio vorher, im
-> Editor und wenn du die Serie mit der Maus ziehst: Exchange verwirft beim
+> Einzeländerungen rückgängig machen. Bei Exchange fragt Aperio vorher, egal
+> wie du die Serie verschiebst: Exchange verwirft beim
 > Verschieben jeden einzeln geänderten Termin, er nimmt wieder die Angaben der
 > Serie an, und gelöschte Termine löscht Aperio danach selbst wieder.
 
 > **Eine Serie in einem anderen Kalender, kopiert oder dupliziert:**
 > Verschiebst du eine ganze Serie in einen anderen Kalender, kopierst du sie,
-> duplizierst du sie (`Strg+D`, am Handy **Duplizieren** unter den Aktionen des
-> Termins) oder gibst ihr im Editor einen anderen Kalender, schreibt Aperio sie
-> dort als neue Serie. Sie nimmt die gelöschten Termine der alten mit. Einzeln geänderte Termine, etwa in Outlook, kommen
+> duplizierst du sie oder gibst ihr im Editor einen anderen Kalender, schreibt
+> Aperio sie dort als neue Serie. Sie nimmt die gelöschten Termine der alten
+> mit. Einzeln geänderte Termine, etwa in Outlook, kommen
 > unverändert mit, wenn die neue Serie in iCloud, einem anderen
 > CalDAV-Kalender, Exchange oder Google steht; bei Exchange und Google die,
 > die nicht schon vor heute vorbei waren. In jedem anderen Kalender ist ein
@@ -431,8 +625,8 @@ Feld mit `Tab` erreichst.
 > Einladung mit der Serie und, wenn du sie benachrichtigst, für jeden
 > gelöschten Termin ab heute eine Absage. Das kann bis zu einer halben Minute
 > dauern, mit vielen geänderten Terminen bis zu einer Minute. Solange zeigt
-> Aperio den Dialog **Vorgang läuft, bitte warten …**, am Desktop wie in der
-> Handy-App, ohne Knopf; `Escape` und die Zurück-Taste schließen ihn nicht, er
+> Aperio **Vorgang läuft, bitte warten …**, am Tablet **Wird gespeichert …**,
+> ohne Knopf; weder `Escape` noch die Zurück-Taste schließt das, es
 > schließt sich selbst, wenn die Arbeit getan ist. Lässt sich einer dieser
 > Termine nicht schreiben, entfernt Aperio die neue Serie wieder und sagt,
 > dass nichts geändert wurde. Gelingt auch das nicht, sagt es, dass die neue
@@ -444,8 +638,8 @@ Feld mit `Tab` erreichst.
 > **Einen schon geänderten Termin wieder ändern:** Ein Termin einer Serie, der
 > in der App des Kalenders (iCloud, Google, Exchange) für sich geändert wurde,
 > bleibt Teil seiner Serie, wenn du wieder nur diesen Termin änderst oder
-> verschiebst: im Termin-Dialog am Desktop wie in der Handy-App und per Ziehen am
-> Desktop. Einen Termin, den du in Aperio für sich geändert hast, hat Aperio
+> verschiebst, im Formular oder per Ziehen. Einen Termin, den du in Aperio für
+> sich geändert hast, hat Aperio
 > schon zu einem eigenen Termin gemacht. Eine Ausnahme macht Exchange: Dort darf
 > so ein Termin nicht auf oder über einen anderen Termin derselben Serie rücken
 > und nicht in den nächsten hineinragen. Aperio macht ihn dann zu einem eigenen
@@ -456,11 +650,6 @@ Feld mit `Tab` erreichst.
 > werden in allen Ansichten korrekt aufgeklappt – auch dann, wenn die erste
 > Wiederholung in der Vergangenheit liegt.
 
-> **Screenreader-Hinweis:** Beim Anlegen springt der Fokus in das
-> Titelfeld des Dialogs. Mit `Tab`/`Umschalt+Tab` gehst du die Felder
-> durch; `Esc` bricht ab, ohne zu speichern. In der Ansicht werden Termine
-> beim Markieren mit Titel, Uhrzeit und Kalender angesagt.
-
 ## Die Zeitzone eines Termins
 
 Jeder Termin mit Uhrzeit hat eine Zeitzone am Beginn und eine am Ende.
@@ -469,8 +658,58 @@ Beginn, wann die Termine stattfinden: Eine Serie um 9 Uhr in New York bleibt um
 9 Uhr New Yorker Zeit, auch wenn dort die Uhren umgestellt werden. Bei einem
 einzelnen Termin ändert sie nicht, wann er stattfindet. Sie ist die Uhr, auf der
 du ihn eingibst, die der Kalender speichert und die Eingeladene sehen, und sie
-geht mit, wenn er zur Serie wird. Deshalb stehen Datum und Uhrzeit im Editor in
-der Zeitzone ihres Randes:
+geht mit, wenn er zur Serie wird.
+
+So wählst du eine Zeitzone, und so fragt Aperio, wenn etwas zu entscheiden ist.
+Worum es bei den Fragen geht, steht in der Liste darunter.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **Wählen:** Drücke den Knopf **Zeitzone Beginn** hinter der Startzeit oder
+  **Zeitzone Ende** hinter der Endzeit. Eine Liste öffnet sich, mit dem Suchfeld
+  **Zeitzone suchen**.
+- **Welcher Wochentag soll gelten?** ist ein Dialog, in dem **Zeitzone nicht
+  ändern** den Fokus hat, und `Escape` tut dasselbe. Kommt die Frage beim
+  Speichern, hat stattdessen **Abbrechen** den Fokus, und `Escape` tut dasselbe.
+- **Wiederholung umschalten:** Wechseln die Felder dabei die Uhr, sagt Aperio
+  das, wenn du das Feld für die Wiederholung verlässt.
+- **Umfang wechseln** im Feld **Anwenden auf**: Aperio lädt dabei die Serie. Kann
+  es sie nicht laden, sagt es das bei jedem Wechsel zu **Diesen und alle
+  folgenden** oder **Ganze Serie**; ein neuer Wechsel versucht es noch einmal.
+  Wartet das Speichern noch auf die Serie, bricht ein Wechsel es ab; speichere
+  dann noch einmal.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Wählen:** Wähle den Knopf **Zeitzone Beginn** hinter der Startzeit oder
+  **Zeitzone Ende** hinter der Endzeit. Eine Liste öffnet sich, mit dem Suchfeld
+  **Zeitzone suchen**.
+- **Welcher Wochentag soll gelten?** ist ein Pop-up, dessen Titel der
+  Screenreader zuerst liest. Zurück, Tippen daneben und die Wischgeste von
+  VoiceOver ändern nichts. Kommt die Frage beim Speichern, zeigt Android sie in
+  einem Dialog von Aperio, denn das Pop-up von Android zeigt nur drei Knöpfe.
+- **Wiederholung umschalten:** Wechseln die Felder dabei die Uhr, sagt Aperio
+  das, wenn sich die Auswahl der Wiederholung schließt.
+- **Eine Serie, die sich nicht mehr wiederholt**, weil sie anderswo geändert
+  wurde: Aperio sagt es schon bei **Zeitzone Beginn** und **Zeitzone Ende**,
+  nicht erst beim Speichern.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+- **Wählen:** Tippe auf die Zeile **Zeitzone Beginn** oder **Zeitzone Ende**.
+  Eine Seite öffnet sich mit dem Feld **Stadt suchen**.
+- **Welcher Wochentag soll gelten?** ist eine Seite mit einem Knopf für jede
+  Antwort.
+- **Der Umfang** lässt sich im Formular nicht wechseln, es hat kein Feld
+  **Anwenden auf**: Du wählst ihn, wenn du den Termin öffnest.
+
+</TabItem>
+</Tabs>
+
+Datum und Uhrzeit stehen im Editor in der Zeitzone ihres Randes:
 
 - Hinter der Startzeit steht der Knopf **Zeitzone Beginn** mit der Zeitzone, die
   gerade gilt, etwa „Zeitzone Beginn: Berlin, Europa, UTC+01:00“, hinter der
@@ -493,7 +732,7 @@ der Zeitzone ihres Randes:
 - Ein einzelner Termin ohne Zeitzone steht auf der Uhr deines Geräts. Eine
   Serie ohne Zeitzone wiederholt sich nach UTC; ihre Felder heißen dann etwa
   **Startzeit (UTC)**.
-- Der Knopf öffnet eine Liste mit dem Suchfeld **Zeitzone suchen**. Ohne Suche
+- Die Liste der Zeitzonen lässt sich durchsuchen. Ohne Suche
   zeigt sie oben die aktuelle Zeitzone, die deines Geräts und UTC, danach
   Gruppen von Zeitzonen mit denselben Regeln, etwa „UTC+01:00, Sommerzeit
   UTC+02:00: Berlin, Paris, Rome und 13 weitere“. Ein Stadtname findet die
@@ -520,11 +759,8 @@ der Zeitzone ihres Randes:
   Tage, wie die Regel sagt (rücken die Termine dabei auf einen anderen Tag,
   steht dahinter „Termine liegen danach einen Tag früher“ oder „später“), und
   die Tage,
-  wo die Termine jetzt liegen. Am Desktop hat **Zeitzone nicht ändern** den
-  Fokus, und Escape tut dasselbe; am Handy liest der Bildschirmleser zuerst den
-  Titel, und Zurück, Tippen daneben und die Wischgeste von VoiceOver ändern
-  nichts. Lässt sich eine Antwort nicht umsetzen, fehlt ihr Knopf, und die
-  Frage sagt, warum.
+  wo die Termine jetzt liegen. Lässt sich eine Antwort nicht umsetzen, fehlt ihr
+  Knopf, und die Frage sagt, warum.
 - Hast du den Beginn einer gespeicherten Serie geändert, oder hat eine
   gespeicherte ganztägige Serie hier Uhrzeiten bekommen, speichere zuerst;
   danach lässt sich die Zeitzone wählen. Andersherum geht es in einem Schritt:
@@ -540,10 +776,8 @@ der Zeitzone ihres Randes:
   wieder einschaltest. Das klärt Aperio beim Speichern. Rücken die Termine dabei auf andere Tage, wie
   oben beschrieben, fragt es **Welcher Wochentag soll gelten?**, mit dem Knopf
   **Abbrechen** dazu: **Zeitzone nicht ändern** setzt den Beginn zurück auf die
-  Zeitzone der Serie und speichert, **Abbrechen** speichert nichts. Am Desktop
-  hat **Abbrechen** den Fokus, und Escape tut dasselbe. Auf Android fragt
-  Aperio das in einem eigenen Dialog, denn das Pop-up von Android zeigt nur
-  drei Knöpfe. Gilt dagegen, was der vorige Punkt sagt (der Beginn ist
+  Zeitzone der Serie und speichert, **Abbrechen** speichert nichts.
+  Gilt dagegen, was der vorige Punkt sagt (der Beginn ist
   geändert, oder die ganztägige Serie hat hier Uhrzeiten bekommen), kann die
   neue Zeitzone erst gelten, wenn der Beginn gespeichert ist; Aperio fragt dann
   **Ohne neue Zeitzone speichern?** und nennt die Zeitzone, auf der die Serie
@@ -565,8 +799,7 @@ der Zeitzone ihres Randes:
   speichert; hast du hier selbst **Keine eigene Zeitzone** gewählt, steht die
   Serie auf UTC. Eine Serie auf UTC, die zum einzelnen Termin wird, steht
   danach auf der Uhr deines Geräts, zum selben Zeitpunkt. Wechseln die Felder dabei
-  die Uhr, sagt Aperio das einmal, am Desktop, wenn du das Feld für die
-  Wiederholung verlässt, am Handy, wenn sich die Auswahl schließt.
+  die Uhr, sagt Aperio das einmal.
 - In iCloud und anderen CalDAV-Kalendern ziehen einzeln geänderte Termine mit,
   wenn du die Zeitzone einer Serie wechselst: Jeder bleibt zu seiner Zeit und
   ersetzt weiter den Termin der Serie, für den er geändert wurde. Verschiebst
@@ -615,8 +848,8 @@ der Zeitzone ihres Randes:
   nur Titel, Ort und Beschreibung, und Aperio nennt den Grund.
 - Gibt es eine getippte Uhrzeit an diesem Tag in ihrer Zeitzone nicht, weil
   die Uhren vorgestellt werden, sagt Aperio es am Feld. Gespeichert wird erst
-  mit einer anderen Uhrzeit. Der Schnell-Dialog legt so einen Termin auf
-  beiden Geräten ebenfalls nicht an und sagt dasselbe.
+  mit einer anderen Uhrzeit. Das Schnell-Formular legt so einen Termin
+  ebenfalls nicht an und sagt dasselbe.
 - **Nur diesen Termin** steht auf den Uhren dieses Termins. Kann
   der Kalender für einen einzelnen Termin eine eigene Zeitzone speichern
   (CalDAV, iCloud, Google), hat der Editor beide Knöpfe für die Zeitzonen.
@@ -650,9 +883,8 @@ der Zeitzone ihres Randes:
   Aperio die Serie dafür nicht laden, sagt der Editor es an der Stelle von
   **Zeitzone Beginn** und speichert nicht. Versuche es dann noch einmal, oder
   bearbeite nur diesen Termin. Wiederholt sich die Serie nicht mehr, weil sie
-  anderswo geändert wurde, sagt Aperio es beim Speichern, am Handy auch bei
-  **Zeitzone Beginn** und **Zeitzone Ende**, und speichert nichts; öffne den
-  Termin dann neu.
+  anderswo geändert wurde, sagt Aperio es beim Speichern und speichert nichts;
+  öffne den Termin dann neu.
 - Ein Termin, den du nur lesen kannst (eine Einladung, die jemand anderes
   organisiert, oder ein Termin in einem Kalender, in den Aperio nicht
   schreiben kann), steht auf den Uhren des Termins, auch ein einzelner Termin
@@ -679,11 +911,7 @@ der Zeitzone ihres Randes:
   zurückgenommen werden, sagt Aperio es einmal. Hast du die Wiederholung
   geändert und wechselst zu **Nur diesen Termin**, bleibt die Änderung für
   den Weg zurück im Formular, und Aperio sagt im selben Satz: „Die geänderte
-  Wiederholung gilt hier nicht.“ Am Desktop lädt Aperio dabei
-  die Serie: Kann es sie nicht laden, sagt es das bei jedem Wechsel zu
-  **Diesen und alle folgenden** oder **Ganze Serie**; ein neuer Wechsel
-  versucht es noch einmal. Wartet das Speichern noch auf die Serie, bricht
-  ein Wechsel es ab; speichere dann noch einmal.
+  Wiederholung gilt hier nicht.“
 - Die einzelnen Termine einer Serie bei Microsoft 365 liest Aperio vorerst ohne
   Zeitzone. Ihre Zeitzonen stehen in Lesefeldern als **Keine eigene Zeitzone
   (Uhr dieses Geräts)**, und ein Speichern lässt sie so.
@@ -708,29 +936,52 @@ Sprachassistenten hängt, und drittens im Kalender einer Kollegin, den Aperio
 ebenfalls liest. Für jeden Anbieter sind das unabhängige Termine — Aperio kann
 man es sagen.
 
-Öffnen Sie das Kontextmenü eines Termins (Rechtsklick, `Umschalt+F10`, am
-Telefon langer Druck) und wählen Sie **Gehört zusammen mit…**. Ist der Termin
-bereits gruppiert, heißt der Eintrag **Gruppierung verwalten…** — dasselbe
-Fenster, aber der Name sagt jetzt, dass es dort auch etwas zu verwalten gibt.
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Öffne das Kontextmenü eines Termins (Rechtsklick oder `Umschalt+F10`) und wähle
+**Gehört zusammen mit…**. Ist der Termin bereits gruppiert, heißt der Eintrag
+**Gruppierung verwalten…**, denn dann gibt es dort auch etwas zu verwalten.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Wähle **Gehört zusammen mit…** unter den Aktionen eines Termins. Ohne
+Screenreader drückst du lange auf den Termin. Ist er bereits gruppiert, heißt
+der Eintrag **Gruppierung verwalten…**, denn dann gibt es dort auch etwas zu
+verwalten. Die Frage nach dem Speichern, ob die anderen Kopien nachziehen sollen
+(siehe unten), ist hier ein Pop-up des Systems.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Am Tablet lässt sich eine Gruppe weder bilden noch auflösen; das machst du am
+Computer oder am Handy. Deine Gruppen kennt es aber: Ein gruppierter Termin
+steht dort einmal, mit den Namen seiner Kalender. Speicherst du eine Änderung
+daran, fragt Aperio auch hier nach den anderen Kopien.
+
+</TabItem>
+</Tabs>
+
 Der Dialog
-listet die übrigen Termine dieses Tages; wählen Sie den Zwilling und bestätigen
-Sie mit **Gruppieren**. Die Liste reicht dabei auch in **ausgeblendete
+listet die übrigen Termine dieses Tages; wähle den Zwilling und bestätige
+mit **Gruppieren**. Die Liste reicht dabei auch in **ausgeblendete
 Kalender** — der Kollegenkalender ist oft genau deshalb aus, weil er laut ist,
 und liegt dort doch die dritte Kopie. Solche Vorschläge tragen den Zusatz
 „(Kalender ausgeblendet)", damit kein Termin aus dem Nichts auftaucht. Derselbe Dialog löst einen Termin wieder heraus
 (**Diesen Termin herauslösen**) oder hebt die Gruppe ganz auf (**Gruppe
 auflösen**). Die Mitglieder stehen dort als **Liste**, und jedes lässt sich
-öffnen: So kommen Sie von der Gruppe direkt in den Editor der Kopie, die Sie
-gerade meinen, und danach wieder zurück.
+öffnen: So kommst du von der Gruppe direkt in den Editor der Kopie, die du
+gerade meinst, und danach wieder zurück.
 
 Nichts davon erreicht den Anbieter. Das Gruppieren ändert keinen der beiden
 Termine, das Auflösen lässt beide genau so zurück, wie sie waren — die Kalender
 behalten ihre Kopien, Aperio weiß nur, dass es eine Verabredung ist. Die
-Gruppierung reist wie alles andere zwischen Ihren Geräten.
+Gruppierung reist wie alles andere zwischen deinen Geräten.
 
 Ist die zweite Kopie die offensichtliche — gleicher Name, gleiche Zeit, anderer
 Kalender —, ist sie beim Öffnen des Dialogs bereits ausgewählt, mit einer Zeile,
-die sagt warum. Bestätigen ist ein Tastendruck, Widersprechen heißt, etwas
+die sagt warum. Bestätigen ist ein einziger Druck, Widersprechen heißt, etwas
 anderes zu wählen. Von sich aus gruppiert Aperio nie: In einem Büro voller
 „Team-Meeting" um 10:00 würde das zwei verschiedene Besprechungen zu einer
 Verabredung erklären, und eine falsche Gruppe versteckt eine echte Verpflichtung
@@ -738,15 +989,15 @@ hinter der Kopie von etwas anderem.
 
 Gehören beide Termine bereits zu *verschiedenen* Gruppen, verweigert Aperio die
 Zusammenführung, statt zu raten: Zwei Aussagen darüber, was ein Termin ist,
-zusammenzulegen wäre eine Entscheidung, um die Sie nie gebeten haben. Lösen Sie
-zuerst einen davon heraus.
+zusammenzulegen wäre eine Entscheidung, um die du nie gebeten hast. Löse zuerst
+einen davon heraus.
 
 ### Was sich mit einer Gruppe ändert
 
 **Eine Zeile statt vier.** Jede Ansicht zeigt die Verabredung einmal, und die
 Zeile sagt, wofür sie steht: „ein Termin mit 2 weiteren, in Arbeit, Privat". Die
 Zahl gehört der Gruppe — eine Kopie in einem abgeschalteten Kalender zählt mit
-und passt so zu dem, was Sie zu haben wissen.
+und passt so zu dem, was du zu haben weißt.
 
 Sichtbar ist es auch: Eine gefaltete Zeile trägt eine kleine Marke — „3×" für
 die Verabredung und ihre zwei weiteren Kopien.
@@ -754,7 +1005,7 @@ die Verabredung und ihre zwei weiteren Kopien.
 Eine Ausnahme, und die ist Absicht: Sind die Kopien **auseinandergelaufen** —
 eine wurde verschoben, die andere nicht —, wird NICHT gefaltet. Jede bleibt
 sichtbar und sagt es, mit einer hervorgehobenen Marke („3× ≠"). Die Gruppe
-stimmt dann nicht mehr, und genau das ist das Einzige, was Sie sehen müssen.
+stimmt dann nicht mehr, und genau das ist das Einzige, was du sehen musst.
 
 **Ein Bearbeiten statt vier.** Nach dem Speichern einer Änderung an einem
 gruppierten Termin fragt Aperio, ob die anderen Kopien nachziehen sollen — und
@@ -765,8 +1016,6 @@ ihrem **Kalender** benannt: Der Titel ist auf allen derselbe — das macht sie j
 zur Gruppe. Auch eine Kopie, die eine fremde Einladung ist und auf die der
 Anbieter nur antworten lässt, bleibt, wie sie ist, und Aperio nennt sie.
 
-Am Handy ist die Frage ein Pop-up des Systems und sagt dasselbe.
-
 Ist ein Anbieter gerade nicht erreichbar, warten die Kopien wie jede andere
 Änderung, und Aperio sagt das dazu. Jede steht für sich unter
 **Ausstehende Änderungen**. Was sonst nicht wartet, wartet auch hier nicht,
@@ -774,14 +1023,14 @@ etwa eine andere Uhrzeit für eine Serie mit geänderten oder gelöschten
 Terminen.
 
 Läuft alles wie angekündigt, sagt Aperio nur kurz, wie viele Kopien es geändert
-hat. Geht etwas schief, bekommen Sie einen Bericht: welche Kopie nicht geändert
+hat. Geht etwas schief, bekommst du einen Bericht: welche Kopie nicht geändert
 wurde und warum; **Rest erneut versuchen** nimmt genau die noch
-einmal vor. Halb mitgezogen ist der eine Zustand, den Sie sehen müssen. Anders
+einmal vor. Halb mitgezogen ist der eine Zustand, den du sehen musst. Anders
 eine Kopie, deren Serie ab dem Schnitt oder deren Einzelkopie an ihrem Tag
 möglicherweise doppelt steht: Ihr neuer Teil oder ihre Kopie ist angelegt, oder
 vielleicht, wenn die Antwort verloren ging; deshalb wird sie nicht noch einmal
-angeboten, und ein Hinweis nennt stattdessen ihren Kalender und den Tag. Prüfen
-Sie sie dort. Gibt es nur solche Hinweise, stehen
+angeboten, und ein Hinweis nennt stattdessen ihren Kalender und den Tag. Prüfe
+sie dort. Gibt es nur solche Hinweise, stehen
 sie im Bericht, ohne **Rest erneut versuchen**.
 
 Bei Exchange kann das Mitziehen an die ganze Serie einer Kopie dazu führen, dass
@@ -796,11 +1045,11 @@ Mitgezogen wird nur, was der Termin IST: Titel, wann, wo, Beschreibung.
 deshalb, weil sie eine Erinnerung trägt, die die Arbeitskopie nicht hat. Farbe,
 Kalender und Teilnehmer bleiben aus demselben Grund pro Kopie.
 
-Die Frage kommt nach dem Speichern, nie davor: Ihre eigene Änderung steht damit
+Die Frage kommt nach dem Speichern, nie davor: Deine eigene Änderung steht damit
 nie auf dem Spiel, und Abbrechen kostet nichts.
 
-**Auch bei Serien, und in jedem Umfang.** Ändern Sie **nur dieses Vorkommen**,
-bekommt jede Kopie die Änderung an ihrem eigenen Vorkommen, das Ihrem entspricht:
+**Auch bei Serien, und in jedem Umfang.** Änderst du **nur dieses Vorkommen**,
+bekommt jede Kopie die Änderung an ihrem eigenen Vorkommen, das deinem entspricht:
 dem zur selben Zeit oder dem in der Nähe, wo die Kopie zu einer anderen Uhrzeit
 stattfindet. Wo ihr Kalender geänderte Vorkommen hält, wird dieses Vorkommen in
 seiner Serie geändert; sonst wird es aus der Serie geschnitten und ein
@@ -808,14 +1057,14 @@ Einzeltermin an seine Stelle gesetzt. Eine Kopie, die ein einzelner Termin um
 diese Zeit ist, wird als dieser Termin geändert. Hat eine Kopie dort keinen
 Termin (ihre Serie hat dort kein Vorkommen, oder sie ist ein einzelner Termin an
 einem anderen Tag), wird sie einmal genannt und bleibt, wie sie ist.
-Eine Zeitzone, die Sie für dieses Vorkommen gewählt haben, geht mit: Das
+Eine Zeitzone, die du für dieses Vorkommen gewählt hast, geht mit: Das
 Vorkommen der Kopie bekommt sie, wo ihr Kalender einem Vorkommen in seiner
 Serie eine eigene Zeitzone lässt, und eine einzelne Kopie, wo ihr Kalender sie
 speichern kann. Eine Kopie, deren Vorkommen aus der Serie geschnitten wird,
 bleibt auf den Zeitzonen ihrer Serie, ebenso eine, deren Kalender ein Vorkommen
 auf der Zeitzone der Serie hält, und eine einzelne Kopie, deren Kalender die
 Zeitzone nicht speichern kann, behält ihre eigene; jede bekommt die übrigen
-Änderungen, und Aperio nennt sie mit dem Grund, bevor Sie entscheiden. Hat sich
+Änderungen, und Aperio nennt sie mit dem Grund, bevor du entscheidest. Hat sich
 nur die Zeitzone geändert, bleibt eine solche Kopie, wie sie ist. Bekommt das
 Vorkommen eine Uhrzeit und kann eine herausgelöste oder eine einzelne Kopie
 seine Zeitzonen nicht nehmen, stehen ihre Uhrzeiten auf der Zeitzone, die ein
@@ -826,42 +1075,42 @@ geteilt — die früheren Vorkommen bleiben unangetastet, die späteren tragen d
 wöchentlich), wird sie an ihrem eigenen nächsten Vorkommen geteilt, und hat
 sie davor keines, wird sie als Ganzes geändert statt geteilt. Eine Kopie, die
 ab dort kein Vorkommen mehr hat oder deren Wiederholung nicht mit dem neuen
-Datum oder der neuen Uhrzeit wandern kann, wird einmal genannt, bevor Sie
-entscheiden, und bleibt, wie sie ist. Jede andere Kopie wird so geändert, auch
+Datum oder der neuen Uhrzeit wandern kann, wird einmal genannt, bevor du
+entscheidest, und bleibt, wie sie ist. Jede andere Kopie wird so geändert, auch
 wo sonst nichts von der Änderung für sie gilt, damit sie bei der Verabredung
 bleibt. Einzeln geänderte Vorkommen einer Kopie gehen unter denselben
-Bedingungen mit wie bei Ihrer eigenen Serie; wo sie verloren gehen, nennt Aperio
-die Kopie und die Anzahl, bevor Sie entscheiden. Eine allein geänderte Zeitzone am Ende geht an die späteren Vorkommen
+Bedingungen mit wie bei deiner eigenen Serie; wo sie verloren gehen, nennt Aperio
+die Kopie und die Anzahl, bevor du entscheidest. Eine allein geänderte Zeitzone am Ende geht an die späteren Vorkommen
 jeder Kopie, ebenso eine gewählte Zeitzone am Beginn: Die Vorkommen wechseln ab
 der Stelle, an der die Kopie geteilt wird, auf sie, wie bei der ganzen Serie,
-und Aperio sagt, um wie viele Tage sie dabei rücken, wo sie es tun. Geben Sie
+und Aperio sagt, um wie viele Tage sie dabei rücken, wo sie es tun. Gibst du
 ganztägigen Vorkommen eine Uhrzeit, bekommen die Kopien deren Zeitzonen mit den
 Uhrzeiten, wie bei der ganzen Serie (siehe oben). Eine Kopie, die die
-Zeitzonen nicht nehmen kann, nennt Aperio mit dem Grund, bevor Sie
-entscheiden. Eine Serie behält dann ihre Zeiten, wo Sie eine Zeitzone am
-Beginn gewählt oder den Vorkommen eine Uhrzeit gegeben haben, und bekommt nur
+Zeitzonen nicht nehmen kann, nennt Aperio mit dem Grund, bevor du
+entscheidest. Eine Serie behält dann ihre Zeiten, wo du eine Zeitzone am
+Beginn gewählt oder den Vorkommen eine Uhrzeit gegeben hast, und bekommt nur
 Titel, Ort und Beschreibung; sonst bekommt sie die übrigen Änderungen ohne die
 Zeitzonen. Eine Kopie, die ein einzelner Termin ist, bekommt die Uhrzeiten,
-die Sie den Vorkommen gegeben haben; von einer gewählten Zeitzone am Beginn
-bekommt sie nur die Verschiebung, die Sie selbst gemacht haben, mit den
+die du den Vorkommen gegeben hast; von einer gewählten Zeitzone am Beginn
+bekommt sie nur die Verschiebung, die du selbst gemacht hast, mit den
 übrigen Änderungen.
 
 Der Dialog sagt jedes Mal dazu, welche Vorkommen betroffen sind. Und wo ein
 Umfang NEUE Einträge erzeugt, werden die anschließend wieder miteinander
-verknüpft: Sonst wäre die Verabredung, die Sie gerade zu einer Zeile gemacht
-haben, ab dieser Stelle wieder vier.
+verknüpft: Sonst wäre die Verabredung, die du gerade zu einer Zeile gemacht
+hast, ab dieser Stelle wieder vier.
 
 **Das Meeting gehört der Verabredung.** Ein Meeting-Link hängt an genau einem
 Termin, und an welchem, ist ein Zufall des Moments, in dem verknüpft wurde.
-Innerhalb einer Gruppe erscheint **Beitreten** an der Kopie, die Sie gerade vor
-sich haben.
+Innerhalb einer Gruppe erscheint **Beitreten** an der Kopie, die du gerade vor
+dir hast.
 
 **Kopien werden wiedergefunden.** Termin-Kennungen gehören dem Anbieter und
 ändern sich unter Aperio — eine Neu-Synchronisierung vergibt sie neu, das
 Verschieben zwischen Kalendern ebenso. Eine Gruppe merkt sich Name und Beginn
 jedes Mitglieds; löst eine Kennung nichts mehr auf, wird die Kopie gesucht und
 die Gruppe repariert sich still. Wird nichts Passendes gefunden, bleibt alles,
-wie es ist: Es könnte eine Kopie sein, die Sie gelöscht haben, und das auf
+wie es ist: Es könnte eine Kopie sein, die du gelöscht hast, und das auf
 Verdacht zu entscheiden steht Aperio nicht zu.
 
 ## Einladungen selbst verschicken
@@ -891,25 +1140,51 @@ ohne dass die Gäste etwas bekommen.
 **Verschicken.** Nach dem Anlegen fragt Aperio: „Einladung zu … jetzt an
 3 Teilnehmer verschicken?“ Das Feld **Antworten an** nennt die Adresse, an die
 die Gäste antworten. Vorbelegt ist, was du beim Kalender unter **Antworten an
-(Einladungen als Datei)** eingestellt hast (am Desktop unter Einstellungen,
-Kalender, am Handy im Kalender-Editor), sonst die Adresse des Kontos. Ein
+(Einladungen als Datei)** eingestellt hast, sonst die Adresse des Kontos. Ein
 lokaler Kalender hat keine, oft auch ein CalDAV-Konto, dessen Server nicht
 selbst einlädt, und ein Exchange-Konto, das sich mit einem Benutzernamen
 statt einer Adresse anmeldet (DOMÄNE\benutzer); dort bleibt das Feld leer,
 bis du eine einstellst.
 Leerst du das Feld oder tippst den Anfang einer Adresse, bietet Aperio
-passende bekannte Adressen an: am Desktop mit den Pfeiltasten aus dem Feld,
-am Handy unter dem Feld.
-**Verschicken** öffnet in deinem Mailprogramm eine neue Mail an die Gäste, mit
+passende bekannte Adressen an.
+**Verschicken** öffnet eine neue Mail an die Gäste, mit
 dem Titel als Betreff und der Einladung als Anhang; den Text schreibst du
 selbst. Mit **Später** verschickst du sie danach über die Schaltfläche
 **Einladung verschicken …** im Editor. Hast du dort etwas geändert, sagt
-Aperio, dass du zuerst speichern sollst. Unter Windows nimmt das
-Standard-Mailprogramm die Mail an (Outlook, eM Client und andere). Nimmt kein
-Mailprogramm sie an, und unter macOS und Linux vorerst immer, speichert Aperio
-die Datei und sagt, wo sie liegt; hänge sie dann selbst an eine Mail. Am Handy
-öffnet Aperio den Mail-Verfasser des Systems, ohne eingerichtetes Mailkonto
-das Teilen-Menü.
+Aperio, dass du zuerst speichern sollst.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **Antworten an** stellst du für einen Kalender unter **Einstellungen →
+  Kalender** ein.
+- Die bekannten Adressen erreichst du mit den Pfeiltasten aus dem Feld.
+- Unter Windows nimmt das Standard-Mailprogramm die Mail an (Outlook, eM Client
+  und andere). Nimmt kein Mailprogramm sie an, und unter macOS und Linux vorerst
+  immer, speichert Aperio die Datei und sagt, wo sie liegt; hänge sie dann
+  selbst an eine Mail.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Antworten an** stellst du für einen Kalender im Kalender-Editor ein.
+- Die bekannten Adressen stehen unter dem Feld.
+- Aperio öffnet den Mail-Verfasser des Systems, ohne eingerichtetes Mailkonto
+  das Teilen-Menü.
+- Gehen mehrere Mails hinaus, nennt Aperio vor jeder in einem Hinweis, an wen
+  sie geht und, bei einem einzelnen Vorkommen, für welchen Termin; du öffnest sie
+  oder überspringst sie.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Das Tablet hat kein Mailprogramm und kann deshalb keine Einladungen,
+Aktualisierungen oder Absagen verschicken. Aperio erinnert dich dort daran, den
+Teilnehmern selbst Bescheid zu sagen. Du kannst die Einladung auch später am
+Computer oder am Handy verschicken, mit **Einladung verschicken …** im Editor.
+
+</TabItem>
+</Tabs>
 
 **Ändern und Löschen.** Änderst du Zeit, Ort, Titel, Beschreibung,
 Wiederholung oder Teilnehmer, bietet Aperio nach dem Speichern an, eine
@@ -930,9 +1205,7 @@ eine eigene Einladung an Bo, nur für den Termin am 8. Dezember 2026 um
 10:00.“ Nach der Mail an die Gäste der Serie öffnet Aperio die Mail an ihn. Je Vorkommen
 geht eine Mail, die sich seine Gäste teilen; wer zu zwei Vorkommen
 eingeladen ist, bekommt zwei. Danach sagt Aperio zu jeder Mail, was aus ihr
-wurde. Am Handy nennt Aperio vor jeder dieser Mails in einem Hinweis, an wen
-sie geht und, bei einem einzelnen Vorkommen, für welchen Termin; du öffnest
-sie oder überspringst sie.
+wurde.
 
 Nimmst du einen Gast der Serie aus einem einzelnen Vorkommen heraus, bekommt
 er zuerst die Absage dieses Termins und mit der Aktualisierung eine eigene
@@ -972,21 +1245,45 @@ Server die Antworten selbst ein.
 
 ## Termine aus einer Datei importieren
 
-Ein Termin, den dir jemand als `.ics`-Datei geschickt hat — eine Einladung aus
-Outlook, Teams oder Google, ein Export aus einem anderen Kalender —, kommt über
-**Importieren …** in der Werkzeugleiste (oder `Strg+O`) nach Aperio, oder indem
-du die Datei auf das Fenster ziehst. Am Desktop meldet sich Aperio für
-keinen Dateityp an; es importiert nur, solange es läuft. Am Handy öffnet **Termine
-importieren …** in der Kalenderliste (neben **Neuer Kalender**) die
-Dateiauswahl; eine `.ics`-Datei lässt sich auch aus einer anderen App (Mail,
+Du kannst einen Termin nach Aperio holen, den dir jemand als `.ics`-Datei
+geschickt hat: eine Einladung aus Outlook, Teams oder Google oder einen Export
+aus einem anderen Kalender.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Wähle **Importieren …** in der Werkzeugleiste oder drücke `Strg+O`, oder ziehe
+die Datei auf das Fenster. Aperio meldet sich für keinen Dateityp an; es
+importiert nur, solange es läuft. Im Editor legt **Anlegen** den Termin an.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Öffne die Kalenderliste (im Tab **Kalender** unter **Kalender**) und wähle
+**Termine importieren …**, neben **Neuer Kalender**. Das öffnet die
+Dateiauswahl. Eine `.ics`-Datei lässt sich auch aus einer anderen App (Mail,
 Dateien) an Aperio teilen oder darin öffnen, wobei Aperio angeboten wird, ohne
-Standard zu werden. In der Liste mehrerer Termine ist jede Zeile ein
-Ankreuzfeld; **Bearbeiten …** ist eine ihrer Aktionen (unter iOS im Rotor).
+Standard zu werden.
+
+Im Editor legt **Speichern** den Termin an. In der Liste mehrerer Termine ist
+jede Zeile ein Ankreuzfeld; **Bearbeiten …** ist eine ihrer Aktionen (unter iOS
+im Rotor).
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Das Tablet kann keine Dateien importieren; das machst du am Computer oder am
+Handy.
+
+</TabItem>
+</Tabs>
+
+Das wird aus der Datei:
 
 - **Ein Termin** öffnet den Editor, ausgefüllt aus der Datei: Tag und Uhrzeit,
   Ort und Beschreibung, Erinnerungen, eine Serie mit den Terminen, die sie
-  auslässt. Das Feld **Kalender** sagt, wohin er geht; geschrieben wird erst
-  mit **Anlegen**.
+  auslässt. Das Feld **Kalender** sagt, wohin er geht; geschrieben wird erst,
+  wenn du ihn dort anlegst.
 - **Mehrere** öffnen eine Liste. Jeder lässt sich im Editor öffnen, oder alle
   angehakten auf einmal in einen Kalender schreiben. Erinnerungen aus der
   Datei, die der gewählte Kalender nicht behält, nennt Aperio vor dem
@@ -1074,8 +1371,33 @@ Editor sagt es in einem Satz. Speicherst du einen Termin, der gerade gelöscht
 wird, bleibt er bestehen. Änderst du einen Termin aus einer Serie, die gerade
 gelöscht wird, bleibt die ganze Serie bestehen.
 
-Unter **Einstellungen → Ausstehende Änderungen** siehst du, worauf es wartet,
-und kannst es sofort versuchen oder verwerfen. Es ist dieselbe Liste wie bei
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Unter **Einstellungen → Ausstehende Änderungen** siehst du, worauf es wartet.
+**Jetzt versuchen** schickt es sofort, wenn es geht, **Verwerfen** nimmt die
+Änderung zurück.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Öffne im Tab **Einstellungen** den Eintrag **Ausstehende Änderungen**. Dort
+siehst du, worauf es wartet. **Jetzt versuchen** schickt es sofort, wenn es
+geht, **Verwerfen** nimmt die Änderung zurück.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Das Tablet sagt am Termin, was aussteht, und schickt es ebenfalls von selbst
+weiter. Eine Liste der ausstehenden Änderungen hat es nicht, du kannst dort also
+nichts sofort versuchen, verwerfen oder entscheiden. Ist der Anbieter nicht
+erreichbar und hat der Termin Teilnehmer, mach die Änderung lieber am Computer
+oder am Handy: Dort kann Aperio dich nach der Post an sie fragen.
+
+</TabItem>
+</Tabs>
+
+Es ist dieselbe Liste wie bei
 den Aufgaben, beschrieben in [Kapitel 04](/de/guides/tutorial/04-tasks/). Bei
 einem Termin aus einer Serie steht dort sein Tag mit im Namen. Hat jemand
 anderes inzwischen dasselbe geändert, fragt Aperio dort, was gelten soll. Es
@@ -1228,28 +1550,71 @@ das dazu.
 
 ## Zeitschritte
 
-Unter **Einstellungen → Allgemein** legt **Zeitschritte** fest, wie weit ein
-Druck der Pfeiltasten ein Uhrzeitfeld bewegt: 1, 5, 10, 15 oder 30 Minuten
-(standardmäßig 15). Eine Uhrzeit, die nicht auf diesem Raster liegt, springt
-weiter im Minutentakt — so wird nichts unspeicherbar, was du schon gespeichert
-hast, und die genaue Eingabe funktioniert immer.
+**Zeitschritte** legt fest, in welchen Schritten du eine Uhrzeit einstellst: 1,
+5, 10, 15 oder 30 Minuten (standardmäßig 15). Du findest es unter
+**Einstellungen → Allgemein**.
 
-Am Telefon wirkt dieselbe Einstellung anders, weil die Plattform keine Wahl
-lässt: Das Rad des nativen Pickers bewegt sich immer minutenweise. Dort
-entscheidet die Einstellung, welche Minuten der Knopf **Minuten** neben einem
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Die Einstellung entscheidet, wie weit ein Druck der Pfeiltasten ein Uhrzeitfeld
+bewegt. Eine Uhrzeit, die nicht auf diesem Raster liegt, springt weiter im
+Minutentakt — so wird nichts unspeicherbar, was du schon gespeichert hast, und
+die genaue Eingabe funktioniert immer.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Die Einstellung entscheidet, welche Minuten der Knopf **Minuten** neben einem
 Uhrzeitfeld anbietet — ein Tippen statt dreißig Wischer bis zur halben Stunde.
+Das Rad der Uhrzeitauswahl bewegt sich immer minutenweise, weil die Plattform
+keine Wahl lässt.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Hast du die Stunde gewählt, entscheidet die Einstellung, welche Minuten zum
+Antippen dastehen. Liegt die Uhrzeit schon auf einer Minute dazwischen, steht
+auch die da.
+
+</TabItem>
+</Tabs>
 
 ## Signaturen
 
 Eine Signatur ist ein benannter Textblock, der ans **Ende** einer Beschreibung
 kommt — die Zugangsdaten eines Raums, ein stehender Hinweis, die Einwahl einer
-Abteilung. Unter **Einstellungen → Signaturen** — am Telefon über
-**Signaturen** in den Einstellungen — schreibst du sie. WELCHE ein Kalender
-trägt, legst du am Kalender selbst fest, neben seinen Standard-Erinnerungen,
+Abteilung. WELCHE ein Kalender
+trägt, legst du am Kalender selbst fest,
 und ein Kalender mit Signatur setzt sie **von selbst auf neue Termine**: im
 Normalfall kein einziger Druck. Ein Termin aus einer Datei bekommt keine von
 selbst: Er behält die Beschreibung, die er mitbringt. Bei deinem eigenen
 Termin aus einer Datei fügt der Knopf **Signatur** trotzdem eine ein.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+1. Schreibe deine Signaturen unter **Einstellungen → Signaturen**.
+2. Wähle eine für einen Kalender unter **Einstellungen → Kalender**, im Feld
+   **Signatur für diesen Kalender**, neben seinen Standard-Erinnerungen.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+1. Schreibe deine Signaturen im Tab **Einstellungen** unter **Signaturen**.
+2. Wähle eine für einen Kalender im Kalender-Editor, im Feld **Signatur für
+   diesen Kalender**, neben seinen Standard-Erinnerungen.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Ein neuer Termin bekommt auch hier die Signatur seines Kalenders. Geschrieben und
+einem Kalender zugewiesen werden Signaturen am Computer oder am Handy. Den Knopf
+**Signatur** hat das Formular nicht, aber die Signatur steht in der
+Beschreibung, und dort kannst du sie ändern.
+
+</TabItem>
+</Tabs>
 
 Die Bindung ist ein Standard, keine Einschränkung. Jede Signatur bleibt im
 Editor wählbar, egal auf welchem Kalender der Termin liegt, und der Knopf

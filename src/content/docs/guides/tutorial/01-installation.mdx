@@ -1,0 +1,168 @@
+---
+title: "01 – Installation & First Launch"
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+In this chapter you install Aperio, start it for the first time and set up
+the most important basics.
+
+Aperio runs on the computer, on the phone and on the reMarkable. Where the steps
+differ, choose your device once: this page and the following ones then show its
+steps.
+
+## Installing Aperio
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+There is no finished release yet. Until then you take the program GitHub builds
+from every change. You need a free GitHub account for it.
+
+1. Open the
+   [latest successful builds](https://github.com/aperio-cal/desktop/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess),
+   choose the topmost, and download the ZIP file for your system at the bottom of
+   the page, under **Artifacts**: `windows-x86_64`, `windows-arm64`,
+   `macos-universal` or `linux-x86_64`.
+2. **Extract** it to a location of your choice (e.g. a dedicated folder in
+   your user directory).
+3. Start the program from the extracted folder. On a Mac, the first start needs
+   **Open Anyway** under **System Settings → Privacy & Security**, as the program
+   is not signed yet.
+
+> **Portable:** If a `data/` folder sits next to the program, Aperio stores
+> its data there – handy for USB sticks. Otherwise the data is kept in your
+> system's standard data directory. For notifications on Windows, Aperio
+> needs one entry outside its folder: a Start menu shortcut, created only
+> when you ask (see [Chapter 07](/guides/tutorial/07-notifications/)).
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+The mobile app is in **beta**:
+
+- **iPhone:** You receive an invitation link and install the app with Apple's
+  **TestFlight**.
+- **Android:** You install the app from a build you are given.
+
+What is special about the app on the phone is on the page
+[Mobile app](/guides/mobile/).
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+The tablet needs developer mode and AppLoad, and you copy Aperio over from a
+computer. Every step is on the page
+[Aperio on the reMarkable](/guides/remarkable/#preparing-the-tablet).
+
+</TabItem>
+</Tabs>
+
+## The first start
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+The first time you start Aperio – on a fresh install with no accounts, sync
+or data yet – a short, accessible wizard walks you through the essentials:
+
+- The interface **language** (default: your system language).
+- **Reminders on Windows** – on Windows, unless notifications are already set
+  up: the Start menu entry Windows needs before it shows Aperio's reminders
+  (see [Chapter 07](/guides/tutorial/07-notifications/)). **Set up
+  notifications** creates it; **Next** moves on without it. The step
+  indicator then counts four steps.
+- A **first account** (or skip it and add one later – see
+  [Chapter 02](/guides/tutorial/02-connecting-accounts/)).
+- The **storage location** – restore your data from an existing one, set up
+  a new one to sync across your devices, or skip it for now.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+The first time you start Aperio – on a fresh install with no accounts, sync
+or data yet – a short, accessible wizard walks you through three steps:
+
+- The interface **language** (default: your system language).
+- A **first account** (or skip it and add one later – see
+  [Chapter 02](/guides/tutorial/02-connecting-accounts/)).
+- The **storage location** – restore your data from an existing one, set up
+  a new one to sync across your devices, or skip it for now.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Aperio first asks **where you are**, as the tablet does not know your time zone.
+Then you tap **Join the sync** and enter the same location and passphrase as on
+your other devices, or you begin without it. More is in
+[the guide for the tablet](/guides/remarkable/#the-first-start).
+
+</TabItem>
+</Tabs>
+
+The fields you are asked for when you choose a storage location come from the
+plugin itself, so they are the same ones you would fill in when adding an
+account. If you connect to a location that already holds an Aperio dataset,
+Aperio asks whether to join it, naming when it was last compacted and which
+devices use it. If you answer yes, your data and accounts are restored; if you
+answer no, you do not join it.
+
+Storage comes last either way: joining an existing dataset brings the
+accounts with it, and starting a fresh one means you have already been
+through the account step.
+
+You can change everything later in the **settings**.
+
+## Finding your way around
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Aperio has two main areas:
+
+- the **sidebar** on the left with your calendars, task lists and address
+  books (which you can show and hide),
+- the **main area** on the right with the current view (day, week,
+  month …).
+
+Use the Tab key to move between the areas; within a view you navigate with
+the arrow keys.
+
+> **Screen-reader note:** Aperio runs in application mode
+> (`role="application"`). You do **not** need to switch to browse (virtual)
+> mode – the arrow keys control the calendar and lists directly. On startup
+> the active view is announced; changes (e.g. that an event was created) are
+> communicated through a live region.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+At the bottom are four tabs: **Tasks**, **Calendar**, **Contacts** and
+**Settings**. Editors open as full screens on top of them, each with **Save**
+and **Cancel**.
+
+> **Screen-reader note:** Each event and each task is one stop. What you can do
+> with it is among its **actions**: with VoiceOver swipe up or down, with
+> TalkBack open the actions menu. Changes (e.g. that an event was created) are announced
+> without moving the focus.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Below the title you switch between **Day**, **Week** and **Tasks**. The **Menu**
+holds the settings. What does not fit on one page is on several: you turn the
+pages instead of scrolling.
+
+</TabItem>
+</Tabs>
+
+## Language
+
+By default Aperio uses your **system language** (falling back to English if
+your language isn't available). Under **Settings → General → Language** you
+can pin it to **Deutsch** or **English**, or pick "System language". The
+choice is synced across your devices.
+
+## Summary
+
+You have installed and started Aperio and completed the first steps. In the next chapter you connect your first calendar or task list.

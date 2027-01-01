@@ -2,19 +2,74 @@
 title: "03 – Events"
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
 In this chapter you create, edit and move events and set up recurrences.
 
 ## Creating an event
 
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
 1. Switch to a calendar view (e.g. **Week**, see
    [Chapter 06](/guides/tutorial/06-views/)).
-2. Use the arrow keys to navigate to the day or time you want.
-3. Create an event: **Quick add event** (`Ctrl+N`) opens the quick dialog,
-   **New event** (`Ctrl+Shift+N`) the full form — or via the context menu.
-   The currently selected time is suggested as the start.
-4. In the dialog, enter at least a **title**.
+2. Use the arrow keys to navigate to the day you want.
+3. Press `Ctrl+N` or choose **New event** in the toolbar: the quick dialog
+   **Quick add event** opens for that day. `Ctrl+Shift+N` opens the full form
+   right away. In the week and month views, `Enter` on an empty day also works,
+   in the month view a double-click on a day too; Aperio then asks whether you
+   want an event or a task.
+4. Enter at least a **title**.
+5. **Create** creates the event. In the quick dialog, **More details …** takes
+   you to the full form instead.
 
-In the event dialog you can also set:
+> **Screen-reader note:** When you create an event, focus moves to the
+> dialog's title field. Use `Tab`/`Shift+Tab` to move through the fields;
+> `Esc` cancels without saving. Once the event is created, a live region
+> confirms it, e.g. 'Event "Lunch" created.' In a view, events are announced
+> with title, time and calendar when selected.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+1. Open the **Calendar** tab and go to the day you want (see
+   [Chapter 06](/guides/tutorial/06-views/)).
+2. Choose **New event**. A quick form opens for that day.
+3. Enter at least a **title**. The start date, the start time and the calendar
+   are there as well.
+4. **Create** creates the event. **More details …** takes you to the full
+   editor instead; there, **Save** and **Cancel** are always at the top.
+
+In the week view, the month view and the agenda, **New event** is also among the
+actions of each day's heading. Without a screen reader, press and hold the
+heading.
+
+> **Screen-reader note:** In the quick form, the focus is in the title field
+> and the keyboard is open. With VoiceOver, a double-tap with two fingers
+> anywhere on a calendar screen creates a new event for that day; TalkBack has
+> no such gesture. Once the event is created, you hear it, e.g. 'Event "Lunch"
+> created.'
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+1. Open **Day** or **Week** and turn to the day you want.
+2. Tap **New event** at the top right. The form opens for the day that is
+   shown, in the week for today, or for its first day if today is not in it.
+3. Tap a line to fill it in: the **title**, which every event needs, and the
+   day and the time. You choose the day in a month, the time in a grid of hours
+   and then of minutes.
+4. Tap **Save** at the top.
+
+At the top of the form you can still switch from **Event** to **Task**. If you
+close Aperio while a form is open, what you typed is lost. The tablet has no
+fields for reminders, sounds and online meetings; add them on the computer or
+the phone.
+
+</TabItem>
+</Tabs>
+
+In the full form you can also set:
 
 - **Start and end** (or **All day**) with their time zones (see
   [An appointment's time zone](#an-appointments-time-zone)),
@@ -30,8 +85,8 @@ In the event dialog you can also set:
 > same amount, so the duration is preserved — across midnight and across
 > several days too. Changing the **end** only resizes the event; an end before
 > the start is pulled back to the start. New events begin at the next half hour
-> (09:00 on another day) and run for one hour. This is identical on the desktop
-> and in the mobile app.
+> (09:00 on another day) and run for one hour. This is the same on every
+> device.
 
 > **Closing without saving:** If you changed something, Aperio asks "Discard
 > changes?" as you close the form. **Keep editing** takes you back to it,
@@ -39,19 +94,45 @@ In the event dialog you can also set:
 > work the same way. Saving takes along what you typed but did not add yet: a
 > guest or a subtask.
 
-> **Custom color:** Next to the color-label picker there's a **"Custom
-> color…"** button. Use it to compose an arbitrary color on the fly (hex
-> value or swatch) and apply it directly — no detour through the settings.
-> You can optionally save it as a named label in your palette at the same
-> time. The sidebar offers the same thing via the **Color → Other…** context
-> menu on calendars and lists.
+**A color of its own** is yours to give to any event, a new one or one that is
+already there:
 
-> **Recoloring a single event:** Besides the dialog, you can recolor an event
-> directly from its **right-click menu** (the **Color** submenu), on the phone
-> with **Color** among its actions — handy for a quick tweak without opening
-> the full form. On a recurring appointment the
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **In the form:** choose a color label. Next to the color-label picker there's
+  the button **Custom color…**. Use it to compose an arbitrary color on the fly
+  (hex value or swatch) and apply it directly — no detour through the settings.
+  You can optionally save it as a named label in your palette at the same time.
+- **Without opening the form:** open the event's context menu (right-click or
+  `Shift+F10`) and choose a label in the **Color** submenu.
+
+The sidebar offers colors for calendars and lists, in their context menu under
+**Color**; **Other…** there composes an arbitrary one.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **In the editor:** choose a color label under **Color**.
+- **Without opening the editor:** choose **Color** among the event's actions.
+  Without a screen reader, press and hold the event.
+
+If the color you want is not there, create it as a label first, in **Settings →
+Color labels**. An event that got a custom color on the desktop keeps it.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Tap the event to open it, and choose one under **Color label**. **(No label)**
+takes the color away again. A custom color is composed on the computer.
+
+</TabItem>
+</Tabs>
+
+> **Recoloring a single event:** On a recurring appointment the
 > color goes to the whole series; a single changed occurrence gets it as
-> well, so the appointment you clicked shows it too. Where the calendar's provider can
+> well, so the appointment you chose shows it too. Where the calendar's
+> provider can
 > store a per-event color (local calendars and color-capable CalDAV servers),
 > the color travels with the event and shows up in other clients too. For
 > iCloud, Google, Exchange/Outlook and subscribed feeds, the color is kept
@@ -62,32 +143,30 @@ In the event dialog you can also set:
 > sets its own per-event colors, those now show through as well — read-only,
 > since a subscribed feed can't be edited.
 
-**Save** creates the event; a live region confirms "Event saved".
-
 > **Notify attendees:** When you organize an event, someone else is invited,
 > and the calendar supports server-side scheduling (iCloud, Google,
 > Exchange/Outlook, Microsoft 365), the provider can tell the attendees –
-> Aperio itself never sends email. On Google and Exchange/Outlook a **Notify
-> attendees** checkbox appears (on by default); when ticked, the provider
+> Aperio itself never sends email. On Google and Exchange/Outlook the choice
+> **Notify attendees** appears (on by default); when it is on, the provider
 > sends invitations or updates on save. iCloud and Microsoft 365 inform the
 > attendees of every change on their own and cannot save one silently, so
-> instead of the checkbox the dialog says so, for example "iCloud informs the
-> attendees of every change". That sentence is a stop Tab reaches, and it is
-> announced when it appears while you edit, say when you add the first
-> attendee.
+> instead of the choice the form says so, for example "iCloud informs the
+> attendees of every change". Your screen reader reaches that sentence like a
+> field, and it is announced when it appears while you edit, say when you add
+> the first attendee.
 >
 > The organizer never counts as an attendee: an appointment you made in
 > Outlook, which Outlook lists with you as its only attendee, has no
 > attendees in Aperio. If you enter the organizer yourself, Aperio says that
 > they are part of the event anyway. For a meeting someone else organizes, only they can
-> send updates, so neither the checkbox nor the sentence appears there. If
-> you remove the last attendee, the checkbox or the sentence stays, so the
+> send updates, so neither the choice nor the sentence appears there. If
+> you remove the last attendee, the choice or the sentence stays, so the
 > person you removed can get a cancellation. When you only change the title
 > or the time, Aperio leaves the attendee list at the provider exactly as it
 > is, their answers included.
 >
-> **Deleting always asks first**, whether you start it in the editor, in the
-> calendar or in the context menu, and Cancel leaves everything as it is. For an
+> **Deleting always asks first**, wherever you start it, and Cancel leaves
+> everything as it is. For an
 > occurrence of a **series** the question is how much goes: **This occurrence
 > only**, **This and all following** (the earlier occurrences stay) or the
 > **Whole series**. Started in an occurrence's editor, it takes the scope the
@@ -98,16 +177,14 @@ In the event dialog you can also set:
 > notified or it is removed without notifying them. So you can cancel a single
 > occurrence (attendees get a cancellation for exactly that date), end the
 > series from a chosen date onward, or cancel all of it, and you decide in each
-> case whether an email goes out. The context menu, and on the phone the
-> actions, have two entries for it: **Cancel & notify attendees** and **Remove without notifying**.
-> Choose one of them, and that question is already answered. On iCloud and Microsoft 365
+> case whether an email goes out. On iCloud and Microsoft 365
 > deleting always sends the cancellation, so there is nothing to choose: the
 > question says who informs the attendees. If the event has an online meeting
 > that can go too, Aperio asks about that last.
 >
 > When you send the invitation yourself (see "Sending invitations
 > yourself"), the calendar server notifies nobody, iCloud neither, and not
-> when you delete either. Neither the checkbox nor the sentence appears;
+> when you delete either. Neither the choice nor the sentence appears;
 > Aperio offers the update or the cancellation instead.
 
 > **An invitation somebody else organizes:** On iCloud — and on any calendar
@@ -116,10 +193,7 @@ In the event dialog you can also set:
 > refuses, so Aperio shows such a meeting read-only: the title, the calendar,
 > the times, the place, the description and the guest list are all there to
 > read, each one a stop your screen reader reaches, but none of them can be
-> changed. The dialog says so in a line above the fields. The description
-> is a read-only text field: on the desktop NVDA stays in focus mode, the
-> arrow keys read it line by line, `Ctrl+arrow` word by word, and `Tab`
-> leaves it for the next field.
+> changed. The form says so in a line above the fields.
 >
 > What you can still do: answer (Accept, Tentative, Decline), set your own
 > reminders — attached ones the calendar keeps, or private ones only Aperio
@@ -131,10 +205,9 @@ In the event dialog you can also set:
 > decline" before it happens, and the button is called **Delete and decline**.
 > Skipping a single occurrence says the same sentence, above the usual scope
 > buttons. Ending somebody else's series early is not offered,
-> because the server would refuse it. Dragging such a meeting to another day
+> because the server would refuse it. Moving such a meeting to another day
 > or time is refused too, and Aperio says so. Moving it to another calendar
-> still works, in the **Move or copy** dialog as by dragging it onto a
-> calendar in the sidebar; Aperio asks first, as your copy is deleted and the
+> still works; Aperio asks first, as your copy is deleted and the
 > moved copy has no attendees. The organizer gets a decline – except for an
 > invitation your calendar tells them nothing about (one imported from a
 > file, say); then they hear nothing, and the question says so.
@@ -153,28 +226,20 @@ In the event dialog you can also set:
 > pick a color; **Save** writes only those, never anything to the calendar,
 > even for an appointment without a title. An occurrence of a series opens
 > the series with that occurrence's times, without asking about the scope,
-> also from a reminder. Deleting, answering and notifying attendees are not
-> offered there. In the views, the Delete key, Ctrl+D and dragging say that
-> the calendar cannot be edited. **Copy to …** in the context menu makes a
-> copy in one of your calendars; **Move or copy** offers copying only here.
->
-> The same holds on the phone: the row offers viewing, **Copy to …**, grouping
-> and **Color**, but no deleting or moving. Aperio does not remind you of appointments in
-> a read-only calendar of the phone itself (holidays, birthdays, a calendar
-> subscribed in the system), so it offers no reminders there; set them in the
-> phone's Calendar app. The color can be changed.
+> also from a reminder. Deleting, moving, answering and notifying attendees
+> are not offered there. You can make a copy in one of your own calendars.
 
 > **Check availability:** When an event has attendees on a calendar with
 > server-side scheduling, a **Check availability** button appears, below
 > **Notify attendees** when that is shown, and also for a meeting someone
 > else organizes. It looks up, for the currently entered time window, which
 > attendees are **free** or **busy**, and shows the result per attendee
-> with a summary (announced via the live region). If a provider can't
-> answer (missing permission), that attendee reads as "free/unknown".
+> with a summary, which your screen reader announces. If a provider
+> can't answer (missing permission), that attendee reads as free.
 
 > **Responding to invitations (RSVP):** When you open a meeting you were
 > invited to (iCloud, Google, Exchange/Outlook), **Your response** appears
-> at the top of the dialog with **Accept**, **Tentative** and **Decline**
+> there with **Accept**, **Tentative** and **Decline**
 > buttons — your current reply is highlighted. Your answer is sent to the
 > organizer automatically. In a series it holds for what you opened: **This
 > occurrence only** answers that one appointment, **Whole series** the whole
@@ -186,36 +251,119 @@ In the event dialog you can also set:
 > instead see each
 > attendee's response status; the organizer is not among them.
 
+**Invitations and read-only calendars on your device:**
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **Answering:** **Your response** is at the top of the dialog.
+- **Reading:** Each field is a stop `Tab` reaches. The description is a
+  read-only text field: NVDA stays in focus mode, the arrow keys read it line by
+  line, `Ctrl+arrow` word by word, and `Tab` leaves it for the next field.
+- **Moving an invitation to another calendar:** **Move to …** in the event's
+  context menu opens the **Move or copy** dialog. You can also drag the event
+  onto a calendar in the sidebar.
+- **In a read-only calendar**, the Delete key, `Ctrl+D` and dragging say that
+  the calendar cannot be edited. **Copy to …** in the context menu makes a copy
+  in one of your calendars; **Move or copy** offers copying only here.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Answering:** **Your response** is near the end of the editor, below the
+  attendees.
+- **Reading:** Each field is one stop, with its name and its content.
+- **Moving an invitation to another calendar:** choose **Move / copy** among the
+  event's actions.
+- **In a read-only calendar**, the event's actions are **View event**, **Copy
+  to …**, grouping and **Color**, but no deleting or moving.
+
+Aperio does not remind you of appointments in a read-only calendar of the phone
+itself (holidays, birthdays, a calendar subscribed in the system), so it offers
+no reminders there; set them in the phone's Calendar app. The color can be
+changed.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Tap the event to read it. You can give it a color, and delete an invitation at
+the end of the form. Answering, setting reminders, choosing a sound, checking
+availability and copying are not possible on the tablet; do that on the computer
+or the phone.
+
+</TabItem>
+</Tabs>
+
 ## Editing, moving and deleting events
 
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
 - **Edit:** Select the event and open it with `Enter`, **double-click** it,
-  or choose **Edit** from the context menu.
+  or choose **Edit …** from the context menu (right-click or `Shift+F10`).
 - **Move:** Change the times in the dialog – this works reliably and is
-  screen-reader friendly. With a mouse you can also drag an event onto a
-  **different day** in the week or month view, which keeps its duration and
-  its time of day in its time zone. If a clock change lies between the old
-  and the new day, it can then start an hour earlier or later on your
-  device, and Aperio announces the new time. Where that moves it past
-  midnight, Aperio counts the days so it lands on the day you drop it on;
-  where your device never shows it on that day, the announcement names the
-  day it is on. Dragged into the hour grid of the day
-  or week view, it gets the time you drop it on. Dragged onto a **calendar in the sidebar**, it moves
-  to that calendar, of a series always the whole series, which the announcement
-  says. Where the target calendar does not keep some of its
-  reminders (one after the start in Google, a second one in Exchange), Aperio
-  asks first, when dragging as in the **Move or copy** dialog ("Move
-  anyway?" or "Copy anyway?"). For recurring events Aperio asks whether to move just this
-  occurrence or the whole series. The whole series moves every occurrence by
-  as many days as you drag, so "every Monday" becomes "every Tuesday" and the
-  end date moves along. Where the series lies near midnight on your device,
-  the dragged occurrence can end up a day off in the weeks between two clock
-  changes; the announcement then names its day and time. Some rules cannot move that way, such as "the second
-  Sunday of every month" or a day after the 28th; Aperio then says why and
-  offers to move just this occurrence. See also **Single changed or deleted
-  occurrences** below.
-- **Delete:** Select the event and choose **Delete** (default: `Delete`).
-  You are asked to confirm before deletion. If the event has a
-  [Webex meeting](/guides/webex/), Aperio also asks whether that should go.
+  screen-reader friendly. With a mouse you can also drag the event, see below.
+- **Move or copy to another calendar:** Choose **Move to …** or **Copy to …**
+  from the context menu, or pick another calendar in the dialog.
+- **Delete:** Select the event and choose **Delete** (default: `Delete`), also
+  in the context menu. For a meeting whose attendees can be notified, two
+  entries stand there instead: **Cancel & notify attendees** and **Remove
+  without notifying**. Choose one of them, and the question about notifying is
+  already answered.
+
+**Dragging with the mouse:** Dragged onto a **different day** in the week or
+month view, an event keeps its duration and its time of day in its time zone. If
+a clock change lies between the old and the new day, it can then start an hour
+earlier or later on your device, and Aperio announces the new time. Where that
+moves it past midnight, Aperio counts the days so it lands on the day you drop
+it on; where your device never shows it on that day, the announcement names the
+day it is on. Dragged into the hour grid of the day or week view, it gets the
+time you drop it on. Dragged onto a **calendar in the sidebar**, it moves to
+that calendar, of a series always the whole series, which the announcement says.
+
+When you drag a recurring event, Aperio asks whether to move just this
+occurrence or the whole series. The whole series moves every occurrence by as
+many days as you drag, so "every Monday" becomes "every Tuesday" and the end
+date moves along. Where the series lies near midnight on your device, the
+dragged occurrence can end up a day off in the weeks between two clock changes;
+the announcement then names its day and time. Some rules cannot move that way,
+such as "the second Sunday of every month" or a day after the 28th; Aperio then
+says why and offers to move just this occurrence.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Edit:** Tap the event; with a screen reader, double-tap it.
+- **Move:** Change the times in the editor.
+- **Move or copy to another calendar:** Choose **Move / copy** or **Copy to …**
+  among the event's actions, or pick another calendar in the editor.
+- **Delete:** Choose **Delete** among the event's actions, or at the end of the
+  editor. For a meeting whose attendees can be notified, there are two actions
+  instead: **Cancel & notify attendees** and **Remove without notifying**.
+  Choose one of them, and the question about notifying is already answered.
+
+You find the actions like this: with VoiceOver swipe up or down, with TalkBack
+open the actions menu. Without a screen reader, press and hold the event.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+- **Edit:** Tap the event.
+- **Move:** Change the day, the time or the calendar in the form, and tap
+  **Save**.
+- **Delete:** Open the event and tap **Delete** at the end of the form.
+
+Events cannot be copied on the tablet; do that on the computer or the phone.
+
+</TabItem>
+</Tabs>
+
+Before an event is deleted, you are asked to confirm. If it has a
+[Webex meeting](/guides/webex/), Aperio also asks whether that should go. If you
+move or copy an event to a calendar that does not keep some of its reminders
+(one after the start in Google, a second one in Exchange), Aperio asks first,
+for example "Move anyway?" or "Copy anyway?". Before you move a whole series,
+read **Single changed or deleted occurrences** below.
 
 If somebody else has changed the event meanwhile, or you have on another
 device, both changes stay: your new title and the new location from there. Only
@@ -227,7 +375,7 @@ another calendar, it arrives there as you see it.
 
 ## Recurring events
 
-Under **Repeat** in the event dialog you choose a pattern:
+Under **Repeat** in the event's form you choose a pattern:
 
 - daily, weekly (with weekdays), monthly, yearly,
 - an **end** (never, after X times, until a date).
@@ -239,22 +387,54 @@ a series comes from another calendar or a file with a repeat the calendar
 cannot store, such as on the 1st and the 15th, Aperio says so on saving and
 changes nothing.
 
-The calendars under **This device** on the phone offer no repeat: Aperio does
-not write repeat rules there yet. Create a series in another calendar. If a
-series is about to go there all the same, because you move, copy or import it
-or because you had chosen the repeat before the calendar, Aperio says that
-this calendar cannot store repeating appointments and changes nothing: a
-series you wanted to move stays where it is. Series you made in the calendar
-app of your phone are shown occurrence by occurrence. Changing or deleting one
-there always means **this occurrence only**; change the whole series in the
-calendar app. On Android this does not work for a series in a calendar that
-syncs with no account, nor for one that has not synced yet: Aperio then says so
-and changes nothing.
-
 When editing or deleting a recurring event, Aperio asks up front whether the
 change should apply to **this occurrence only**, **this and all following**, or
 the **whole series** — the same three scopes other calendars (Google, Outlook)
-offer. **This and all following** splits the series at the chosen occurrence:
+offer. The title of the form names your choice, such as **Edit this occurrence
+only**.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **The question** is a dialog with a button for each scope.
+- **The form** opens with a title that is read out. It repeats your choice as
+  the read-only field **Apply to**, which `Tab` reaches like every other field.
+- **To duplicate** a series, select one of its appointments and press `Ctrl+D`,
+  or choose **Duplicate** from the context menu.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **The question** is a pop-up of the system; on Android it is a dialog of
+  Aperio, as Android's pop-up shows only three buttons.
+- **The editor** repeats your choice as the field **Apply to**.
+- **To duplicate** a series, choose **Duplicate** among the actions of one of
+  its appointments.
+
+The calendars under **This device** offer no repeat: Aperio does not write
+repeat rules there yet. Create a series in another calendar. If a series is
+about to go there all the same, because you move, copy or import it or because
+you had chosen the repeat before the calendar, Aperio says that this calendar
+cannot store repeating appointments and changes nothing: a series you wanted to
+move stays where it is. Series you made in the calendar app of your phone are
+shown occurrence by occurrence. Changing or deleting one there always means
+**this occurrence only**; change the whole series in the calendar app. On
+Android this does not work for a series in a calendar that syncs with no
+account, nor for one that has not synced yet: Aperio then says so and changes
+nothing.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+- **The question** is a page with a button for each scope.
+- **The repeat** has a page of its own: tap its line in the form.
+
+Series cannot be duplicated on the tablet; do that on the computer or the phone.
+
+</TabItem>
+</Tabs>
+
+**This and all following** splits the series at the chosen occurrence:
 the earlier occurrences stay untouched, and this one plus every later one are
 changed (on edit, a new series takes over from here) or removed (on delete).
 The new series repeats the way the repeat field says: change the rule there and
@@ -330,27 +510,23 @@ its own. Instead of the field, a line to read stands there, such as “Repeat:
 every Wednesday. You can change it under “Whole series” or “This and all
 following”.” It names the series' stored rule with its last occurrence, on the
 series' clock. For an occurrence another calendar app changed on its own, no
-line stands there. The editor's title
-names your choice, such as **Edit this occurrence only**, and is read out when
-the editor opens. On the desktop the form repeats it as the read-only field
-**Apply to**, which `Tab` reaches like every other field.
+line stands there.
 
 > **Single changed or deleted occurrences:** When a whole series moves to
-> another day or time, by dragging it or in the dialog, some single occurrences
+> another day or time, by dragging it or in the form, some single occurrences
 > stay tied to their old date: occurrences changed on their own in an external
 > calendar (iCloud, Google), and occurrences deleted in a Google calendar, also
 > when you deleted them in Aperio. After the move a deleted occurrence can come
 > back, a changed one can show up twice, and another occurrence can be missing
 > where the old one was. Aperio cannot repair this. Check the series afterwards
 > in the calendar's own app, where such single changes can be undone. On
-> Exchange, Aperio asks first, in the editor and when you drag the series with
-> the mouse: Exchange drops every occurrence changed on its own when the series
+> Exchange, Aperio asks first, whichever way you move the series:
+> Exchange drops every occurrence changed on its own when the series
 > moves, so it takes the series' details again, and deleted occurrences Aperio
 > deletes again itself afterwards.
 
 > **A series in another calendar, copied or duplicated:** When you move a
-> whole series to another calendar, copy it, duplicate it (`Ctrl+D`, on the
-> phone **Duplicate** among the appointment's actions) or give it another
+> whole series to another calendar, copy it, duplicate it or give it another
 > calendar in the editor, Aperio writes it there as a new series. It takes
 > along the occurrences deleted from the old one. Occurrences
 > changed on their own, for example in Outlook, come along as they are when
@@ -402,9 +578,9 @@ the editor opens. On the desktop the form repeats it as the read-only field
 > Google the invitees get their invitation with the series and, when you
 > notify them, a cancellation for each deleted occurrence from today on. That
 > can take up to half a minute, and up to a minute with many changed
-> occurrences. Meanwhile Aperio shows the dialog **Working, please wait …**,
-> on the desktop and in the mobile app, with no button; `Escape` and the back
-> button do not close it, and it closes by itself when the work is done. If
+> occurrences. Meanwhile Aperio shows **Working, please wait …**, on the tablet
+> **Saving …**, with no button; neither `Escape` nor the back
+> button closes it, and it closes by itself when the work is done. If
 > one of these occurrences cannot be written, Aperio removes the new series
 > again and says nothing was changed. If even that fails, it says the new
 > series may now stand in the calendar as well; that message only closes, so
@@ -414,9 +590,8 @@ the editor opens. On the desktop the form repeats it as the read-only field
 
 > **Changing an occurrence that was already changed:** An occurrence changed
 > on its own in the calendar's own app (iCloud, Google, Exchange) stays part of
-> its series when you change or move only this occurrence again: in the event
-> dialog on the desktop and in the mobile app, and by dragging it on the
-> desktop. An occurrence you changed on its own in Aperio already is an
+> its series when you change or move only this occurrence again, in the form or
+> by dragging it. An occurrence you changed on its own in Aperio already is an
 > appointment of its own. Exchange is the exception: there such an occurrence
 > may not move onto or past another occurrence of the same series, or reach
 > into the next one. Aperio then makes it an appointment of its own at the new
@@ -424,11 +599,6 @@ the editor opens. On the desktop the form repeats it as the read-only field
 
 > **Tip:** Recurring events from external calendars (e.g. iCloud) expand
 > correctly in every view – even when the first occurrence lies in the past.
-
-> **Screen-reader note:** When you create an event, focus moves to the
-> dialog's title field. Use `Tab`/`Shift+Tab` to move through the fields;
-> `Esc` cancels without saving. In a view, events are announced with title,
-> time and calendar when selected.
 
 ## An appointment's time zone
 
@@ -438,8 +608,56 @@ decides when its appointments take place: a series at 9:00 in New York stays
 at 9:00 New York time, even when the clocks change there. For a single
 appointment it does not change when it takes place. It is the clock you enter
 it on, the one the calendar stores and invitees see, and it goes along when
-the appointment becomes a series. So the editor shows each date and time in
-the time zone of its edge:
+the appointment becomes a series.
+
+This is how you choose a time zone, and how Aperio asks when something has to be
+decided. What the questions are about is in the list below.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **Choosing:** Press the button **Start time zone** after the start time, or
+  **End time zone** after the end time. A list opens, with the search field
+  **Search time zones**.
+- **Which weekday should apply?** is a dialog in which **Don't change the time
+  zone** has the focus, and `Escape` does the same. If the question comes while
+  saving, **Cancel** has the focus instead, and `Escape` does the same.
+- **Switching the repeat:** Where the fields change clock, Aperio says so when
+  you leave the repeat field.
+- **Switching the scope** in the **Apply to** field: Aperio loads the series for
+  this. Where it cannot, it says so at each switch to **This and all following**
+  or **Whole series**; another switch tries again. Where saving still waits for
+  the series, a switch cancels it; save again then.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Choosing:** Choose the button **Start time zone** after the start time, or
+  **End time zone** after the end time. A list opens, with the search field
+  **Search time zones**.
+- **Which weekday should apply?** is a pop-up whose title the screen reader
+  reads first. Back, a tap outside and VoiceOver's escape gesture change
+  nothing. If the question comes while saving, Android shows it in a dialog of
+  Aperio, as Android's pop-up shows only three buttons.
+- **Switching the repeat:** Where the fields change clock, Aperio says so when
+  the choice of the repeat closes.
+- **A series that no longer repeats** because it was changed elsewhere: Aperio
+  says so at **Start time zone** and **End time zone** already, not only when
+  you save.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+- **Choosing:** Tap the line **Start time zone** or **End time zone**. A page
+  opens with the field **Search for a city**.
+- **Which weekday should apply?** is a page with a button for each answer.
+- **The scope** cannot be switched in the form, which has no **Apply to** field:
+  you choose it when you open the appointment.
+
+</TabItem>
+</Tabs>
+
+The editor shows each date and time in the time zone of its edge:
 
 - After the start time comes the button **Start time zone** with the time zone
   in effect, such as "Start time zone: Berlin, Europe, UTC+01:00"; after the
@@ -460,7 +678,7 @@ the time zone of its edge:
 - A single appointment without a time zone stands on your device's clock. A
   series without a time zone repeats on UTC; its fields then read, for
   example, **Start time (UTC)**.
-- The button opens a list with the search field **Search time zones**. Without
+- The list of time zones can be searched. Without
   a search it shows the current time zone, your device's and UTC at the top,
   then groups of time zones with the same rules, such as "UTC+01:00, daylight
   saving time UTC+02:00: Berlin, Paris, Rome and 13 more". A city name finds
@@ -484,11 +702,8 @@ the time zone of its edge:
   weekday should apply?**. The buttons: **Don't change the time zone**, the
   days as the rule says (where the appointments move to another day, "events
   move one day earlier" or "later" follows), and the days where the
-  appointments fall now. On the desktop **Don't change the time zone** has the
-  focus, and Escape does the same; on the phone the screen reader reads the
-  title first, and Back, a tap outside and VoiceOver's escape gesture change
-  nothing. Where an answer cannot be carried out, its button is missing, and
-  the question says why.
+  appointments fall now. Where an answer cannot be carried out, its button is
+  missing, and the question says why.
 - If you changed the start of a stored series, or a stored all-day series got
   times here, save first; then the time zone can be chosen. The other way
   round works in one go: the time zone first, then the date. Where your
@@ -502,9 +717,7 @@ the time zone of its edge:
   at the start and switch the repeat on again. Aperio settles this on save. Where the appointments move to other days, as
   described above, it asks **Which weekday should apply?**, with a **Cancel**
   button besides: **Don't change the time zone** puts the start back on the
-  series' time zone and saves, **Cancel** saves nothing. On the desktop
-  **Cancel** has the focus, and Escape does the same. On Android, Aperio asks
-  this in a dialog of its own, as Android's pop-up shows only three buttons.
+  series' time zone and saves, **Cancel** saves nothing.
   Where instead the previous point applies (the start was changed, or the
   all-day series got times here), the new time zone can only apply once the
   start is saved; Aperio then asks **Save without the new time zone?** and
@@ -526,8 +739,7 @@ the time zone of its edge:
   store it; where you chose **No time zone of its own** here yourself, the
   series is on UTC. A series on UTC that becomes a single appointment then
   stands on your device's clock, at the same moment. Where the fields change clock this
-  way, Aperio says so once: on the desktop when you leave the repeat field, on
-  the phone when its choice closes.
+  way, Aperio says so once.
 - In iCloud and other CalDAV calendars, occurrences changed on their own move
   along when you change a series' time zone: each keeps its time and goes on
   replacing the occurrence of the series it was changed for. If you also move
@@ -571,7 +783,7 @@ the time zone of its edge:
   description, and Aperio says why.
 - Where a time you typed does not exist on that day in its time zone, because
   the clocks go forward, Aperio says so at the field. It saves only with
-  another time. Quick add, on both devices, does not create such an
+  another time. The quick form does not create such an
   appointment either and says the same.
 - **This occurrence only** stands on the occurrence's clocks.
   Where the calendar can store a time zone of its own for a single occurrence
@@ -604,8 +816,8 @@ the time zone of its edge:
   Aperio cannot load the series for it, the editor says so in the place of
   **Start time zone** and does not save. Try again, or edit this occurrence
   only. Where the series no longer repeats because it was changed elsewhere,
-  Aperio says so when you save, on the phone also at **Start time zone** and
-  **End time zone**, and saves nothing; open the appointment again then.
+  Aperio says so when you save, and saves nothing; open the appointment again
+  then.
 - An appointment you can only read (an invitation somebody else organizes,
   or an appointment in a calendar Aperio cannot write to) stands on the
   appointment's clocks, a single occurrence of a series too.
@@ -630,10 +842,7 @@ the time zone of its edge:
   Aperio says so once. If you changed the repeat and switch to **This
   occurrence only**, the change stays in the form for the way back, and
   Aperio says in the same sentence: “The changed repeat does not apply
-  here.” On the desktop, Aperio loads the series for this:
-  where it cannot, it says so at each switch to **This and all following**
-  or **Whole series**; another switch tries again. Where saving still waits
-  for the series, a switch cancels it; save again then.
+  here.”
 - Aperio reads the single occurrences of a series on Microsoft 365 without a
   time zone for now. Read-only fields show their time zones as **No time zone
   of its own (this device's clock)**, and saving leaves them so.
@@ -657,8 +866,34 @@ voice assistant reads out, and again in a colleague's calendar Aperio also
 reads. To every provider those are unrelated events — Aperio can be told
 otherwise.
 
-Open an event's context menu (right-click, `Shift+F10`, or long-press on the
-phone) and choose **Belongs together with…**. The dialog lists the other events
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Open an event's context menu (right-click or `Shift+F10`) and choose **Belongs
+together with…**. On an event that is already grouped the entry reads **Manage
+grouping…**, so its name says there is something to manage.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Choose **Belongs together with…** among an event's actions. Without a screen
+reader, press and hold the event. On an event that is already grouped the entry
+reads **Manage grouping…**, so its name says there is something to manage. The
+question after saving, whether the other copies should follow (see below), is a
+pop-up of the system here.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+The tablet can neither make a group nor dissolve one; do that on the computer or
+the phone. It knows your groups, though: a grouped event stands there once, with
+the names of its calendars. When you save a change to it, Aperio asks about the
+other copies here too.
+
+</TabItem>
+</Tabs>
+
+The dialog lists the other events
 of that day; pick the twin and confirm with **Group**. The list reaches into
 **switched-off calendars** as well — a colleague's calendar is often off
 precisely because it is noisy, and that is where the third copy sits. Those
@@ -667,8 +902,7 @@ nowhere. The same dialog takes an
 event back out (**Take this event out**) or drops the whole grouping
 (**Dissolve group**). Its members are a **list**, and each one opens: you get
 from the group straight into the editor of whichever copy you mean, and back
-again. On an event that is already grouped the menu entry reads **Manage
-grouping…**, so its name says there is something to manage.
+again.
 
 Nothing reaches the provider. Grouping two events changes neither of them, and
 ungrouping leaves both exactly as they were — the calendars keep their own
@@ -677,7 +911,7 @@ between your devices with everything else.
 
 If the second copy is the obvious one — same name, same time, another calendar
 — it is already picked when the dialog opens, with a line saying why. Confirming
-is one keystroke; disagreeing is choosing something else. Aperio never groups
+is one press; disagreeing is choosing something else. Aperio never groups
 anything on its own: in an office full of "Team meeting" at 10:00 that would
 declare two different meetings one appointment, and a wrong group hides a real
 commitment behind a copy of something else.
@@ -708,8 +942,6 @@ quietly is how a group ends up meaning two different times. The copies are
 named by their **calendar**: the title is the same on all of them — that is
 what makes them a group. A copy that is somebody else's invitation, which its
 provider only lets you reply to, stays as it is too, and Aperio names it.
-
-On the phone the question is a system pop-up saying the same.
 
 If a provider cannot be reached right now, the copies wait like any other
 change, and Aperio says so. Each has its own entry under **Pending changes**.
@@ -825,22 +1057,46 @@ guests getting anything.
 **Sending.** After you create the appointment, Aperio asks: "Send the
 invitation to “…” to 3 attendees now?" The **Reply to** field names the
 address the guests reply to. It starts with what you set for the calendar
-under **Reply to (invitations sent as a file)** (on the desktop in Settings,
-Calendars, on the phone in the calendar editor), otherwise the account's
+under **Reply to (invitations sent as a file)**, otherwise the account's
 address. A local calendar has none, and often neither does a CalDAV account
 whose server sends no invitations, or an Exchange account that signs in with
 a user name instead of an address (DOMAIN\user); there the field stays empty
-until you set one. Clear the field or type the start of an address, and Aperio offers
-matching known addresses: on the desktop with the arrow keys from the field,
-on the phone below the field. **Send** opens a new mail in your mail program to the guests, with the
-title as the subject and the invitation attached; you write the text
+until you set one. Clear the field or type the start of an address, and Aperio
+offers matching known addresses. **Send** opens a new mail to the guests, with
+the title as the subject and the invitation attached; you write the text
 yourself. With **Later**, you send it afterwards with the **Send
 invitation…** button in the editor. If you have changed something there,
-Aperio tells you to save first. On Windows the default mail program takes the
-mail (Outlook, eM Client and others). If no mail program takes it, and for
-now always on macOS and Linux, Aperio saves the file and says where it is;
-attach it to a mail yourself. On the phone, Aperio opens the system's mail
-composer, or the share menu when no mail account is set up.
+Aperio tells you to save first.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **Reply to** for a calendar is set in **Settings → Calendars**.
+- The known addresses are reached with the arrow keys from the field.
+- On Windows the default mail program takes the mail (Outlook, eM Client and
+  others). If no mail program takes it, and for now always on macOS and Linux,
+  Aperio saves the file and says where it is; attach it to a mail yourself.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Reply to** for a calendar is set in the calendar's editor.
+- The known addresses are listed below the field.
+- Aperio opens the system's mail composer, or the share menu when no mail
+  account is set up.
+- When more than one mail goes out, an alert before each says whom it goes to
+  and, for a single occurrence, which appointment; you open it or skip it.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+The tablet has no mail program, so it cannot send invitations, updates or
+cancellations. Aperio reminds you there to tell the guests yourself. You can
+also send the invitation later on the computer or the phone, with **Send
+invitation…** in the editor.
+
+</TabItem>
+</Tabs>
 
 **Changing and deleting.** When you change the time, place, title,
 description, repeat rule or attendees, Aperio offers to send an **update**
@@ -861,8 +1117,7 @@ for example "Also an invitation of their own to Bo, for the appointment on
 December 8, 2026 at 10:00 AM only." After the mail to the series' guests it
 opens the one to them. Each occurrence gets one mail, shared by its guests; someone invited
 to two occurrences gets two. Afterwards Aperio says what became of each
-mail. On the phone, an alert before each of these mails says whom it goes to
-and, for a single occurrence, which appointment; you open it or skip it.
+mail.
 
 When you take a guest of the series off a single occurrence, they first get
 the cancellation of that appointment, and with the update their own version
@@ -899,20 +1154,41 @@ server invited people to, the server enters the answers itself.
 
 ## Importing appointments from a file
 
-An appointment someone sent you as a `.ics` file — an invitation from Outlook,
-Teams or Google, an export from another calendar — comes into Aperio from the
-toolbar's **Import …** (or `Ctrl+O`), or by dropping the file onto the window.
-On the desktop, Aperio registers for no file type; it imports only while it runs. On
-the phone, **Import appointments …** in the calendar list (next to **New
-calendar**) opens the file picker; a `.ics` file can also be shared to Aperio
-or opened in it from another app (Mail, Files), where Aperio is offered
-without becoming the default. In the list of several, each row is a
-checkbox; **Edit …** is one of its actions (on iOS in the rotor).
+You can bring an appointment into Aperio that someone sent you as a `.ics` file:
+an invitation from Outlook, Teams or Google, or an export from another calendar.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Choose **Import …** in the toolbar or press `Ctrl+O`, or drop the file onto the
+window. Aperio registers for no file type; it imports only while it runs. In the
+editor, **Create** creates the appointment.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Open the calendar list (in the **Calendar** tab under **Calendars**) and choose
+**Import appointments …**, next to **New calendar**. It opens the file picker. A
+`.ics` file can also be shared to Aperio or opened in it from another app (Mail,
+Files), where Aperio is offered without becoming the default.
+
+In the editor, **Save** creates the appointment. In the list of several, each
+row is a checkbox; **Edit …** is one of its actions (on iOS in the rotor).
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+The tablet cannot import files; do that on the computer or the phone.
+
+</TabItem>
+</Tabs>
+
+This is what comes of the file:
 
 - **One appointment** opens the editor, filled in from the file: its day and
   time, its place and description, its reminders, a series with the
   occurrences it skips. The **Calendar** field is where it goes; nothing is
-  written until you press **Create**.
+  written until you create it there.
 - **Several** open a list. Each one can be opened in the editor, or every
   checked one written to one calendar at once. Reminders from the file that
   the chosen calendar does not keep are named before the import, in the same
@@ -992,8 +1268,32 @@ or “being deleted”, and the editor says it in a sentence. If you save an eve
 that is being deleted, it stays. If you change one occurrence of a series that
 is being deleted, the whole series stays.
 
-Under **Settings → Pending changes** you see what it is waiting for, and you can
-try it now or discard it. It is the same list as for tasks, described in
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Under **Settings → Pending changes** you see what it is waiting for. **Try now**
+sends it at once if possible, **Discard** takes the change back.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+In the **Settings** tab, open **Pending changes**. There you see what it is
+waiting for. **Try now** sends it at once if possible, **Discard** takes the
+change back.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+The tablet says at the event what is pending, and sends it by itself as well. It
+has no list of pending changes, so you cannot try, discard or decide anything
+there. If the provider cannot be reached and the event has attendees, make the
+change on the computer or the phone instead: there Aperio can ask you about the
+mail to them.
+
+</TabItem>
+</Tabs>
+
+It is the same list as for tasks, described in
 [chapter 04](/guides/tutorial/04-tasks/). One occurrence of a series has its day
 beside its name there. If somebody else changed the same thing meanwhile, Aperio
 asks there which one should count. It also asks if the event has attendees by
@@ -1135,27 +1435,67 @@ says so.
 
 ## Time steps
 
-Under **Settings → General**, **Time steps** decides how far one press of the
-arrow keys moves a time field: 1, 5, 10, 15 or 30 minutes (15 by default). A
+**Time steps** decides in which steps you set a time: 1, 5, 10, 15 or 30 minutes
+(15 by default). You find it under **Settings → General**.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+The setting decides how far one press of the arrow keys moves a time field. A
 time that does not sit on that grid keeps stepping minute by minute, so nothing
 you already saved becomes unsavable, and typing an exact time always works.
 
-On the phone the same setting works differently, because the platform gives no
-choice: the native picker's wheel always moves a minute at a time. There, the
-setting decides which minutes the **Minutes** button beside a time field
-offers — one tap instead of thirty swipes to reach half past.
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+The setting decides which minutes the **Minutes** button beside a time field
+offers — one tap instead of thirty swipes to reach half past. The wheel of the
+time picker always moves a minute at a time, because the platform gives no
+choice.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+After you choose the hour, the setting decides which minutes stand there to tap.
+If the time already has a minute in between, that one stands there too.
+
+</TabItem>
+</Tabs>
 
 ## Signatures
 
 A signature is a named block of text that goes at the **end** of a description
-— a room's join details, a standing note, a department's dial-in. Under
-**Settings → Signatures** — on the phone via **Signatures** in Settings — you
-write them. WHICH one a calendar carries is set on the calendar itself, beside
-its default reminders, and a calendar that has one puts it on **new
-appointments by itself**: no press at all in the ordinary case. An
+— a room's join details, a standing note, a department's dial-in. WHICH one a
+calendar carries is set on the calendar itself, and a calendar that has one puts
+it on **new appointments by itself**: no press at all in the ordinary case. An
 appointment imported from a file gets none by itself: it keeps the
 description it came with. On your own appointment from a file, the
 **Signature** button still adds one.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+1. Write your signatures under **Settings → Signatures**.
+2. Choose one for a calendar under **Settings → Calendars**, in the field
+   **Signature for this calendar**, beside the calendar's default reminders.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+1. Write your signatures in the **Settings** tab under **Signatures**.
+2. Choose one for a calendar in the calendar's editor, in the field **Signature
+   for this calendar**, beside the calendar's default reminders.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+A new appointment gets its calendar's signature here too. Signatures are written
+and given to calendars on the computer or the phone. The form has no
+**Signature** button, but the signature stands in the description, where you can
+change it.
+
+</TabItem>
+</Tabs>
 
 The binding is a default, not a restriction. Every signature stays pickable in
 the editor whichever calendar the appointment is on, and the **Signature**

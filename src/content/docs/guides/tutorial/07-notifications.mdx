@@ -2,46 +2,73 @@
 title: "07 – Notifications"
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
 In this chapter you set up reminders for events and tasks and learn how to
 react to them.
 
 ## Adding a reminder
 
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
 1. Open an event or a task for editing.
 2. Under **Reminders**, **Add reminder** adds a new row.
-3. In the **Type** field, choose when it comes:
-   - **Before start**, for tasks **Before due**: how long beforehand, with
-     **Amount** and **Unit** (minutes, hours, days). A new row starts at 15
-     minutes.
-   - **At start**, for tasks **When due**: exactly when the event starts or
-     the task is due. A task without a time rings at 9 a.m.
-   - **After start**: how long afterwards, with **Amount** and **Unit**. It is
-     only there where it arrives: in calendars that keep such a reminder
-     (iCloud and other CalDAV calendars, Aperio's own calendars), and for a
-     reminder **Only in Aperio**. Google, Exchange and Outlook only know
-     reminders before the start; a row there that has "After start" anyway,
-     say from a copied event, makes Aperio ask on save whether to save the
-     event like this, as the reminder would not arrive. It rings even if
-     the event is over by then. For tasks it is called **After due**; Aperio
-     shows it there but does not offer it anew.
-   - **Before the end** and **At the end** (events only): how long before the
-     event ends, with **Amount** and **Unit**, or exactly when it ends. Like
-     "After start", they are only there where they arrive: in iCloud and other
-     CalDAV calendars, Aperio's own calendars, and for a reminder **Only in
-     Aperio**. Google, Exchange and Outlook count every reminder from the
-     start; a row there that has one anyway makes Aperio ask on save, as it
-     would not arrive. On
-     an all-day event the end is midnight after its last day.
-   - **At fixed time**: on a date at a time.
-   - **On next app start after due**: Aperio tells you once the moment has
-     passed: on the desktop the next time it starts, on the phone the next
-     time you open it, once on each device. For a repeating event or task
-     that is once after each occurrence; several missed occurrences give one
-     reminder. A done or cancelled task stays quiet. This only works for
-     entries in Aperio's own calendars and lists, since no provider stores
-     this kind.
-4. You can add several reminders per entry.
-5. **Save**.
+3. In the **Type** field, choose when it comes (see below).
+4. **Save**.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+1. Tap an event or a task to open it.
+2. Under **Reminders**, press **Add reminder**. A new row appears.
+3. Under **Type**, choose when it comes (see below). Each choice is a button that
+   says its current value and opens a small dialog.
+4. Press **Save**.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+The tablet cannot speak up at a certain time, and you cannot add reminders there.
+Add them on the computer or the phone. The reminders an event has are kept when
+you edit it on the tablet, and they go off on your other devices. Only the
+**Early reminder** of a task with a deadline you choose on the tablet too.
+
+</TabItem>
+</Tabs>
+
+You can add several reminders per entry. These types are there:
+
+- **Before start**, for tasks **Before due**: how long beforehand, with
+  **Amount** and **Unit** (minutes, hours, days). A new row starts at 15
+  minutes.
+- **At start**, for tasks **When due**: exactly when the event starts or
+  the task is due. A task without a time rings at 9 a.m.
+- **After start**: how long afterwards, with **Amount** and **Unit**. It is
+  only there where it arrives: in calendars that keep such a reminder
+  (iCloud and other CalDAV calendars, Aperio's own calendars), and for a
+  reminder **Only in Aperio**. Google, Exchange and Outlook only know
+  reminders before the start; a row there that has "After start" anyway,
+  say from a copied event, makes Aperio ask on save whether to save the
+  event like this, as the reminder would not arrive. It rings even if
+  the event is over by then. For tasks it is called **After due**; Aperio
+  shows it there but does not offer it anew.
+- **Before the end** and **At the end** (events only): how long before the
+  event ends, with **Amount** and **Unit**, or exactly when it ends. Like
+  "After start", they are only there where they arrive: in iCloud and other
+  CalDAV calendars, Aperio's own calendars, and for a reminder **Only in
+  Aperio**. Google, Exchange and Outlook count every reminder from the
+  start; a row there that has one anyway makes Aperio ask on save, as it
+  would not arrive. On an all-day event the end is midnight after its last
+  day.
+- **At fixed time**: on a date at a time.
+- **On next app start after due**: Aperio tells you once the moment has
+  passed: on the computer the next time it starts, on the phone the next
+  time you open it, once on each device. For a repeating event or task
+  that is once after each occurrence; several missed occurrences give one
+  reminder. A done or cancelled task stays quiet. This only works for
+  entries in Aperio's own calendars and lists, since no provider stores
+  this kind.
 
 On an all-day event the list looks different, see
 [All-day events and birthdays](#all-day-events-and-birthdays).
@@ -56,11 +83,11 @@ type, but not add a new one.
 
 ## Notifications on Windows
 
-Windows shows notifications only from programs that have an entry in the
-Start menu. Aperio runs without an installer, so it has no such entry until
-you ask for one. Without it, Windows shows none of Aperio's reminders: no
-banner, and nothing in the notification center. Aperio does not show the
-reminder in its own window instead.
+This section is only for a computer with Windows. Windows shows notifications
+only from programs that have an entry in the Start menu. Aperio runs without an
+installer, so it has no such entry until you ask for one. Without it, Windows
+shows none of Aperio's reminders: no banner, and nothing in the notification
+center. Aperio does not show the reminder in its own window instead.
 
 Aperio never creates the entry by itself. Three places offer it:
 
@@ -72,8 +99,9 @@ Aperio never creates the entry by itself. Three places offer it:
   would hide it, Aperio opens the dialog **Reminders are not showing**. **Set
   up notifications** creates the entry, and **Not now** closes the dialog.
   Aperio asks at most once per start. While its window does not have focus,
-  another dialog is open, or you are typing in a field, the hint waits. After the next start it can ask
-  again, also if you removed the entry or skipped the wizard step.
+  another dialog is open, or you are typing in a field, the hint waits. After
+  the next start it can ask again, also if you removed the entry or skipped the
+  wizard step.
 - **The first-launch wizard.** On a fresh install it has a step **Reminders
   on Windows** after the language (see
   [Chapter 01](/guides/tutorial/01-installation/)). **Next** moves on without
@@ -105,12 +133,8 @@ no entry, and the section offers no buttons there.
 
 ## How reminders appear
 
-At the due time, Aperio shows a notification of your operating system. On
-Windows this needs the Start menu entry described above. Optionally a
-**sound** is played.
-
-On Windows and on the phone, a click on the notification opens what it is
-about:
+At the due time, Aperio shows a notification of your operating system.
+Optionally a **sound** is played. The notification opens what it is about:
 
 - A reminder of an appointment opens that appointment. For a repeating one it
   opens the occurrence the reminder was for, without asking first; the editor
@@ -124,20 +148,41 @@ about:
 If the appointment, the occurrence or the task was deleted since, Aperio says
 it was not found and opens nothing.
 
-On the desktop, if an editor or another dialog is open when you click, Aperio
-says that the reminder opens once the dialog is closed, and opens it then. If
-you are typing in a field, it says the reminder opens once you leave the
-field. Your input stays either way. Over the reminders overview and over the
-day-start review the reminder opens at once, on top of them; closing it takes
-you back. On the phone a tap opens a new editor on top of an open one, and the
-one beneath keeps your input. **Enter** in the reminders overview
-(`Ctrl+Shift+R`) opens a reminder the same way as a click.
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
 
-On Windows a click works while the banner is on screen and Aperio runs, also
+On Windows you need the Start menu entry described above. There you click the
+notification. That works while the banner is on screen and Aperio runs, also
 when it is hidden in the tray. A click on an Aperio entry in the notification
 center (`Win+N`), and any click after you quit Aperio, does nothing yet. On
-macOS and Linux a click on the notification does not open anything yet;
-**Enter** in the reminders overview does.
+macOS and Linux a click on the notification does not open anything yet.
+
+On every system you can open a reminder from the **reminders overview**
+(`Ctrl+Shift+R`): **Enter** there does the same as a click.
+
+If an editor or another dialog is open when you click, Aperio says that the
+reminder opens once the dialog is closed, and opens it then. If you are typing
+in a field, it says the reminder opens once you leave the field. Your input
+stays either way. Over the reminders overview and over the day-start review the
+reminder opens at once, on top of them; closing it takes you back.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Tap the notification. If an editor is open, a new one opens on top of it, and the
+one beneath keeps your input. If the app lock is on, this waits until you have
+unlocked.
+
+What is coming is under **Settings → Reminders overview**. A tap on a reminder
+there opens it the same way.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+On the tablet no reminder appears. They come on your computer and your phone.
+
+</TabItem>
+</Tabs>
 
 Dismissing the notification only closes it. "Remind me later" is there in the
 day-start review, but not from a notification yet.
@@ -148,8 +193,29 @@ Besides the reminders on individual entries, you can set **default reminders per
 calendar** – handy for subscribed or external calendars whose entries arrive
 without an alarm. Where each entry applies is your choice, and it decides
 whether the entry rides on top of an event's own reminders or stands in for
-them (see below). Under **Settings → Calendars**, pick a calendar and set its
-default reminders there.
+them (see below).
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Under **Settings → Calendars**, pick a calendar and set its default reminders
+there.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+In the **Calendar** tab open **Calendars** and choose **Manage** at a calendar.
+Its default reminders are there. The same list is under **Settings →
+Calendars**.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+The tablet does not have this setting. Set default reminders on the computer or
+the phone.
+
+</TabItem>
+</Tabs>
 
 Each default reminder also says where it lives. **Only in Aperio** is what every
 entry starts with: Aperio reminds you itself, and nothing is written into the
@@ -248,23 +314,25 @@ The automatically generated **birthday calendars** hold only all-day events,
 and their default reminders are those events' only ones. They are therefore a
 day and a time, like the reminders on an all-day event, and ring exactly as
 they are set, without rounding. Left as they come, they remind you **on the
-day itself** at the day-start time, without you setting anything up. A birthday calendar exists because you want to be told, so
-it starts switched on.
+day itself** at the day-start time, without you setting anything up. A birthday
+calendar exists because you want to be told, so it starts switched on.
 
-Under **Settings → Calendars** (on the phone via **Reminders** in the calendar
-list) you can change that, with a day and a time as on an all-day event: say
-"Days before", 7 days, at 09:00, several reminders, or remove them all — an
-emptied list stays empty and the calendar goes quiet.
+You can change that in the same place as the default reminders of any other
+calendar (on the phone the button there is called **Reminders**), with a day and
+a time as on an all-day event: say "Days before", 7 days, at 09:00, several
+reminders, or remove them all — an emptied list stays empty and the calendar
+goes quiet.
 
 ### Cancelled events
 
 Cancelled events (for example a meeting series withdrawn by its organizer)
 **never** trigger reminders — regardless of any setting. By default they stay
 visible in the calendar (like Outlook); you can hide them under
-**Settings → General** via **Show cancelled events**. When shown, a cancelled
-event is dimmed with its title struck through, and screen readers announce it
-with a trailing “cancelled”. Deleting a single occurrence of a recurring event
-removes that occurrence entirely — it does not linger as a cancelled row.
+**Settings → General** via **Show cancelled events** (on the reMarkable it is in
+the section **Calendars** of the settings). When shown, a cancelled event is
+dimmed with its title struck through, and screen readers announce it with a
+trailing “cancelled”. Deleting a single occurrence of a recurring event removes
+that occurrence entirely — it does not linger as a cancelled row.
 When you move a cancelled event to another calendar, copy it or duplicate it,
 the new one stands there as a normal event, as if it took place, and reminds
 you again; Aperio asks before it does that.
@@ -278,10 +346,9 @@ of that calendar reminds you too – your phone's calendar app, a voice assistan
 reading your account out loud, and anyone else you share the calendar with.
 Exchange and Outlook calendars store a single "before start" or "at start"
 reminder per appointment, so only the first attached one survives there; a
-second, or one at
-a fixed time, is better set to **Only in Aperio**. Attach a second one there
-anyway and Aperio asks on save ("Save anyway?"), as it does when you move or
-copy an appointment into such a calendar.
+second, or one at a fixed time, is better set to **Only in Aperio**. Attach a
+second one there anyway and Aperio asks on save ("Save anyway?"), as it does
+when you move or copy an appointment into such a calendar.
 
 **Only in Aperio** keeps it here. The appointment on the server stays untouched,
 so nobody sharing the calendar sees it and no other app announces it – but your
@@ -315,19 +382,55 @@ reminder where it is rather than guess, and you can set it again.
 You can choose which sound a reminder plays, on several levels — each one
 overrides the one above it:
 
-1. **Global default** — Settings → Calendars → *Notification sounds*.
-2. **Per calendar / per task list** — in the same settings panel, on each
-   calendar or list row.
-3. **Per event / per task** — in the event or task dialog (while editing an
-   existing entry).
-4. **Per reminder** — directly on a single reminder row.
+1. **Global default**
+2. **Per calendar / per task list**
+3. **Per event / per task**
+4. **Per reminder**
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+1. **Global default:** Settings → Calendars → *Notification sounds*.
+2. **Per calendar:** Settings → Calendars, on each calendar's row. **Per task
+   list:** Settings → Tasks, at each list.
+3. **Per event / per task:** in the event or task dialog, while editing an
+   existing entry.
+4. **Per reminder:** directly on a single reminder row.
+
+On macOS, Aperio plays no sound for **System default** for now; pick a custom
+sound there if you need one.
+
+> **Volume:** Aperio deliberately has no in-app volume slider — use your
+> operating system's per-app volume mixer (Windows and macOS both have
+> one).
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+1. **Global default:** Settings → General → *Notification sounds*, under
+   **Default sound**.
+2. **Per calendar:** Calendar tab → Calendars → **Manage** at the calendar.
+   **Per task list:** Tasks tab → Task lists → **Manage list** at the list. The
+   field is called **Notification sound** in both.
+3. **Per event / per task:** in the editor, while editing an existing entry.
+4. **Per reminder:** only on the computer.
+
+On the iPhone, a reminder with a custom sound plays the system sound, as the
+system cannot play an imported file there. On Android it plays your file.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+The tablet plays no sounds, and you cannot set them there. Set them on the
+computer or the phone.
+
+</TabItem>
+</Tabs>
 
 Every level offers the same choices:
 
 - **System default** — your operating system's notification sound. On
-  Windows this is the Windows default notification sound. On macOS, Aperio
-  plays no sound for System default for now; pick a custom sound there if
-  you need one.
+  Windows this is the Windows default notification sound.
 - **Silent** — a visual-only notification, no sound.
 - **Custom sound** — import your own audio file (`.mp3`, `.ogg`, `.wav`,
   `.m4a`, `.aac`, `.flac`, up to 5 MB). Use **Test** to preview it and
@@ -335,20 +438,18 @@ Every level offers the same choices:
 
 Everything below the global level also offers **Use default**, which means
 "inherit the level above". Imported sounds and your choices sync to your
-other devices (the audio file travels with the setting), so a reminder
-sounds the same everywhere.
-
-> **Volume:** Aperio deliberately has no in-app volume slider — use your
-> operating system's per-app volume mixer (Windows and macOS both have
-> one).
+other devices; the audio file travels with the setting.
 
 ## Notification settings
 
-The desktop settings have no page of their own for notifications. The sound
-is set as described under *Notification sounds* above. Windows asks for no
-permission: whether it shows Aperio's reminders depends on the Start menu
-entry, see *Notifications on Windows* above. On the phone, the permission is
-described under [Mobile app](/guides/mobile/).
+The settings have no page of their own for notifications. The sound is set as
+described under *Notification sounds* above.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Windows asks for no permission: whether it shows Aperio's reminders depends on
+the Start menu entry, see *Notifications on Windows* above.
 
 > **Screen-reader note:** A reminder arrives only as a notification of your
 > operating system, and your screen reader reads it as it reads any other
@@ -356,10 +457,29 @@ described under [Mobile app](/guides/mobile/).
 > notification has no buttons yet. To see what is coming, open the reminders
 > overview with `Ctrl+Shift+R`; **Enter** opens the selected reminder.
 
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+The phone asks on first use whether Aperio may send notifications. Allow it, or no
+reminder appears. Under **Settings → General**, in the section **Notification
+sounds**, a line says how it stands. The button below it is called **Allow
+notifications** as long as the phone can still ask, and **Open system settings**
+otherwise. More is under
+[Mobile app](/guides/mobile/#reminders-and-notifications).
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+There is nothing to set on the tablet, as no reminders appear there.
+
+</TabItem>
+</Tabs>
+
 ## Running in the background (system tray)
 
-So reminders fire even when the window isn't open, Aperio can hide into the
-**system tray** instead of quitting. Under **Settings → General**:
+This is for the computer: so reminders fire even when the window isn't open,
+Aperio can hide into the **system tray** instead of quitting. Under
+**Settings → General**:
 
 - **Minimize to the tray when closing** – the close button hides Aperio
   instead of quitting.
@@ -373,9 +493,10 @@ behaves normally.
 
 ## Launch at login
 
-So reminders fire again after a restart without you opening Aperio by hand,
-turn on **"Launch Aperio when I sign in"** under **Settings → General →
-Startup**. Aperio then starts automatically once you log in to this computer.
+This is for the computer too: so reminders fire again after a restart without
+you opening Aperio by hand, turn on **"Launch Aperio when I sign in"** under
+**Settings → General → Startup**. Aperio then starts automatically once you log
+in to this computer.
 A second option, **"Start minimized in the system tray"** (on by default when
 a tray is available), controls whether the autostart launch opens a window or
 starts tucked in the tray — click the tray icon to bring it up. The settings

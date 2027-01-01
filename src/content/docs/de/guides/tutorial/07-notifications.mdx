@@ -2,50 +2,78 @@
 title: "07 – Benachrichtigungen"
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
 In diesem Kapitel richtest du Erinnerungen für Termine und Aufgaben ein und
 lernst, wie du auf sie reagierst.
 
 ## Eine Erinnerung hinzufügen
 
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
 1. Öffne einen Termin oder eine Aufgabe zum Bearbeiten.
 2. Unter **Erinnerungen** legt **Erinnerung hinzufügen** eine neue Zeile an.
-3. Im Feld **Typ** wählst du, wann sie kommt:
-   - **Vor Beginn**, bei Aufgaben **Vor Fälligkeit**: wie lange vorher, mit
-     **Anzahl** und **Einheit** (Minuten, Stunden, Tage). Eine neue Zeile
-     beginnt mit 15 Minuten.
-   - **Zu Beginn**, bei Aufgaben **Bei Fälligkeit**: genau dann, wenn der
-     Termin beginnt oder die Aufgabe fällig ist. Eine Aufgabe ohne Uhrzeit
-     meldet sich um 9 Uhr.
-   - **Nach Beginn**: wie lange nachher, mit **Anzahl** und **Einheit**. Es
-     gibt sie nur, wo sie ankommt: in Kalendern, die so eine Erinnerung
-     speichern (iCloud und andere CalDAV-Kalender, Aperios eigene Kalender),
-     und für eine Erinnerung **Nur in Aperio**. Google, Exchange und Outlook
-     kennen nur Erinnerungen vor Beginn; hat eine Zeile dort trotzdem „Nach
-     Beginn“, etwa aus einem kopierten Termin, fragt Aperio beim Speichern, ob
-     der Termin trotzdem so gespeichert werden soll, denn sie käme dort nicht
-     an. Sie klingelt auch, wenn der Termin dann schon vorbei ist. Bei
-     Aufgaben heißt sie **Nach Fälligkeit**; Aperio zeigt sie dort, bietet sie
-     aber nicht neu an.
-   - **Vor dem Ende** und **Zum Ende** (nur bei Terminen): wie lange vor dem
-     Ende des Termins, mit **Anzahl** und **Einheit**, oder genau zu seinem
-     Ende. Wie „Nach Beginn“ gibt es sie nur, wo sie ankommen: in iCloud und
-     anderen CalDAV-Kalendern, Aperios eigenen Kalendern und für eine
-     Erinnerung **Nur in Aperio**. Google, Exchange und Outlook zählen jede
-     Erinnerung ab dem Beginn; hat eine Zeile dort trotzdem eine, fragt Aperio
-     beim Speichern, denn sie käme dort nicht an. Bei einem ganztägigen Termin
-     ist das Ende die
-     Mitternacht nach seinem letzten Tag.
-   - **Zu festem Zeitpunkt**: an einem Datum zu einer Uhrzeit.
-   - **Beim nächsten App-Start nach Fälligkeit**: Aperio meldet sich, wenn
-     der Zeitpunkt verstrichen ist: am Desktop beim nächsten Start, am Handy
-     beim nächsten Öffnen, einmal je Gerät. Bei einem wiederkehrenden Termin
-     oder einer wiederkehrenden Aufgabe einmal nach jedem Vorkommen; mehrere
-     verpasste Vorkommen ergeben eine Erinnerung. Eine erledigte oder
-     abgebrochene Aufgabe bleibt still. Das klappt nur bei Einträgen in
-     Aperios eigenen Kalendern und Listen, denn kein Anbieter speichert diese
-     Art.
-4. Du kannst mehrere Erinnerungen pro Eintrag hinzufügen.
-5. **Speichern**.
+3. Im Feld **Typ** wählst du, wann sie kommt (siehe unten).
+4. **Speichern**.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+1. Tippe auf einen Termin oder eine Aufgabe, um sie zu öffnen.
+2. Drücke unter **Erinnerungen** auf **Erinnerung hinzufügen**. Eine neue Zeile
+   erscheint.
+3. Wähle unter **Typ**, wann sie kommt (siehe unten). Jede Auswahl ist eine
+   Schaltfläche, die ihren aktuellen Wert sagt und einen kleinen Dialog öffnet.
+4. Drücke **Speichern**.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Das Tablet kann sich nicht zu einer Uhrzeit melden, und du kannst dort keine
+Erinnerungen hinzufügen. Lege sie am Computer oder am Handy an. Die
+Erinnerungen eines Termins bleiben erhalten, wenn du ihn auf dem Tablet
+bearbeitest, und klingeln auf deinen anderen Geräten. Nur die **Frühe
+Erinnerung** einer Aufgabe mit Deadline wählst du auch auf dem Tablet.
+
+</TabItem>
+</Tabs>
+
+Du kannst mehrere Erinnerungen pro Eintrag hinzufügen. Diese Typen gibt es:
+
+- **Vor Beginn**, bei Aufgaben **Vor Fälligkeit**: wie lange vorher, mit
+  **Anzahl** und **Einheit** (Minuten, Stunden, Tage). Eine neue Zeile
+  beginnt mit 15 Minuten.
+- **Zu Beginn**, bei Aufgaben **Bei Fälligkeit**: genau dann, wenn der
+  Termin beginnt oder die Aufgabe fällig ist. Eine Aufgabe ohne Uhrzeit
+  meldet sich um 9 Uhr.
+- **Nach Beginn**: wie lange nachher, mit **Anzahl** und **Einheit**. Es
+  gibt sie nur, wo sie ankommt: in Kalendern, die so eine Erinnerung
+  speichern (iCloud und andere CalDAV-Kalender, Aperios eigene Kalender),
+  und für eine Erinnerung **Nur in Aperio**. Google, Exchange und Outlook
+  kennen nur Erinnerungen vor Beginn; hat eine Zeile dort trotzdem „Nach
+  Beginn“, etwa aus einem kopierten Termin, fragt Aperio beim Speichern, ob
+  der Termin trotzdem so gespeichert werden soll, denn sie käme dort nicht
+  an. Sie klingelt auch, wenn der Termin dann schon vorbei ist. Bei
+  Aufgaben heißt sie **Nach Fälligkeit**; Aperio zeigt sie dort, bietet sie
+  aber nicht neu an.
+- **Vor dem Ende** und **Zum Ende** (nur bei Terminen): wie lange vor dem
+  Ende des Termins, mit **Anzahl** und **Einheit**, oder genau zu seinem
+  Ende. Wie „Nach Beginn“ gibt es sie nur, wo sie ankommen: in iCloud und
+  anderen CalDAV-Kalendern, Aperios eigenen Kalendern und für eine
+  Erinnerung **Nur in Aperio**. Google, Exchange und Outlook zählen jede
+  Erinnerung ab dem Beginn; hat eine Zeile dort trotzdem eine, fragt Aperio
+  beim Speichern, denn sie käme dort nicht an. Bei einem ganztägigen Termin
+  ist das Ende die Mitternacht nach seinem letzten Tag.
+- **Zu festem Zeitpunkt**: an einem Datum zu einer Uhrzeit.
+- **Beim nächsten App-Start nach Fälligkeit**: Aperio meldet sich, wenn
+  der Zeitpunkt verstrichen ist: am Computer beim nächsten Start, am Handy
+  beim nächsten Öffnen, einmal je Gerät. Bei einem wiederkehrenden Termin
+  oder einer wiederkehrenden Aufgabe einmal nach jedem Vorkommen; mehrere
+  verpasste Vorkommen ergeben eine Erinnerung. Eine erledigte oder
+  abgebrochene Aufgabe bleibt still. Das klappt nur bei Einträgen in
+  Aperios eigenen Kalendern und Listen, denn kein Anbieter speichert diese
+  Art.
 
 Bei einem ganztägigen Termin sieht die Liste anders aus, siehe
 [Ganztägige Termine und Geburtstage](#ganztägige-termine-und-geburtstage).
@@ -60,11 +88,12 @@ zu einer anderen Art machen, aber keine neue anlegen.
 
 ## Benachrichtigungen unter Windows
 
-Windows zeigt Benachrichtigungen nur von Programmen, die einen Eintrag im
-Startmenü haben. Aperio läuft ohne Installation und hat diesen Eintrag
-deshalb erst, wenn du ihn anlegen lässt. Ohne ihn zeigt Windows keine
-Erinnerung von Aperio an: kein Banner und nichts im Benachrichtigungscenter.
-Aperio zeigt die Erinnerung auch nicht ersatzweise im eigenen Fenster.
+Dieser Abschnitt ist nur für einen Computer mit Windows. Windows zeigt
+Benachrichtigungen nur von Programmen, die einen Eintrag im Startmenü haben.
+Aperio läuft ohne Installation und hat diesen Eintrag deshalb erst, wenn du ihn
+anlegen lässt. Ohne ihn zeigt Windows keine Erinnerung von Aperio an: kein
+Banner und nichts im Benachrichtigungscenter. Aperio zeigt die Erinnerung auch
+nicht ersatzweise im eigenen Fenster.
 
 Aperio legt den Eintrag nie von selbst an. Drei Stellen bieten ihn an:
 
@@ -78,9 +107,8 @@ Aperio legt den Eintrag nie von selbst an. Drei Stellen bieten ihn an:
   legt den Eintrag an, **Nicht jetzt** schließt den Dialog. Aperio fragt
   höchstens einmal pro Start. Solange sein Fenster nicht den Fokus hat, ein
   anderer Dialog offen ist oder du gerade in einem Feld schreibst, wartet der
-  Hinweis. Nach dem nächsten Start
-  kann er wiederkommen, auch wenn du den Eintrag entfernt oder den Schritt im
-  Assistenten übersprungen hast.
+  Hinweis. Nach dem nächsten Start kann er wiederkommen, auch wenn du den
+  Eintrag entfernt oder den Schritt im Assistenten übersprungen hast.
 - **Der Erststart-Assistent.** Bei einer frischen Installation hat er nach der
   Sprache einen Schritt **Erinnerungen unter Windows** (siehe
   [Kapitel 01](/de/guides/tutorial/01-installation/)). **Weiter** geht ohne
@@ -116,11 +144,7 @@ bietet dort keine Knöpfe an.
 ## Wie Erinnerungen erscheinen
 
 Zur fälligen Zeit zeigt Aperio eine Mitteilung deines Betriebssystems an.
-Unter Windows braucht das den oben beschriebenen Startmenü-Eintrag. Optional
-wird ein **Ton** abgespielt.
-
-Unter Windows und auf dem Handy öffnet ein Klick auf die Benachrichtigung,
-worum es geht:
+Optional wird ein **Ton** abgespielt. Die Mitteilung öffnet, worum es geht:
 
 - Die Erinnerung an einen Termin öffnet diesen Termin. Bei einem
   wiederkehrenden öffnet sie das Vorkommen, für das die Erinnerung war, ohne
@@ -135,21 +159,44 @@ worum es geht:
 Wurde der Termin, das Vorkommen oder die Aufgabe inzwischen gelöscht, sagt
 Aperio, dass nichts gefunden wurde, und öffnet nichts.
 
-Ist am Desktop beim Klick ein Editor oder ein anderer Dialog offen, sagt
-Aperio, dass die Erinnerung sich öffnet, sobald der Dialog geschlossen ist,
-und öffnet sie dann. Schreibst du gerade in einem Feld, sagt es, dass sie sich
-öffnet, sobald du das Feld verlässt. Deine Eingaben bleiben in beiden Fällen
-erhalten. Über der Erinnerungs-Übersicht und über der Tageswechsel-Übersicht
-öffnet die Erinnerung sofort, darüber; schließt du sie, bist du wieder dort.
-Am Handy öffnet ein Tipp einen neuen Editor über einem offenen, und der
-darunter behält deine Eingaben. **Eingabe** in der Erinnerungs-Übersicht
-(`Strg+Umschalt+R`) öffnet eine Erinnerung genauso wie ein Klick.
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
 
-Unter Windows wirkt ein Klick, solange das Banner zu sehen ist und Aperio
+Unter Windows brauchst du den oben beschriebenen Startmenü-Eintrag. Dort klickst
+du auf die Mitteilung. Das wirkt, solange das Banner zu sehen ist und Aperio
 läuft, auch verborgen im Infobereich. Ein Klick auf einen Aperio-Eintrag im
 Benachrichtigungscenter (`Win+N`) und jeder Klick, nachdem du Aperio beendet
-hast, tut noch nichts. Unter macOS und Linux öffnet ein Klick auf die
-Benachrichtigung noch nichts; **Eingabe** in der Erinnerungs-Übersicht schon.
+hast, tut noch nichts. Unter macOS und Linux öffnet ein Klick auf die Mitteilung
+noch nichts.
+
+Auf jedem System kannst du eine Erinnerung aus der **Erinnerungs-Übersicht**
+(`Strg+Umschalt+R`) öffnen: **Eingabe** tut dort dasselbe wie ein Klick.
+
+Ist beim Klick ein Editor oder ein anderer Dialog offen, sagt Aperio, dass die
+Erinnerung sich öffnet, sobald der Dialog geschlossen ist, und öffnet sie dann.
+Schreibst du gerade in einem Feld, sagt es, dass sie sich öffnet, sobald du das
+Feld verlässt. Deine Eingaben bleiben in beiden Fällen erhalten. Über der
+Erinnerungs-Übersicht und über der Tageswechsel-Übersicht öffnet die Erinnerung
+sofort, darüber; schließt du sie, bist du wieder dort.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Tippe auf die Mitteilung. Ist ein Editor offen, öffnet sich ein neuer darüber,
+und der darunter behält deine Eingaben. Ist die App-Sperre an, wartet das, bis du
+entsperrt hast.
+
+Was ansteht, findest du unter **Einstellungen → Erinnerungs-Übersicht**. Ein Tipp
+auf eine Erinnerung öffnet sie dort genauso.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Auf dem Tablet erscheint keine Erinnerung. Sie kommen auf deinem Computer und
+deinem Handy.
+
+</TabItem>
+</Tabs>
 
 Schließen der Benachrichtigung schließt sie nur. „Später erinnern“ gibt es in
 der Tageswechsel-Übersicht, aus einer Benachrichtigung heraus noch nicht.
@@ -160,8 +207,29 @@ Neben den Erinnerungen an einzelnen Einträgen kannst du **Standard-Erinnerungen
 pro Kalender** festlegen – nützlich etwa für abonnierte oder externe Kalender,
 deren Einträge ohne Alarm ankommen. Wo ein Eintrag gilt, wählst du selbst, und
 das entscheidet, ob er zusätzlich zu den eigenen Erinnerungen eines Termins
-feuert oder für sie einspringt (siehe unten). Unter **Einstellungen → Kalender**
-wählst du einen Kalender und legst dort seine Standard-Erinnerungen fest.
+feuert oder für sie einspringt (siehe unten).
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Unter **Einstellungen → Kalender** wählst du einen Kalender und legst dort seine
+Standard-Erinnerungen fest.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Öffne im Tab **Kalender** die Schaltfläche **Kalender** und wähle bei einem
+Kalender **Verwalten**. Dort sind seine Standard-Erinnerungen. Dieselbe Liste ist
+unter **Einstellungen → Kalender**.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Das Tablet hat diese Einstellung nicht. Lege Standard-Erinnerungen am Computer
+oder am Handy fest.
+
+</TabItem>
+</Tabs>
 
 Jede Standard-Erinnerung sagt außerdem, wo sie gilt. **Nur in Aperio** ist die
 Einstellung, mit der jeder Eintrag beginnt: Aperio erinnert selbst, in den
@@ -234,8 +302,8 @@ Markierung: Dann ist es deine Entscheidung.
 Apples „1 Woche vorher“ erscheint als **Vor Beginn**, 7 Tage. Einen Hinweis,
 den Aperio nicht lesen kann – einen in einer Form, die kein Kalenderstandard
 kennt –, zeigt Aperio nicht an, und beim Speichern geht er unverändert an den
-Server zurück. Einen, den die App anders schreiben müsste, überlässt sie ebenfalls dem
-Server und verzichtet auf die Markierung, statt zu raten.
+Server zurück. Einen, den die App anders schreiben müsste, überlässt sie
+ebenfalls dem Server und verzichtet auf die Markierung, statt zu raten.
 
 ### Ganztägige Termine und Geburtstage
 
@@ -268,13 +336,14 @@ und ihre Standard-Erinnerungen sind deren einzige. Sie sind darum ein Tag und
 eine Uhrzeit wie die Erinnerungen an einem ganztägigen Termin und klingeln
 genau so, wie sie eingestellt sind, ohne Runden. Ohne eigene Einstellung
 erinnern sie **am Tag selbst** zur Tagesstart-Uhrzeit, ohne dass du etwas
-einrichten musst. Ein Geburtstagskalender existiert, weil du erinnert werden willst, also
-ist er von Anfang an eingeschaltet.
+einrichten musst. Ein Geburtstagskalender existiert, weil du erinnert werden
+willst, also ist er von Anfang an eingeschaltet.
 
-Unter **Einstellungen → Kalender** (auf dem Handy über **Erinnerungen** in der
-Kalenderliste) änderst du das, mit Tag und Uhrzeit wie an einem ganztägigen
-Termin: etwa „Tage vorher“, 7 Tage, um 09:00, mehrere Erinnerungen, oder alle
-entfernen — eine geleerte Liste bleibt leer und der Kalender schweigt.
+Das änderst du an derselben Stelle wie die Standard-Erinnerungen jedes anderen
+Kalenders (am Handy heißt die Schaltfläche dort **Erinnerungen**), mit Tag und
+Uhrzeit wie an einem ganztägigen Termin: etwa „Tage vorher“, 7 Tage, um 09:00,
+mehrere Erinnerungen, oder alle entfernen — eine geleerte Liste bleibt leer und
+der Kalender schweigt.
 
 ### Abgesagte Termine
 
@@ -282,7 +351,8 @@ Abgesagte Termine (z. B. eine von der Organisatorin zurückgezogene
 Besprechungsserie) lösen **nie** Erinnerungen aus – unabhängig von jeder
 Einstellung. Sichtbar bleiben sie standardmäßig im Kalender (wie in Outlook);
 unter **Einstellungen → Allgemein** kannst du sie über **Abgesagte Termine
-anzeigen** ausblenden. Wird ein abgesagter Termin angezeigt, ist er gedimmt und
+anzeigen** ausblenden (auf dem reMarkable steht das im Abschnitt **Kalender** der
+Einstellungen). Wird ein abgesagter Termin angezeigt, ist er gedimmt und
 sein Titel durchgestrichen, und Screenreader kündigen ihn mit einem
 nachgestellten „abgesagt“ an. Löschst du eine einzelne Wiederholung eines
 Serientermins, verschwindet diese Wiederholung vollständig – sie bleibt nicht
@@ -296,7 +366,7 @@ vorher.
 Jede Erinnerung, die du an einem Termin setzt, sagt in derselben Zeile, wo sie
 gilt. **An diesem Termin** ist das, was eine Erinnerung immer war: Aperio
 schreibt sie in den Termin, der Kalender speichert sie, und jede andere App, die
-diesen Kalender liest, erinnert ebenfalls – die Kalender-App deines Telefons,
+diesen Kalender liest, erinnert ebenfalls – die Kalender-App deines Handys,
 ein Sprachassistent, der dein Konto vorliest, und jeder, mit dem du den Kalender
 teilst. Exchange- und Outlook-Kalender speichern eine einzige Erinnerung „Vor
 Beginn" oder „Zu Beginn" pro Termin; dort überlebt nur die erste angehängte, eine
@@ -316,11 +386,11 @@ Die Wahl erscheint nur dort, wo sie einen Unterschied macht. Ein lokaler
 Kalender hat niemanden sonst, dem er etwas mitteilen könnte; seine Erinnerungen
 gehören ohnehin Aperio, und es gibt dort keine Wahl.
 
-Beim Kalender deines Telefons (das Konto **Dieses Gerät**) ist es umgekehrt:
-Seine Hinweise gehören der Kalender-App des Telefons. Aperio schreibt dort
+Beim Kalender deines Handys (das Konto **Dieses Gerät**) ist es umgekehrt:
+Seine Hinweise gehören der Kalender-App des Handys. Aperio schreibt dort
 Termine, zeigt und schreibt aber ihre Hinweise nicht und klingelt für diese
 Termine auch nicht, nicht einmal mit einer Standard-Erinnerung des Kalenders.
-Ein Hinweis, den du in der Kalender-App des Telefons setzt, bleibt und klingelt
+Ein Hinweis, den du in der Kalender-App des Handys setzt, bleibt und klingelt
 dort. Deshalb zeigt der Editor von Aperio für so einen Termin statt der
 Erinnerungen nur einen Hinweis darauf, ebenso die Einstellungen des Kalenders.
 
@@ -338,19 +408,57 @@ zu raten, und du kannst sie neu setzen.
 Du kannst festlegen, welchen Ton eine Erinnerung abspielt – auf mehreren
 Ebenen, wobei jede die darüberliegende überschreibt:
 
-1. **Globaler Standard** – Einstellungen → Kalender → *Benachrichtigungstöne*.
-2. **Pro Kalender / pro Aufgabenliste** – im selben Einstellungsbereich, in
-   der jeweiligen Kalender- bzw. Listenzeile.
-3. **Pro Termin / pro Aufgabe** – im Termin- bzw. Aufgabendialog (beim
-   Bearbeiten eines bestehenden Eintrags).
-4. **Pro Erinnerung** – direkt an einer einzelnen Erinnerungszeile.
+1. **Globaler Standard**
+2. **Pro Kalender / pro Aufgabenliste**
+3. **Pro Termin / pro Aufgabe**
+4. **Pro Erinnerung**
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+1. **Globaler Standard:** Einstellungen → Kalender → *Benachrichtigungstöne*.
+2. **Pro Kalender:** Einstellungen → Kalender, in der Zeile des Kalenders. **Pro
+   Aufgabenliste:** Einstellungen → Aufgaben, bei der jeweiligen Liste.
+3. **Pro Termin / pro Aufgabe:** im Termin- bzw. Aufgabendialog, beim Bearbeiten
+   eines bestehenden Eintrags.
+4. **Pro Erinnerung:** direkt an einer einzelnen Erinnerungszeile.
+
+Unter macOS spielt Aperio bei **Systemstandard** vorerst keinen Ton; wähle dort
+einen eigenen Ton, wenn du einen brauchst.
+
+> **Lautstärke:** Aperio hat bewusst keinen eigenen Lautstärkeregler – nutze
+> den App-Lautstärkemixer deines Betriebssystems (Windows und macOS haben
+> beide einen).
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+1. **Globaler Standard:** Einstellungen → Allgemein → *Benachrichtigungstöne*,
+   unter **Standardton**.
+2. **Pro Kalender:** Tab Kalender → Kalender → **Verwalten** beim Kalender. **Pro
+   Aufgabenliste:** Tab Aufgaben → Aufgabenlisten → **Liste verwalten** bei der
+   Liste. Das Feld heißt in beiden **Benachrichtigungston**.
+3. **Pro Termin / pro Aufgabe:** im Editor, beim Bearbeiten eines bestehenden
+   Eintrags.
+4. **Pro Erinnerung:** nur am Computer.
+
+Auf dem iPhone spielt eine Erinnerung mit eigenem Ton den Systemton, denn das
+System kann dort keine importierte Datei abspielen. Auf Android spielt sie deine
+Datei.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Das Tablet spielt keine Töne, und du kannst sie dort nicht einstellen. Stelle sie
+am Computer oder am Handy ein.
+
+</TabItem>
+</Tabs>
 
 Jede Ebene bietet dieselben Optionen:
 
 - **Systemstandard** – der Benachrichtigungston deines Betriebssystems. Unter
-  Windows ist das der Standard-Benachrichtigungston von Windows. Unter macOS
-  spielt Aperio bei Systemstandard vorerst keinen Ton; wähle dort einen
-  eigenen Ton, wenn du einen brauchst.
+  Windows ist das der Standard-Benachrichtigungston von Windows.
 - **Kein Ton** – eine rein visuelle Benachrichtigung, ohne Ton.
 - **Eigener Ton** – importiere eine eigene Audiodatei (`.mp3`, `.ogg`,
   `.wav`, `.m4a`, `.aac`, `.flac`, bis 5 MB). Mit **Testen** hörst du sie
@@ -358,21 +466,20 @@ Jede Ebene bietet dieselben Optionen:
 
 Alles unterhalb der globalen Ebene bietet zusätzlich **Standard verwenden**
 – das bedeutet „die darüberliegende Ebene erben". Importierte Töne und deine
-Auswahl werden mit deinen anderen Geräten synchronisiert (die Audiodatei
-reist mit der Einstellung), sodass eine Erinnerung überall gleich klingt.
-
-> **Lautstärke:** Aperio hat bewusst keinen eigenen Lautstärkeregler – nutze
-> den App-Lautstärkemixer deines Betriebssystems (Windows und macOS haben
-> beide einen).
+Auswahl werden mit deinen anderen Geräten synchronisiert; die Audiodatei
+reist mit der Einstellung.
 
 ## Einstellungen für Benachrichtigungen
 
-Die Einstellungen am Desktop haben keine eigene Seite für Benachrichtigungen.
-Den Ton stellst du ein, wie oben unter *Benachrichtigungstöne* beschrieben.
+Die Einstellungen haben keine eigene Seite für Benachrichtigungen. Den Ton
+stellst du ein, wie oben unter *Benachrichtigungstöne* beschrieben.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
 Windows fragt nach keiner Berechtigung: Ob es die Erinnerungen von Aperio
 anzeigt, hängt am Startmenü-Eintrag, siehe *Benachrichtigungen unter Windows*
-oben. Die Berechtigung am Handy beschreibt die
-[Mobile App](/de/guides/mobile/).
+oben.
 
 > **Screenreader-Hinweis:** Eine Erinnerung kommt nur als Mitteilung deines
 > Betriebssystems, und dein Screenreader liest sie wie jede andere Mitteilung
@@ -380,11 +487,30 @@ oben. Die Berechtigung am Handy beschreibt die
 > Mitteilung noch keine. Was ansteht, zeigt die Erinnerungs-Übersicht
 > (`Strg+Umschalt+R`); **Eingabe** öffnet die gewählte Erinnerung.
 
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Das Handy fragt bei der ersten Nutzung, ob Aperio Mitteilungen senden darf.
+Erlaube es, sonst erscheint keine Erinnerung. Unter **Einstellungen →
+Allgemein** sagt im Abschnitt **Benachrichtigungstöne** eine Zeile, wie es darum
+steht. Die Schaltfläche darunter heißt **Benachrichtigungen erlauben**, solange
+das Handy noch fragen kann, und sonst **Systemeinstellungen öffnen**. Mehr
+steht unter [Mobile App](/de/guides/mobile/#erinnerungen-und-benachrichtigungen).
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Auf dem Tablet gibt es nichts einzustellen, denn dort erscheinen keine
+Erinnerungen.
+
+</TabItem>
+</Tabs>
+
 ## Im Hintergrund laufen (Infobereich)
 
-Damit Erinnerungen auch dann feuern, wenn du das Fenster nicht offen hast,
-kann Aperio in den **Infobereich** (System Tray) ausgeblendet werden, statt
-sich zu beenden. Unter **Einstellungen → Allgemein**:
+Das ist für den Computer: Damit Erinnerungen auch dann feuern, wenn du das
+Fenster nicht offen hast, kann Aperio in den **Infobereich** (System Tray)
+ausgeblendet werden, statt sich zu beenden. Unter **Einstellungen → Allgemein**:
 
 - **Beim Schließen in den Infobereich minimieren** – der Schließen-Knopf
   blendet Aperio aus, statt zu beenden.
@@ -399,10 +525,11 @@ verhält sich normal.
 
 ## Bei der Anmeldung starten
 
-Damit Erinnerungen auch nach einem Neustart wieder ausgelöst werden, ohne dass
-du Aperio von Hand öffnest, kannst du unter **Einstellungen → Allgemein →
-Systemstart** die Option **„Aperio bei der Anmeldung starten"** aktivieren.
-Aperio startet dann automatisch, sobald du dich an diesem Computer anmeldest.
+Auch das ist für den Computer: Damit Erinnerungen nach einem Neustart wieder
+ausgelöst werden, ohne dass du Aperio von Hand öffnest, kannst du unter
+**Einstellungen → Allgemein → Systemstart** die Option **„Aperio bei der
+Anmeldung starten"** aktivieren. Aperio startet dann automatisch, sobald du dich
+an diesem Computer anmeldest.
 Eine zweite Option, **„Minimiert im Infobereich starten"** (standardmäßig an,
 sofern ein Infobereich vorhanden ist), steuert, ob der Autostart ein Fenster
 öffnet oder direkt im Infobereich startet — ein Klick auf das Symbol holt es

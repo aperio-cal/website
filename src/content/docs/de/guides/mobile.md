@@ -63,8 +63,8 @@ von VoiceOver und TalkBack:
   - Mit **TalkBack** öffnest du das **Aktionsmenü** (nach oben, dann nach rechts
     wischen) und wählst eine Aktion.
 - **Live-Ansagen.** Statusänderungen werden ohne Fokuswechsel angesagt –
-  „Aufgabe erledigt", „Termin gespeichert", das Synchronisationsergebnis, fällige
-  Erinnerungen – genau wie am Desktop. Blätterst du zu Tagen, deren Termine die
+  „Aufgabe erledigt“, „Termin „Mittagessen“ wurde angelegt.“, das
+  Synchronisationsergebnis, fällige Erinnerungen – genau wie am Desktop. Blätterst du zu Tagen, deren Termine die
   App noch nicht gelesen hat, sagt sie nach einer halben Sekunde „Lädt …", und
   die Tage füllen sich, sobald ihre Termine gelesen sind – auch während deine
   Konten aktualisiert werden.

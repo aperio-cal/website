@@ -1,0 +1,81 @@
+---
+title: "08 – Suche"
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+In diesem Kapitel findest du Termine und Aufgaben schnell wieder – über alle
+verbundenen Kalender und Listen hinweg.
+
+## Suchen
+
+Aperio durchsucht **Titel**, **Beschreibung** und **Ort**.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+1. Öffne die Suche (Standard: `Strg+F`).
+2. Gib einen Suchbegriff ein. Die Ergebnisse erscheinen als Liste, während du
+   tippst.
+3. Mit den Pfeiltasten wählst du ein Ergebnis aus, mit `Eingabe` öffnest du es.
+
+Kommst du von einem Ergebnis zurück, steht deine Suche noch: Suchbegriff und
+Filter bleiben, und die Ergebnisse werden neu geholt – ein Eintrag, den du gerade
+bearbeitet hast, kommt also so zurück, wie er jetzt ist. Schließt du die Suche,
+ist sie beendet: Das nächste `Strg+F` beginnt mit leerem Feld.
+
+> **Screenreader-Hinweis:** Das Suchfeld ist mit der Ergebnisliste
+> verknüpft (Combobox-Muster). Die Zahl der Treffer wird angesagt, und mit
+> den Pfeiltasten bewegst du dich durch die Ergebnisse, ohne das Eingabefeld
+> zu verlassen. `Esc` schließt die Suche.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+1. Drücke **Suchen** im Tab **Kalender** oder im Tab **Aufgaben**.
+2. Gib einen Suchbegriff ein. Die Ergebnisse erscheinen als Liste, während du
+   tippst, erst die Termine, dann die Aufgaben.
+3. Tippe auf ein Ergebnis, um es zu öffnen.
+
+Kommst du von einem Ergebnis zurück, steht deine Suche noch, mit Suchbegriff,
+Filtern und Ergebnissen. Verlässt du die Suche, ist sie beendet: Die nächste
+beginnt mit leerem Feld.
+
+> **Screenreader-Hinweis:** Die Zahl der Treffer wird angesagt. Termine und
+> Aufgaben haben je eine Überschrift, du kannst also zu den Aufgaben springen.
+> Jedes Ergebnis ist ein einziger Halt.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Das Tablet hat keine Suche. Suche am Computer oder am Handy.
+
+</TabItem>
+</Tabs>
+
+## Ergebnisse eingrenzen
+
+Unter **Filter**, unter dem Suchfeld, grenzt du die Suche ein, zum Beispiel nach:
+
+- **Art** (nur Termine oder nur Aufgaben),
+- **Kalender / Liste**,
+- **Zeitraum**.
+
+So findest du auch in vielen Einträgen schnell das Richtige.
+
+## Tipps
+
+- Die Suche bezieht **alle Quellen** ein, auch die Kalender und Listen, die du
+  ausgeblendet hast. Willst du nur einige davon, wähle sie unter **Filter** aus.
+- Ein ausgewähltes Ergebnis öffnet sich in seinem Editor. Der Name eines
+  Ergebnisses sagt bei einem Termin, an welchem Tag und in welchem Kalender er
+  ist, und bei einer Aufgabe ihre Liste.
+- Ist ein Ergebnis ein einzeln geänderter Termin einer Serie, fragt Aperio
+  wie im Kalender, was du bearbeiten willst: **Nur diesen Termin**,
+  **Diesen und alle folgenden** oder **Ganze Serie**.
+
+## Zusammenfassung
+
+Du kannst quellenübergreifend suchen, Ergebnisse filtern und direkt
+öffnen. Im nächsten Kapitel richten wir die Synchronisation zwischen Geräten
+ein.

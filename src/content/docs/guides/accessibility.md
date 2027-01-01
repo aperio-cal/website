@@ -22,7 +22,7 @@ This is different from classic web pages and enables smooth, app-like work.
 Important status changes are announced through **live regions**, without
 moving the focus, for example:
 
-- "Event saved", "Task done",
+- "Event "Lunch" created.", "Task done",
 - the view change and the focused period,
 - the synchronization status,
 - due reminders.

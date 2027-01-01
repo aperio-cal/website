@@ -6,6 +6,9 @@ Aperio ist vollständig mit der Tastatur bedienbar. In diesem Kapitel lernst
 du die wichtigsten Kürzel kennen. Eine vollständige Liste findest du in der
 [Kürzel-Referenz](/de/guides/keyboard-shortcuts/).
 
+Diese Kürzel gelten für die Desktop-App; am Handy findest du dasselbe in den
+**Aktionen** eines Eintrags, siehe [Mobile App](/de/guides/mobile/).
+
 ## Die wichtigsten Kürzel
 
 | Aktion | Kürzel |

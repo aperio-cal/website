@@ -1,0 +1,76 @@
+---
+title: "08 – Search"
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+In this chapter you quickly find events and tasks again – across every
+connected calendar and list.
+
+## Searching
+
+Aperio searches **titles**, **descriptions** and **locations**.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+1. Open search (default: `Ctrl+F`).
+2. Type a search term. Results appear as a list as you type.
+3. Use the arrow keys to select a result and `Enter` to open it.
+
+Coming back from a result keeps your search: the term and the filters are still
+there, and the results are looked up again, so an entry you just edited comes
+back the way it is now. Closing search ends it – the next `Ctrl+F` starts on an
+empty field.
+
+> **Screen-reader note:** The search field is linked to the result list
+> (combobox pattern). The number of matches is announced, and you move
+> through the results with the arrow keys without leaving the input field.
+> `Esc` closes search.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+1. Press **Search** in the **Calendar** tab or in the **Tasks** tab.
+2. Type a search term. Results appear as a list as you type, first the events,
+   then the tasks.
+3. Tap a result to open it.
+
+Coming back from a result keeps your search, with the term, the filters and the
+results. When you leave search, it ends: the next one starts on an empty field.
+
+> **Screen-reader note:** The number of matches is announced. Events and tasks
+> each have a heading, so you can jump to the tasks. Each result is one stop.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+The tablet has no search. Search on the computer or the phone.
+
+</TabItem>
+</Tabs>
+
+## Narrowing results
+
+Under **Filters**, below the search field, you narrow the search, for example by:
+
+- **type** (events only or tasks only),
+- **calendar / list**,
+- **time range**.
+
+This lets you quickly find the right entry even among many.
+
+## Tips
+
+- Search includes **all sources**, also the calendars and lists you have hidden.
+  If you want only some of them, choose them under **Filters**.
+- A selected result opens in its editor. The name of a result says which day an
+  event is on and which calendar it is in, and for a task its list.
+- If a result is a single changed event of a series, Aperio asks what you
+  want to edit, as the calendar does: **This occurrence only**, **This and
+  all following** or **Whole series**.
+
+## Summary
+
+You can search across sources, filter results and open them directly. In the
+next chapter we set up synchronization between devices.

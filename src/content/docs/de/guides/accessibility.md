@@ -24,7 +24,7 @@ app-artiges Arbeiten.
 Wichtige Statusänderungen werden über **Live-Regionen** angesagt, ohne dass
 sich der Fokus bewegt, zum Beispiel:
 
-- „Termin gespeichert", „Aufgabe erledigt",
+- „Termin „Mittagessen“ wurde angelegt.“, „Aufgabe erledigt“,
 - der Wechsel der Ansicht und der fokussierte Zeitraum,
 - der Status der Synchronisation,
 - fällige Erinnerungen.

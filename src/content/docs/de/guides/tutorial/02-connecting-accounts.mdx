@@ -1,0 +1,249 @@
+---
+title: "02 – Kalender und Aufgabenlisten verbinden"
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Aperio zeigt mehrere Quellen gleichzeitig an. In diesem Kapitel verbindest
+du Konten und legst bei Bedarf lokale Kalender an.
+
+## Ein Konto hinzufügen
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+1. Öffne die **Einstellungen** und gehe zum Bereich **Konten**.
+2. Wähle **Konto hinzufügen** und den passenden Anbieter.
+3. Folge dem anbieter­spezifischen Ablauf (siehe unten).
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+1. Öffne den Tab **Einstellungen** und dort **Konten verwalten**.
+2. Wähle unter der Liste **Konto hinzufügen** und den passenden Anbieter.
+   Auch **Dieses Gerät** steht dort: Damit kommen die Kalender dazu, die schon
+   auf deinem Handy sind.
+3. Folge dem anbieter­spezifischen Ablauf (siehe unten).
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+1. Tippe auf **Menü**, dann auf **Einstellungen** und auf **Konten**.
+2. Tippe auf **Konto hinzufügen** und wähle unter **Typ** den Anbieter.
+3. Fülle die Felder aus, prüfe sie mit **Verbindung prüfen** und tippe auf
+   **Hinzufügen**.
+
+Bei Google, Microsoft 365 und Webex meldest du dich auf einer Webseite an, und
+die kann das Tablet nicht öffnen. Füge so ein Konto am Computer oder am Handy
+hinzu: Mit verschlüsselter Synchronisation kommt es fertig angemeldet auf dem
+Tablet an.
+
+</TabItem>
+</Tabs>
+
+## Die Anbieter im Überblick
+
+| Anbieter | Anmeldung | Was du bekommst |
+|---|---|---|
+| **Google** | Anmeldung im Browser (OAuth) | Kalender, Aufgaben, Kontakte |
+| **iCloud / CalDAV** | Benutzername + **app-spezifisches Passwort** | Kalender, Aufgaben, Kontakte |
+| **Microsoft 365 / Outlook** | Anmeldung im Browser (OAuth) | Kalender, Kontakte |
+| **Exchange (EWS)** | Benutzername + Passwort | Kalender, Aufgaben, Kontakte |
+| **Vikunja** | API-Token + Server-Adresse | nur Aufgaben |
+| **Todoist** | API-Token | nur Aufgaben |
+
+> **Google:** Aktuell brauchst du dafür einmalig **eigene
+> OAuth-Zugangsdaten** (Client-ID + Client-Secret) aus der Google Cloud
+> Console — Aperio bringt noch keine verifizierte Google-Registrierung mit.
+> Die ausführliche Schritt-für-Schritt-Anleitung steht unter
+> [Google einbinden (OAuth-Anleitung)](/de/guides/google-oauth/).
+
+> **iCloud:** Apple verlangt ein **app-spezifisches Passwort** (in deinem
+> Apple-Konto unter „Anmeldung & Sicherheit" zu erstellen), **nicht** dein
+> normales Apple-Passwort.
+
+> **Nur Kontakte (CardDAV):** Auch ein reiner CardDAV-Server ohne Kalender
+> (z. B. Synology Contacts) lässt sich unter **iCloud / CalDAV** hinzufügen –
+> gib einfach dessen Server-Adresse an. Aperio erkennt automatisch, dass es
+> nur Kontakte gibt, und lässt die Kalender-/Aufgaben-Bereiche leer.
+
+> **Vikunja / Todoist:** Den API-Token erzeugst du in den Entwickler- bzw.
+> Integrations-Einstellungen des jeweiligen Dienstes und fügst ihn hier
+> ein.
+>
+> Gib dem Token bei Vikunja **vollen Zugriff**. Vikunja 2.4 hat für seine
+> neuere Schnittstelle eigene Rechte eingeführt, darunter **users search**
+> unter *Projects*; das braucht Aperio, um die Personen aufzulisten, denen du
+> eine Aufgabe zuweisen kannst. Einem bestehenden Token fügt Vikunja nie ein
+> neues Recht hinzu: Ein Token, der vor dem Update deines Servers auf 2.4
+> angelegt wurde, hat es nicht, auch wenn damals alles angehakt war. Aperio
+> sagt das dann im Feld *Zugewiesen an* des Aufgaben-Editors. Lege einen
+> neuen Token an und trage ihn in den Einstellungen beim Konto ein.
+
+## Einen lokalen Kalender anlegen
+
+Du brauchst kein Konto, um loszulegen. Lokale Kalender und Aufgabenlisten
+liegen nur auf deinem Gerät (und werden – wenn eingerichtet – über deine
+eigene [Synchronisation](/de/guides/tutorial/09-synchronization/) abgeglichen).
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+1. Klicke unten in der **Seitenleiste** auf die passende
+   Anlege-Schaltfläche: **+ Neuer Kalender**, **+ Neue Aufgabenliste** oder
+   **+ Neues Kontaktbuch**.
+2. Gib im Dialog einen **Namen** und bei einem Kalender oder Kontaktbuch
+   optional eine **Farbe** (Farb-Label) ein und bestätige. Einer
+   Aufgabenliste gibst du ihre Farbe danach über ihr Menü.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Kalender:** Öffne im Tab **Kalender** die Schaltfläche **Kalender**,
+  tippe den Namen in **Neuer Kalender** ein und drücke die Schaltfläche mit
+  demselben Namen.
+- **Aufgabenliste:** Öffne im Tab **Aufgaben** die **Aufgabenlisten**, tippe
+  den Namen in **Neue Liste** ein und drücke die Schaltfläche mit demselben
+  Namen. Hast du mehr als ein Konto, wählst du auch, zu welchem die Liste
+  gehört.
+- **Kontaktbuch:** Öffne im Tab **Kontakte** die **Kontaktbücher** und lege
+  es unter **Neues Kontaktbuch** an.
+
+Die Farbe (Farb-Label) wählst du danach: bei einem Kalender über **Verwalten**,
+bei einer Aufgabenliste über **Liste verwalten**, bei einem Kontaktbuch beim
+Bearbeiten.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Das Tablet kann keine Kalender, Aufgabenlisten und Kontaktbücher anlegen. Lege
+einen Kalender oder eine Aufgabenliste am Computer oder am Handy an: Mit der
+nächsten Synchronisation kommt sie auf dem Tablet an. Kontaktbücher zeigt das
+Tablet nicht.
+
+</TabItem>
+</Tabs>
+
+> **Farben kommen aus den Farb-Labels:** Die Farbe eines Kalenders oder
+> einer Liste ist an ein Farb-Label gebunden. Färbst du ein Label später
+> um, ändern sich alle daran gebundenen Kalender mit. Farb-Labels
+> verwaltest du in den Einstellungen.
+
+## Mehrere Konten verwalten
+
+Du kannst beliebig viele Konten gleichzeitig verbinden – auch mehrere vom
+selben Anbieter (z. B. zwei Google-Konten). Jede Quelle hat einen eigenen
+Namen und eine eigene Farbe und lässt sich einzeln ein- und ausblenden. Das
+gilt nur für dieses Gerät, und an die Termine eines ausgeblendeten Kalenders
+erinnert es dich nicht. Aufgaben erinnern auch aus einer ausgeblendeten
+Liste.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Alle Quellen stehen in der **Seitenleiste**. Dort blendest du sie mit ihrem
+Kontrollkästchen oder mit der `Leertaste` ein und aus.
+
+> **Screenreader-Hinweis:** In der Seitenleiste sind Konten, Kategorien
+> (Kalender / Aufgaben / Kontakte) und die einzelnen Listen als Baum
+> angeordnet. Mit den Pfeiltasten nach oben/unten bewegst du dich, mit
+> links/rechts klappst du Ebenen auf und zu. Das Kontextmenü (Umbenennen,
+> Farbe, Mitglieder, Löschen) erreichst du mit der Anwendungstaste. Die
+> Anlege-Schaltflächen (**+ Neuer Kalender** usw.) liegen unterhalb des
+> Baums und sind mit `Tab` erreichbar.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Die Kalender stehen im Tab **Kalender** unter **Kalender**, die
+Aufgabenlisten im Tab **Aufgaben** unter **Aufgabenlisten**. Jede Zeile ist
+ein Schalter, der die Quelle ein- oder ausblendet.
+
+> **Screenreader-Hinweis:** Jede Zeile ist ein einziger Halt. **Verwalten** oder
+> **Liste verwalten** steht auch in ihren **Aktionen**: Mit VoiceOver wischst du
+> nach oben oder unten, mit TalkBack öffnest du das Aktionsmenü.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Tippe auf **Ansicht** und dann auf **Kalender und Aufgabenlisten**. Dort wählst
+du, was das Tablet zeigt.
+
+</TabItem>
+</Tabs>
+
+### Ein Konto bearbeiten
+
+Server-URL, Endpunkt, Benutzername, Passwort oder Token lassen sich
+nachträglich ändern, ohne das Konto neu anzulegen.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Wähle in **Einstellungen → Konten** den Eintrag aus und dann **Bearbeiten**.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Öffne **Einstellungen → Konten verwalten** und wähle beim Konto **Bearbeiten**.
+Mit einem Screenreader steht es auch in den Aktionen der Zeile.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Öffne **Menü → Einstellungen → Konten** und tippe auf das Konto. Sein Formular
+geht auf. Fehlt dem Tablet das Passwort eines Kontos, steht das in der Liste,
+und du gibst es im selben Formular ein.
+
+</TabItem>
+</Tabs>
+
+Es ist dasselbe Formular wie beim Anlegen, vorbefüllt mit den gespeicherten
+Werten — **Passwort- und Token-Felder sind leer, und leer heißt „den
+gespeicherten Wert behalten"**. Wo der Anbieter es erlaubt, prüft
+**Verbindung prüfen** die neuen Werte vor dem Speichern (bei leerem Feld mit
+dem gespeicherten Passwort). Eine Grenze: Ein optionales gespeichertes
+Passwort lässt sich über das Bearbeiten nicht **entfernen** — leer heißt
+immer behalten; wer eines ganz loswerden will, legt das Konto neu an.
+
+Die Änderungen synchronisieren sich: Die neue Konfiguration erreicht deine
+anderen Geräte mit der nächsten Sync-Runde, und ein geändertes Passwort oder
+Token reist mit, wenn die **Ende-zu-Ende-Verschlüsselung** aktiv ist (siehe
+Synchronisations-Kapitel) — die anderen Geräte stellen ohne Neueingabe um.
+Die Anmelde-Identität eines Google-/Microsoft-/Webex-Kontos (der
+OAuth-Client) wird hier nicht bearbeitet; dafür gibt es am Computer und am
+Handy **Neu verbinden**.
+
+### Konto umbenennen
+
+Den Anzeigenamen eines Kontos kannst du jederzeit ändern.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Wähle entweder den Eintrag in **Einstellungen → Konten** und drücke **F2**, oder
+öffne das **Kontextmenü der Konto-Zeile in der Seitenleiste** (Anwendungstaste →
+„Umbenennen").
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Öffne **Einstellungen → Konten verwalten** und wähle in der Zeile des Kontos
+**Umbenennen**. Dort geht ein Feld auf: Tippe den neuen Namen ein und speichere.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Öffne **Menü → Einstellungen → Konten**, tippe auf das Konto, ändere den
+**Anzeigenamen** und tippe auf **Speichern**.
+
+</TabItem>
+</Tabs>
+
+Der neue Name wird zwischen deinen Geräten synchronisiert; auch das lokale
+Konto lässt sich so umbenennen.
+
+## Zusammenfassung
+
+Du hast Konten verbunden und/oder lokale Listen angelegt. Jetzt legen wir
+Termine an.

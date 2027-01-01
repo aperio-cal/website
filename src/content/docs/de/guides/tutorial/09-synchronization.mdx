@@ -2,6 +2,8 @@
 title: "09 – Synchronisation"
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
 Konten wie Google oder iCloud werden direkt mit dem jeweiligen Anbieter
 abgeglichen. **Lokale** Kalender und Aufgabenlisten kannst du zusätzlich
 über deinen **eigenen Speicher** zwischen mehreren Geräten synchronisieren.
@@ -12,41 +14,81 @@ Darum geht es in diesem Kapitel.
 Aperio legt deine lokalen Daten als Änderungsprotokoll ab und gleicht sie
 über einen Speicherort ab, den **du** bestimmst – zum Beispiel WebDAV,
 Dropbox, die Drive-Ablage deines Google-Kontos oder einen anderen Ordner,
-der zwischen deinen Geräten geteilt wird. Es gibt keinen Aperio-Server; deine Daten bleiben bei dir.
+der zwischen deinen Geräten geteilt wird. Es gibt keinen Aperio-Server; deine
+Daten bleiben bei dir.
 
 ## Synchronisation einrichten
 
-Ein Speicherort ist in Aperio ein **Konto** wie jedes andere: Du legst ihn
-unter **Einstellungen → Konten** an, und in der Synchronisation wählst du
-nur noch aus, welches deiner Konten den Datensatz hält.
+Ein Speicherort ist in Aperio ein **Konto** wie jedes andere: Du legst ihn dort
+an, wo du auch deine anderen Konten anlegst, und in der Synchronisation wählst
+du nur noch aus, welches deiner Konten den Datensatz hält.
 
-1. Öffne die **Einstellungen** und gehe zu **Konten**.
-2. Lege ein Konto für deinen Speicherort an (z. B. WebDAV, SFTP, FTPS oder
-   Dropbox) und gib Adresse und Zugangsdaten an. Zwei Einträge brauchen kein
-   eigenes Konto: **ein Ordner auf diesem Gerät** gehört zu Aperio selbst,
-   und **Google Drive** reitet auf einem Google-Konto, das du vielleicht
-   schon für deine Kalender hast. Für beide überspringst du diesen Schritt
-   und wählst sie im nächsten.
-   Felder, die einen **Pfad auf diesem Gerät** meinen – der Ordner des
-   lokalen Speichers, die SSH-Schlüsseldatei für SFTP –, haben am Desktop
-   einen Knopf **Durchsuchen …** neben dem Eingabefeld. Tippen bleibt
-   gleichwertig: der Knopf ist die Bequemlichkeit, das Feld der Weg. Brichst
-   du die Auswahl ab, bleibt stehen, was im Feld stand. Auf dem Handy gibt es
-   den Knopf nicht, weil es dort keinen Systemdialog gibt, der einen Pfad
-   zurückgibt.
+Zwei Speicherorte brauchen kein eigenes Konto: **ein Ordner auf diesem Gerät**
+gehört zu Aperio selbst, und **Google Drive** reitet auf einem Google-Konto, das
+du vielleicht schon für deine Kalender hast. Google Drive ist darum kein eigener
+Eintrag. Für beide überspringst du den ersten Schritt und wählst sie im
+nächsten.
 
-3. Wechsle auf **Synchronisation**. Unter **Synchronisationsziel** stehen
-   genau die Konten, die einen Datensatz halten können.
-4. Wähle das gewünschte Konto in der Liste und aktiviere
-   **Über … synchronisieren**. Aperio prüft die Verbindung, bevor die Wahl
-   gespeichert wird – schlägt sie fehl, bleibt alles wie vorher. Liegt dort
-   schon ein Datensatz anderer Geräte, fragt Aperio vorher: Dieses Gerät führt
-   seine Daten mit ihm zusammen, und die anderen Geräte bekommen sie auch.
-   Kennen beide einen Eintrag, gilt die neuere Änderung. Ist der Datensatz
-   dort verschlüsselt und kennt dieses Gerät seine Passphrase noch nicht,
-   erscheint beim Konto ein Feld dafür.
-5. Richte denselben Speicher auf deinem zweiten Gerät ein. Beide Geräte
-   teilen sich nun denselben Stand.
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+1. Öffne die **Einstellungen** und gehe zu **Konten**. Lege ein Konto für deinen
+   Speicherort an (z. B. WebDAV, SFTP, FTPS oder Dropbox) und gib Adresse und
+   Zugangsdaten an.
+2. Wechsle auf **Synchronisation**. Unter **Synchronisationsziel** stehen genau
+   die Konten, die einen Datensatz halten können.
+3. Wähle das gewünschte Konto in der Liste und aktiviere
+   **Über … synchronisieren**.
+4. Richte denselben Speicher auf deinem zweiten Gerät ein.
+
+Felder, die einen **Pfad auf diesem Gerät** meinen – der Ordner des lokalen
+Speichers, die SSH-Schlüsseldatei für SFTP –, haben einen Knopf
+**Durchsuchen …** neben dem Eingabefeld. Tippen bleibt gleichwertig: Der Knopf
+ist die Bequemlichkeit, das Feld der Weg. Brichst du die Auswahl ab, bleibt
+stehen, was im Feld stand.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+1. Öffne den Tab **Einstellungen** und dort **Konten verwalten**. Lege ein Konto
+   für deinen Speicherort an (z. B. WebDAV, SFTP, FTPS oder Dropbox) und gib
+   Adresse und Zugangsdaten an.
+2. Geh zurück zu den Einstellungen und öffne **Synchronisierung**. Unter
+   **Synchronisationsziel** stehen genau die Konten, die einen Datensatz halten
+   können.
+3. Wähle das gewünschte Konto in der Liste und aktiviere
+   **Über … synchronisieren**.
+4. Richte denselben Speicher auf deinem zweiten Gerät ein.
+
+Felder, die einen **Pfad auf diesem Gerät** meinen – der Ordner des lokalen
+Speichers, die SSH-Schlüsseldatei für SFTP –, füllst du durch Tippen aus. Einen
+Knopf zum Suchen gibt es nicht, weil kein Systemdialog am Handy einen Pfad
+zurückgibt.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+1. Tippe auf **Menü** und dann auf **Dem Abgleich beitreten**.
+2. Wähle, wo der Datensatz liegt, und gib denselben Ort und dieselbe Passphrase
+   ein wie auf deinen anderen Geräten.
+
+Auf dem Tablet geht das mit WebDAV, SFTP und FTPS. Bei Dropbox und Google meldest
+du dich auf einer Webseite an, und die kann das Tablet nicht öffnen.
+
+Willst du später über ein anderes Konto abgleichen, öffne **Menü → Einstellungen
+→ Synchronisierung**, tippe auf **Synchronisationsziel** und wähle dort
+**Über … synchronisieren**.
+
+</TabItem>
+</Tabs>
+
+Aperio prüft die Verbindung, bevor die Wahl gespeichert wird – schlägt sie fehl,
+bleibt alles wie vorher. Liegt dort schon ein Datensatz anderer Geräte, fragt
+Aperio vorher: Dieses Gerät führt seine Daten mit ihm zusammen, und die anderen
+Geräte bekommen sie auch. Kennen beide einen Eintrag, gilt die neuere Änderung.
+Ist der Datensatz dort verschlüsselt und kennt dieses Gerät seine Passphrase noch
+nicht, erscheint beim Konto ein Feld dafür. Danach teilen sich deine Geräte
+denselben Stand.
 
 Beim **allerersten Start** fragt der Einrichtungsassistent den Speicherort
 direkt ab. Ist dort schon ein Datensatz, fragt Aperio vor dem Beitreten, ob
@@ -56,8 +98,8 @@ die ihn schon nutzen; an einem leeren Ziel legt es einen neuen an. Im Feld
 Datensatzes ein. Liegt dort noch keiner, wird der neue mit ihr verschlüsselt;
 bleibt das Feld leer, wird er es nicht. Speicher, bei denen du dich im Browser
 anmeldest, etwa Dropbox oder Google Drive, brauchen erst ein Konto: Überspringe
-den Schritt, füge das Konto in den Einstellungen unter **Konten** hinzu und wähle
-es danach dort unter **Synchronisation** aus.
+den Schritt, füge das Konto in den Einstellungen hinzu und wähle es danach dort
+in der Synchronisation aus.
 
 Kann Aperio nach einem Neustart über das gewählte Konto nicht
 synchronisieren – gesperrter Schlüsselbund, fehlende Zugangsdaten, ein auf
@@ -96,11 +138,12 @@ selben Netz auf denselben Datensatz zugreifen.
 
 - Der Abgleich passiert automatisch im Hintergrund und bei Programmstart, im
   Aktualisierungs-Intervall (siehe unten).
-- Du kannst einen Abgleich auch **manuell** anstoßen.
+- Du kannst einen Abgleich auch **manuell** anstoßen (siehe unten).
 - Bearbeiten zwei Geräte denselben Eintrag, erkennt Aperio den **Konflikt**
   und löst ihn nachvollziehbar auf bzw. fragt nach, welche Fassung gelten
-  soll.
-- Unterscheidet sich bei einem Termin die Zeitzone, zeigt der Konfliktdialog
+  soll. Dann wählst du für jedes Feld **Meine Version behalten** oder **Andere
+  Version nehmen**.
+- Unterscheidet sich bei einem Termin die Zeitzone, zeigt der Konflikt
   zwei Felder, **Zeitzone Beginn** und **Zeitzone Ende**, und auf jeder
   Seite steht die Stadt, etwa „Berlin“ oder „New York“. Wähle für beide
   dieselbe Seite, oder entscheide den ganzen Termin auf einmal mit **Alle
@@ -108,9 +151,51 @@ selben Netz auf denselben Datensatz zugreifen.
   Schreibweisen derselben Zone (etwa UTC und keine Zone) gelten nicht als
   Konflikt.
 - **Einstellungen** wandern ebenfalls mit, und zwar im laufenden Betrieb:
-  Änderst du eine Aufgaben-Einstellung am Handy, übernimmt das offene
-  Desktop-Fenster sie beim nächsten Abgleich, ohne Neustart. Steht die
+  Änderst du eine Aufgaben-Einstellung am Handy, übernimmt das offene Fenster
+  am Computer sie beim nächsten Abgleich, ohne Neustart. Steht die
   Einstellungsseite gerade offen, wird die Änderung angesagt.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Unter **Einstellungen → Synchronisation** gleichst du mit **Jetzt
+synchronisieren** sofort ab.
+
+Am Ende der Symbolleiste ist die Schaltfläche **Sync-Status**, die sagt, wie es um
+die Synchronisation steht. Gibt es Konflikte, öffnet sie diese, sonst die
+Einstellungen der Synchronisation.
+
+> **Screenreader-Hinweis:** Der Status des letzten Abgleichs (Zeitpunkt,
+> Erfolg oder Fehler) steht in den Synchronisations-Einstellungen und wird
+> bei Änderungen über eine Live-Region angesagt. Konfliktdialoge sind als
+> Dialog ausgezeichnet und mit der Tastatur vollständig bedienbar.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Oben rechts bei den Aufgaben, im Kalender und bei den Kontakten ist die
+Schaltfläche **Sync-Status**. Sie sagt, wie es um die Synchronisation steht, und
+ein Tipp darauf gleicht sofort ab und aktualisiert deine Konten. Unter
+**Einstellungen → Synchronisierung** heißt dasselbe **Jetzt synchronisieren**.
+
+Gibt es Konflikte, erscheint dort **Konflikte ansehen**. Das führt zur Liste, in
+der du sie entscheidest.
+
+> **Screenreader-Hinweis:** Der Name der Schaltfläche enthält den Status, und das
+> Ergebnis eines Abgleichs wird angesagt. In der Liste der Konflikte hat jeder
+> Eintrag eine Überschrift.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Tippe auf **Menü** und dann auf **Jetzt synchronisieren**. Unter **Menü →
+Einstellungen → Synchronisierung** siehst du, ob es zuletzt geklappt hat.
+
+Gibt es Konflikte, erscheint dort die Zeile **Sync-Konflikte**. Tippe darauf, um
+sie zu entscheiden.
+
+</TabItem>
+</Tabs>
 
 ## Wie oft Aperio aktualisiert
 
@@ -129,13 +214,14 @@ tut: **Einstellungen → Allgemein → Aktualisierungs-Intervall** (1, 5, 15, 30
 
 Das gilt mit und ohne Synchronisation, und du kannst es in beiden Fällen
 einstellen. Der Wert reist mit: Stellst du ihn auf einem Gerät ein, nutzen ihn
-auch die anderen. Die Bereiche **Synchronisation** und **Kontakte** sagen je,
-wo er steht, und haben einen Knopf, der dorthin führt.
+auch die anderen. Am Computer und am Handy sagen die Bereiche für die
+Synchronisation und die **Kontakte** je, wo er steht, und haben einen Knopf, der
+dorthin führt.
 
-Am Handy geschieht das, solange Aperio geöffnet ist. Ist die
-Hintergrund-Synchronisation an, weckt das Handy Aperio auch bei geschlossener
-App ab und zu; es wünscht sich das Aktualisierungs-Intervall, mindestens 15
-Minuten, und das System entscheidet, wann.
+Das Handy kann das auch, während Aperio geschlossen ist. Ist **Einstellungen →
+Allgemein → Im Hintergrund synchronisieren** an, weckt das Handy Aperio ab und
+zu; es wünscht sich das Aktualisierungs-Intervall, mindestens 15 Minuten, und das
+System entscheidet, wann.
 
 Ein kurzes Intervall hält alles aktuell und fragt deine Anbieter öfter. Nutzt
 du Aperio auf vielen Geräten, sind 10 bis 15 Minuten eine gute Wahl.
@@ -165,9 +251,11 @@ wird nicht entfernt.
 
 Aperio bewahrt die Änderungsprotokolle mindestens zwei Wochen auf und löscht
 keines, solange ein Gerät darüber noch nachholen muss. Wenn du von Hand
-kompaktierst, nennt es die Geräte, auf die es wartet. Sobald ein Gerät mit
-dieser Version synchronisiert hat, werden Geräte mit einer älteren Version um ein
-Update gebeten, bevor sie wieder synchronisieren.
+kompaktierst, nennt es die Geräte, auf die es wartet. Der Knopf dafür heißt
+**Jetzt kompaktieren** und steht am Computer und am Handy in den Einstellungen
+der Synchronisation; das Tablet hat ihn nicht. Sobald ein Gerät mit dieser
+Version synchronisiert hat, werden Geräte mit einer älteren Version um ein Update
+gebeten, bevor sie wieder synchronisieren.
 
 Dieselbe Regel gilt jeden Tag: Eine Änderung, die spät ankommt, etwa offline
 geschrieben, gewinnt nicht gegen eine neuere. Das Löschen eines Eintrags
@@ -178,12 +266,13 @@ beide Geräte gleich bleiben.
 
 Jedes Gerät, das sich mit deinem Datensatz verbindet, trägt sich dort ein. Unter
 **Einstellungen → Synchronisation → Geräte** siehst du die Liste und kannst sie
-in Ordnung halten.
+in Ordnung halten (am Handy und auf dem reMarkable heißt der Bereich
+**Synchronisierung**).
 
 **Gerätename.** Trag hier ein, wie dieses Gerät auf deinen anderen Geräten heißen
-soll – „Arbeitsrechner", „Telefon". Ohne Namen steht dort nur eine lange
+soll – „Arbeitsrechner", „Handy". Ohne Namen steht dort nur eine lange
 Zeichenkette, die niemandem sagt, welches Gerät gemeint ist. Aperio schlägt den
-Namen vor, den dein Rechner bzw. Telefon ohnehin trägt; gespeichert wird er erst,
+Namen vor, den dein Rechner bzw. Handy ohnehin trägt; gespeichert wird er erst,
 wenn du auf **Gerätenamen speichern** gehst. Der Name gilt nur für dieses Gerät
 und erreicht die anderen beim nächsten Abgleich.
 
@@ -219,19 +308,15 @@ Konten** (Passwörter, Tokens) verschlüsselt mitsynchronisiert. So funktioniere
 deine Konten auf jedem Gerät, **ohne** dass du die Zugangsdaten erneut eingeben
 musst. Das gilt auch für Konten, die du **vor** dem Aktivieren der
 Verschlüsselung angelegt hast – deren Zugangsdaten werden beim Einschalten
-automatisch nachgezogen. **Ohne** Verschlüsselung bleiben Zugangsdaten ausschließlich lokal auf
-dem jeweiligen Gerät. Schaltest du die Verschlüsselung wieder ab, werden sie aus
-dem Sync-Speicher entfernt und nur noch lokal aufbewahrt.
+automatisch nachgezogen. **Ohne** Verschlüsselung bleiben Zugangsdaten
+ausschließlich lokal auf dem jeweiligen Gerät. Schaltest du die Verschlüsselung
+wieder ab, werden sie aus dem Sync-Speicher entfernt und nur noch lokal
+aufbewahrt.
 
 > **Hinweis:** Externe Konten (Google, iCloud, Outlook, Vikunja, Todoist)
 > brauchen diese Einrichtung **nicht** – sie synchronisieren über ihren
 > eigenen Dienst. Die Synchronisation hier betrifft nur deine **lokalen**
 > Kalender und Listen.
-
-> **Screenreader-Hinweis:** Der Status des letzten Abgleichs (Zeitpunkt,
-> Erfolg oder Fehler) steht in den Synchronisations-Einstellungen und wird
-> bei Änderungen über eine Live-Region angesagt. Konfliktdialoge sind als
-> Dialog ausgezeichnet und mit der Tastatur vollständig bedienbar.
 
 ## Zusammenfassung
 
