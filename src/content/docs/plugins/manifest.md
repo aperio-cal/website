@@ -17,7 +17,7 @@ reads it to discover the plugin before loading any code.
   "abi_version": 7,
   "min_app_version": "0.1.0",
   "author": "Aperio Contributors",
-  "description": "Bundled tasks adapter for Todoist (REST API v2).",
+  "description": "Bundled tasks adapter for Todoist (API v1).",
   "tasks": {
     "nested_projects": true,
     "sections": true,

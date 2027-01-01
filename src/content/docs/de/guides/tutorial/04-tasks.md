@@ -51,7 +51,8 @@ deinen Tag oder deine Woche ein und arbeitest sie ab.
   erledigte Aufgabe *„Erledigt: <Datum>“* anstelle ihres Fälligkeitsdatums,
   im Editor erscheint eine Zeile *„Erledigt am“*. Es wird mit jedem Anbieter
   in beide Richtungen synchronisiert (Apple Erinnerungen, Google, Vikunja,
-  Exchange, Todoist).
+  Exchange, Todoist). Von Todoist siehst du die erledigten Aufgaben der
+  letzten 30 Tage.
 - **Bearbeiten:** mit `Eingabe` oder per **Doppelklick** öffnen. Ein einfacher
   Mausklick **markiert/fokussiert** die Aufgabe nur, sodass du sie auswählen
   kannst, ohne dass der Editor aufspringt.
@@ -408,8 +409,13 @@ Aperio automatisch die nächste Fälligkeit.
 > **Wochentagsauswahl**, keinen festen **Tag im Monat** (es wiederholt am Tag
 > des Fälligkeitsdatums) und kein **Enddatum**; diese Felder sind dort
 > ausgegraut. Bei **Google Tasks** und **Todoist** wird der
-> Wiederholungs-Editor **gar nicht** angezeigt – diese Anbieter speichern
-> keine Aufgaben-Wiederholung.
+> Wiederholungs-Editor **gar nicht** angezeigt: Google Tasks speichert keine
+> Wiederholung, und die von Todoist sind Sätze, die Aperio nicht liest.
+>
+> **Wiederholung aus Todoist:** Eine Aufgabe, die du in Todoist wiederholen
+> lässt, steht in Aperio an ihrem nächsten Tag. Hakst du sie ab, legt Todoist
+> sie auf den Tag, der nach ihrer Regel folgt. Die Regel bleibt, auch wenn du in Aperio den Tag
+> änderst.
 
 Nicht jede Aufgabe wiederholt sich an einem festen Kalendertag – manche
 kommen **bei Bedarf** zurück und sollen als Erinnerung wieder im **Backlog**
@@ -482,14 +488,12 @@ einer Liste zurück, die du gerade verlassen hast, sind die Personen wieder
 da, die du dort hattest. Ziehst du eine
 Aufgabe in eine andere Liste oder verschiebst sie über „Verschieben/Kopieren“,
 kommt sie dort ohne Personen an, ebenso ihre Unteraufgaben. War jemand anderes
-als du zugewiesen, sagt Aperio das danach. Todoist verrät Aperio nicht, wer du
-bist; dort sagt es das deshalb auch, wenn nur du zugewiesen warst. Zuweisungen
-kennen nur Listen von Vikunja und Todoist; überall sonst erscheint das Feld gar
-nicht.
+als du zugewiesen, sagt Aperio das danach. Zuweisungen kennen nur Listen von
+Vikunja und Todoist; überall sonst erscheint das Feld gar nicht.
 
 ### Aperio dich automatisch zuweisen lassen
 
-Wenn der Anbieter einer Liste weiß, wer *du* bist (z. B. **Vikunja**), kann
+Wenn der Anbieter einer Liste weiß, wer *du* bist (**Vikunja** und **Todoist**), kann
 Aperio die Zuordnung für dich pflegen. Mit **Einstellungen → Aufgaben →
 „In geteilten Listen mir zuweisen"** an (Standard):
 
