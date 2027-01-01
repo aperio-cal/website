@@ -71,9 +71,8 @@ Apple's well-known endpoints.
   task or contact is looked for in the calendar, list or address book the call
   names (`cal_core::ItemRef`) and nowhere else. A delete answered 404 is "not
   found", unless it was a replay: then the first try may have removed it, and it
-  is done. A contact's PUT replaces the whole vCard, so a read of
-  its photo that fails for any reason sends nothing rather than wiping the
-  avatar.
+  is done. A contact's PUT replaces the whole vCard, so where the card cannot
+  be read first, for any reason, nothing is sent.
 - **A busy server on a read.** A read answered 429, or 503 with
   `Retry-After` (`http::read_failure`; a write answered so may have been
   carried out, so writes never read it that way), is a busy provider with the
@@ -114,6 +113,25 @@ Apple's well-known endpoints.
   silently return resources with no body, so the old inline read yielded
   zero contacts while persisting a sync token, leaving address books
   permanently empty.
+- **A card keeps what Aperio does not read.** `update_contact` reads the card
+  that stands and changes only the lines of what the user changed (`card.rs`):
+  categories, nicknames, Apple's `X-AB…` properties, a picture that is a link,
+  parameters such as `type=pref`, the middle names in `N` and the units below
+  the department in `ORG` go back as they came. A property Aperio reads is
+  compared by what it says, so `19850417` and `1985-04-17` are one birthday. A
+  new value under the same label takes over the line's parameters. A new or a
+  removed picture changes the `PHOTO` line alone, in the form the card's
+  version has for it.
+- **A group names its members by their cards.** Apple writes
+  `X-ADDRESSBOOKSERVER-MEMBER:urn:uuid:<UID>`, vCard 4.0 `MEMBER` with the same
+  or with `mailto:`. That value is the member's `reference`; the listing adds
+  the name and the first address of the card with this UID. Whoever has no card
+  in the book has neither, and stays in the group until they are taken out. A
+  typed address becomes the UID of the one card in the book that has it (of
+  several, the one of that name), and stays `mailto:` where there is none. Once
+  a group in a book names cards, its sync token says so (`sync-cards:`), and any
+  change there has the book read in full: a new name in one card changes what
+  the group shows.
 - **Stable ids.** A resource is keyed by `{href}|{uid}` so renames/moves
   and per-resource deletions resolve correctly. The bare `UID` is also the
   event's `ical_uid`, the override's included, whatever the resource is
