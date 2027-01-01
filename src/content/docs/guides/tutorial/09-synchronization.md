@@ -42,8 +42,9 @@ which of your accounts holds the dataset.
    probes the connection before the choice is saved — if it fails, nothing
    changes. If the target already holds a dataset of other devices, Aperio
    asks first: this device merges its data with it, and the other devices
-   get it too. If the dataset there is encrypted and this device
-   does not know its passphrase yet, a field for it appears at the account.
+   get it too. Of an entry both know, the newer change counts. If the dataset
+   there is encrypted and this device does not know its passphrase yet, a
+   field for it appears at the account.
 5. Set up the same storage on your second device. Both devices now share the
    same state.
 
