@@ -5,7 +5,7 @@ title: "Aperio auf dem reMarkable"
 Aperio gibt es auch für das **reMarkable Paper Pro Move**. Du siehst dort deine
 Termine und Aufgaben, legst neue an, änderst und löschst sie. Kalender,
 Aufgabenlisten und Konten kommen vom [Abgleich](/de/guides/tutorial/09-synchronization/)
-deiner anderen Geräte.
+deiner anderen Geräte, oder du richtest sie auf dem Tablet ein.
 
 Die App ist für Sehende gemacht: Das Tablet hat keinen Screenreader. Mit
 Screenreader nimmst du Aperio am Computer oder am [Handy](/de/guides/mobile/).
@@ -22,6 +22,9 @@ Screenreader nimmst du Aperio am Computer oder am [Handy](/de/guides/mobile/).
 - Einen **Abgleich**, den das Tablet selbst erreicht: WebDAV, SFTP oder FTPS.
   Google Drive und Dropbox gehen dort noch nicht, weil du dich dafür im Browser
   anmelden müsstest.
+- Die **neueste Version** von Aperio auf deinen anderen Geräten. Aktualisiere sie,
+  bevor das Tablet beitritt. Ältere gleichen danach nicht mehr ab, bis auch sie
+  aktualisiert sind.
 
 Schalte die **automatischen Updates** des Tablets aus. AppLoad muss mit jeder
 neuen Systemversion erst nachziehen. Bis dahin startet Aperio nicht.
@@ -103,8 +106,32 @@ Die **Einstellungen** findest du im **Menü**. Sie gelten auf allen deinen Gerä
   Unteraufgaben einander folgen, zwei oder drei Prioritäten und mehr. Unter **Pro
   Aufgabenliste** legst du einiges davon für eine einzelne Liste fest.
 
-Nur die **Zeitzone** gilt allein für dieses Tablet. Erinnerungen, Klänge, Konten
-und den Abgleich stellst du weiter am Computer oder am Handy ein.
+Nur die **Zeitzone** gilt allein für dieses Tablet. Erinnerungen und Klänge
+stellst du weiter am Computer oder am Handy ein.
+
+### Konten
+
+Unter **Einstellungen**, **Konten** fügst du ein Konto hinzu, prüfst die
+Verbindung, änderst Zugangsdaten, benennst es um oder entfernst es. Fehlt einem
+Konto auf dem Tablet das Passwort, steht das in der Liste, und du gibst es dort
+ein.
+
+Google, Microsoft 365, Webex und Dropbox melden dich auf einer Webseite an. Die
+kann das Tablet nicht öffnen. Füge so ein Konto am Computer oder am Handy hinzu:
+Mit verschlüsseltem Abgleich kommt es von dort fertig angemeldet auf das Tablet.
+
+### Abgleich
+
+Unter **Einstellungen**, **Synchronisierung** siehst du, worüber das Tablet
+abgleicht und ob es zuletzt geklappt hat. Dort kannst du:
+
+- **jetzt** abgleichen,
+- ein **anderes Konto** dafür wählen oder den Abgleich **trennen**,
+- die **Verschlüsselung** ein- und ausschalten und die Passphrase ändern,
+- den **Namen** des Tablets ändern und Geräte aus der Liste nehmen,
+- bei einem **Konflikt** wählen, welche Fassung gilt.
+
+Das Aufräumen alter Daten und das Protokoll gibt es nur am Computer und am Handy.
 
 ## Was auf dem Tablet anders ist
 

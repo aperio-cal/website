@@ -5,7 +5,7 @@ title: "Aperio on the reMarkable"
 Aperio also runs on the **reMarkable Paper Pro Move**. You see your events and
 tasks there, add new ones, change and delete them. Calendars, task lists and
 accounts come from the [sync](/guides/tutorial/09-synchronization/) of your other
-devices.
+devices, or you set them up on the tablet.
 
 This app is made for sighted people: the tablet has no screen reader. With a
 screen reader, use Aperio on the computer or the [phone](/guides/mobile/).
@@ -21,6 +21,8 @@ screen reader, use Aperio on the computer or the [phone](/guides/mobile/).
 - A **sync** the tablet can reach by itself: WebDAV, SFTP or FTPS. Google Drive
   and Dropbox do not work there yet, because you would have to sign in with a
   browser.
+- The **newest version** of Aperio on your other devices. Update them before the
+  tablet joins. Older ones stop syncing after that, until they are updated too.
 
 Turn the tablet's **automatic updates** off. AppLoad has to follow every new
 version of the system. Until it does, Aperio does not start.
@@ -99,8 +101,31 @@ You find the **Settings** in the **Menu**. They apply on all your devices:
   other, two or three priorities and more. Under **Per task list** you decide some
   of it for a single list.
 
-Only the **time zone** is for this tablet alone. Reminders, sounds, accounts and
-the sync you still set on the computer or the phone.
+Only the **time zone** is for this tablet alone. Reminders and sounds you still set
+on the computer or the phone.
+
+### Accounts
+
+Under **Settings**, **Accounts** you add an account, test the connection, change
+its credentials, rename or remove it. If the tablet does not have the password of
+an account, the list says so, and you enter it there.
+
+Google, Microsoft 365, Webex and Dropbox sign you in on a web page, which the
+tablet cannot open. Add such an account on the computer or the phone: with
+encrypted sync it arrives on the tablet already signed in.
+
+### Sync
+
+Under **Settings**, **Sync** you see what the tablet syncs through and whether it
+worked the last time. There you can:
+
+- sync **now**,
+- choose **another account** for it, or **disconnect** the sync,
+- turn **encryption** on and off, and change the passphrase,
+- change the **name** of the tablet, and take devices off the list,
+- choose which version counts when there is a **conflict**.
+
+Cleaning up old data and the log are only on the computer and the phone.
 
 ## What is different on the tablet
 
