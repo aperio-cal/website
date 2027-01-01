@@ -41,8 +41,7 @@ nur noch aus, welches deiner Konten den Datensatz hält.
    **Über … synchronisieren**. Aperio prüft die Verbindung, bevor die Wahl
    gespeichert wird – schlägt sie fehl, bleibt alles wie vorher. Liegt dort
    schon ein Datensatz anderer Geräte, fragt Aperio vorher: Dieses Gerät führt
-   seine Daten beim nächsten Abgleich mit ihm zusammen, und die anderen Geräte
-   bekommen sie auch. Ist der Datensatz dort verschlüsselt und kennt dieses
+   seine Daten mit ihm zusammen, und die anderen Geräte bekommen sie auch. Ist der Datensatz dort verschlüsselt und kennt dieses
    Gerät seine Passphrase noch nicht, erscheint beim Konto ein Feld dafür.
 5. Richte denselben Speicher auf deinem zweiten Gerät ein. Beide Geräte
    teilen sich nun denselben Stand.
