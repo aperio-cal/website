@@ -2,7 +2,7 @@
 title: "Aperio auf dem reMarkable"
 ---
 
-Aperio gibt es auch für das **reMarkable Paper Pro Move**. Du siehst dort deine
+Aperio gibt es auch für die **Tablets von reMarkable**. Du siehst dort deine
 Termine und Aufgaben, legst neue an, änderst und löschst sie. Kalender,
 Aufgabenlisten und Konten kommen vom [Abgleich](/de/guides/tutorial/09-synchronization/)
 deiner anderen Geräte, oder du richtest sie auf dem Tablet ein.
@@ -12,16 +12,18 @@ Screenreader nimmst du Aperio am Computer oder am [Handy](/de/guides/mobile/).
 
 :::note[Stand Januar 2027]
 Eine fertige Version zum Herunterladen gibt es noch nicht. Die App läuft aber
-schon auf einem Tablet, und diese Seite zeigt, wie du sie selbst dorthin
+schon auf einem Paper Pro Move, und diese Seite zeigt, wie du sie selbst dorthin
 bekommst: mit der Datei, die GitHub aus jeder Änderung baut, oder mit einer, die
 du selbst baust. Rechne mit Änderungen und mit dem einen oder anderen Fehler.
 :::
 
 ## Was du brauchst
 
-- Ein **reMarkable Paper Pro Move** mit der Systemversion **3.28 oder 3.29**.
-  Ausprobiert ist die App mit 3.29. Auf den anderen Tablets von reMarkable läuft
-  sie noch nicht.
+- Ein **Tablet von reMarkable** mit der Systemversion **3.28 oder 3.29**.
+  Ausprobiert ist die App auf dem **Paper Pro Move** mit 3.29. Für das **Paper
+  Pro**, das **Paper Pure** und das **reMarkable 1 und 2** bauen wir sie auch,
+  aber dort hat sie noch niemand getestet. Probierst du es,
+  [sag uns bitte, wie es lief](https://github.com/aperio-cal/aperio/issues).
 - Einen **Computer mit einem Terminal** und das USB-Kabel. Windows, macOS und
   Linux bringen `ssh` und `scp` mit.
 - Ein kostenloses **GitHub-Konto** für die fertige Datei.
@@ -36,6 +38,9 @@ du selbst baust. Rechne mit Änderungen und mit dem einen oder anderen Fehler.
 ## Das Tablet vorbereiten
 
 ### 1. Den Entwicklermodus einschalten
+
+Das reMarkable 1 und 2 brauchen ihn nicht. Dort beginnst du mit dem zweiten
+Schritt.
 
 :::caution
 Beim Einschalten des Entwicklermodus **löscht das Tablet alles, was darauf ist**.
@@ -90,13 +95,15 @@ GitHub baut die App aus jeder Änderung. Du musst dort angemeldet sein.
 1. Öffne die
    [letzten erfolgreichen Läufe](https://github.com/aperio-cal/remarkable/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess)
    und wähle den obersten.
-2. Lade unten auf der Seite unter **Artifacts** die Datei **aperio** herunter.
-   GitHub bewahrt sie 90 Tage auf.
+2. Lade unten auf der Seite unter **Artifacts** die Datei für dein Tablet
+   herunter. GitHub bewahrt sie 90 Tage auf.
+   - **aperio-paper** für das Paper Pro, das Paper Pro Move und das Paper Pure,
+   - **aperio-remarkable-1-2** für das reMarkable 1 und 2.
 3. Entpack die ZIP-Datei. Darin liegt `aperio.tar`. Die bleibt gepackt.
 
 ### Selbst bauen
 
-Du kannst die Datei auch selbst bauen. Das geht auf einem **Computer mit
+Für die Paper-Modelle kannst du die Datei auch selbst bauen. Das geht auf einem **Computer mit
 64-Bit-ARM und Linux**, etwa einem Raspberry Pi mit 64-Bit-System, oder in einer
 virtuellen Maschine auf einem Mac mit Apple-Chip. Seine glibc darf nicht neuer
 sein als 2.39, sonst startet das Programm auf dem Tablet nicht: Ubuntu 22.04 und
@@ -224,6 +231,8 @@ Das Aufräumen alter Daten und das Protokoll gibt es nur am Computer und am Hand
 
 ## Wenn es nicht startet
 
+- **Die Seite bleibt weiß:** Vielleicht ist es die Datei für die anderen Tablets.
+  Sieh nach, [welche du brauchst](#die-fertige-datei).
 - **AppLoad fehlt** nach einem Neustart: Drück den Einschaltknopf dreimal.
 - **Aperio fehlt in AppLoad:** Tippe auf „Reload“. Fehlt es weiter, sieh nach, ob
   es auf dem Tablet den Ordner `/home/root/xovi/exthome/appload/aperio` gibt.
@@ -249,6 +258,11 @@ Alles liegt auf dem Tablet unter `/home/root/.local/share/aperio`. Die
 Zugangsdaten stehen dort in einer Datei, die nur der Benutzer `root` liest. Einen
 eigenen Schlüsselspeicher hat das Tablet nicht. Wer das Passwort deines Tablets
 kennt und es in der Hand hat, kommt an sie heran.
+
+Die Paper-Modelle verschlüsseln ihren Speicher selbst. Beim reMarkable 1 und 2
+gehen wir davon aus, dass sie es nicht tun: Wer so ein Tablet findet, könnte die
+Zugangsdaten auslesen. Aperio fragt dich dort deshalb einmal, bevor es die ersten
+speichert.
 
 ## Aktualisieren und entfernen
 
