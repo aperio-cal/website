@@ -234,8 +234,11 @@ takes the color away again. A custom color is composed on the computer.
 > **Notify attendees** when that is shown, and also for a meeting someone
 > else organizes. It looks up, for the currently entered time window, which
 > attendees are **free** or **busy**, and shows the result per attendee
-> with a summary, which your screen reader announces. If a provider
-> can't answer (missing permission), that attendee reads as free.
+> with a summary, which your screen reader announces. An attendee whose
+> provider does not say reads as **unknown**: it does not know the
+> address, or may not tell. The summary names them, and it only says that
+> all attendees are free when it knows that of each one. With Google this
+> is usually the case for people outside your own organization.
 
 > **Responding to invitations (RSVP):** When you open a meeting you were
 > invited to (iCloud, Google, Exchange/Outlook), **Your response** appears
@@ -330,6 +333,11 @@ the announcement then names its day and time. Some rules cannot move that way,
 such as "the second Sunday of every month" or a day after the 28th; Aperio then
 says why and offers to move just this occurrence.
 
+If you drag a meeting you invited others to onto another day or time, Aperio
+first asks whether its attendees are to hear of it: **Move & notify attendees**
+or **Move without notifying**. iCloud and Microsoft 365 always notify them;
+there Aperio only asks whether you want to move it.
+
 </TabItem>
 <TabItem label="iPhone & Android" icon="phone">
 
@@ -364,6 +372,10 @@ move or copy an event to a calendar that does not keep some of its reminders
 (one after the start in Google, a second one in Exchange), Aperio asks first,
 for example "Move anyway?" or "Copy anyway?". Before you move a whole series,
 read **Single changed or deleted occurrences** below.
+
+If you make a single occurrence of a series an event of its own and have its
+attendees invited to that, Aperio also cancels the old occurrence of the series
+for them. Otherwise both would be in their calendars.
 
 If somebody else has changed the event meanwhile, or you have on another
 device, both changes stay: your new title and the new location from there. Only
