@@ -511,9 +511,15 @@ check off a recurring task, Aperio automatically creates the next due date.
 > repeats — *daily*/*weekly* (with an interval, e.g. "every 2 weeks") and
 > *monthly* — but has no *yearly*, no **weekday picker**, no fixed **day of
 > month** (it repeats on the due date's day) and no **end date**; you cannot
-> fill in those fields there. For **Google Tasks** and **Todoist** the
-> recurrence editor isn't shown at all: Google Tasks doesn't store a repeat, and
-> Todoist's are sentences that Aperio doesn't read.
+> fill in those fields there. For **Google Tasks** and **Todoist** the editor
+> offers no repeat: Google Tasks doesn't store one, and Todoist's are sentences
+> that Aperio doesn't read. If a task there has an on-demand recurrence (see
+> below), the editor shows it, and you can change or end it.
+>
+> **A repeat in another list:** If you save, move or copy a task to a list that
+> stores its repeat only in part, or not at all, Aperio asks first and says what
+> would be left of it. The same goes for the repeats of its subtasks. If a time
+> would be lost as well, it is one question for both.
 >
 > **Repeats made in Todoist:** A task you have repeat in Todoist stands on its
 > next day in Aperio. Check it off and Todoist moves it to the next one its
@@ -558,8 +564,8 @@ daily/weekly/monthly interval. Two examples:
 > clean. On **CalDAV and Exchange** it rides an invisible
 > custom property instead, so nothing shows in the description at all. The
 > **reminders of the iPhone** under **This device** are repeated by Apple
-> itself. It cannot store these three: Aperio says so and changes nothing. Every
-> other repeat arrives there; the task needs a date for it.
+> itself. It cannot store these three, so the editor does not offer them there.
+> Every other repeat arrives there; the task needs a date for it.
 
 This is how you get from a preview to the current task, and how you bring a
 waiting task back sooner:

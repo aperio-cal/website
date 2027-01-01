@@ -253,8 +253,12 @@ am Computer.
 > fragt für das aktuell
 > eingestellte Zeitfenster ab, welche Teilnehmer **frei** oder
 > **beschäftigt** sind, und zeigt das Ergebnis pro Teilnehmer mit einer
-> Zusammenfassung an, die dein Screenreader ansagt. Antwortet ein
-> Anbieter nicht (fehlende Berechtigung), gilt der Teilnehmer als frei.
+> Zusammenfassung an, die dein Screenreader ansagt. Sagt der Anbieter
+> nichts über einen Teilnehmer, steht dort **unbekannt**: Er kennt die
+> Adresse nicht oder darf nichts verraten. Die Zusammenfassung nennt diese
+> Teilnehmer, und dass alle frei sind, sagt sie nur, wenn sie es von jedem
+> weiß. Bei Google trifft das meist Personen außerhalb deiner eigenen
+> Organisation.
 
 > **Einladungen beantworten (RSVP):** Öffnest du ein Meeting, zu dem du
 > eingeladen wurdest (iCloud, Google, Exchange/Outlook), erscheint dort
@@ -360,6 +364,12 @@ so nicht verschieben, etwa „am zweiten Sonntag jedes Monats“ oder ein Tag na
 dem 28.; dann sagt Aperio, warum, und bietet an, nur diesen Termin zu
 verschieben.
 
+Ziehst du eine Besprechung, zu der du eingeladen hast, auf einen anderen Tag
+oder eine andere Uhrzeit, fragt Aperio vorher, ob die Teilnehmer davon erfahren
+sollen: **Verschieben & Teilnehmer benachrichtigen** oder **Ohne
+Benachrichtigung verschieben**. iCloud und Microsoft 365 benachrichtigen immer;
+dort fragt Aperio nur, ob du verschieben willst.
+
 </TabItem>
 <TabItem label="iPhone & Android" icon="phone">
 
@@ -399,6 +409,10 @@ Erinnerungen nicht behält (etwa eine nach Beginn bei Google oder eine zweite be
 Exchange), fragt Aperio vorher, zum Beispiel „Trotzdem verschieben?“ oder
 „Trotzdem kopieren?“. Lies **Einzeln geänderte oder gelöschte Termine** unten,
 bevor du eine ganze Serie verschiebst.
+
+Machst du aus einem einzelnen Termin einer Serie einen eigenen und lässt die
+Teilnehmer dazu einladen, sagt Aperio ihnen zugleich den alten Termin der Serie
+ab. Sonst stünden beide in ihren Kalendern.
 
 Hat jemand anderes den Termin inzwischen geändert, oder du selbst auf einem
 anderen Gerät, bleibt beides erhalten: dein neuer Titel und der neue Ort von
@@ -448,18 +462,22 @@ Kalendern (Google, Outlook). Der Titel des Formulars nennt deine Wahl, etwa
 - **Duplizieren:** Wähle **Duplizieren** unter den Aktionen eines Termins der
   Serie.
 
-Die Kalender unter **Dieses Gerät** bieten keine Wiederholung an: Dort schreibt
-Aperio noch keine Wiederholungen. Lege eine Serie in einem anderen Kalender an.
-Soll trotzdem eine Serie dorthin, weil du sie verschiebst, kopierst oder
-importierst oder weil du die Wiederholung vor dem Kalender gewählt hast, sagt
-Aperio, dass dieser Kalender keine Serientermine speichern kann, und ändert
-nichts: Eine Serie, die du verschieben wolltest, bleibt, wo sie ist. Serien, die
-du in der Kalender-App deines Handys angelegt hast, zeigt Aperio Termin für
-Termin. Änderst oder löschst du dort einen, gilt das immer **nur für diesen
-Termin**; die ganze Serie änderst du in der Kalender-App. Auf Android geht das
-nicht bei Serien in einem Kalender, der mit keinem Konto abgeglichen wird, und
-bei solchen, die noch nicht abgeglichen sind: Dann sagt Aperio es und ändert
-nichts.
+In den Kalendern unter **Dieses Gerät** geht das genauso, auch mit Serien, die du
+in der Kalender-App deines Handys angelegt hast. Ein paar Dinge sind dort
+anders:
+
+- **Gruppe:** Sie gilt für die ganze Serie, nicht für einen einzelnen Termin.
+- **Geänderte Termine:** Gibst du der Serie eine andere Zeit oder Wiederholung
+  und würden dabei einzelne Termine verloren gehen, die du vorher geändert hast,
+  fragt Aperio erst.
+- **Was dort nicht geht:** eine Wiederholung im Abstand von Stunden oder Minuten,
+  auf dem iPhone auch manche andere. Kommt so eine Serie aus einem anderen
+  Kalender oder einer Datei, sagt Aperio das und ändert nichts.
+- **Folgt eine Serie nicht ihrer eigenen Regel**, etwa weil eine andere App sie
+  so geschrieben hat, kannst du auf dem iPhone ihren Titel, ihren Ort und ihre
+  Beschreibung ändern, aber nicht ihre Zeiten, und sie nicht kopieren oder
+  verschieben. Auf Android stehen ihre Termine dann einzeln da: Was du änderst,
+  ändert nur diesen einen.
 
 </TabItem>
 <TabItem label="reMarkable" icon="pen">

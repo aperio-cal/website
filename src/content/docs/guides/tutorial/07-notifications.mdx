@@ -51,8 +51,7 @@ You can add several reminders per entry. These types are there:
   reminders before the start; a row there that has "After start" anyway,
   say from a copied event, makes Aperio ask on save whether to save the
   event like this, as the reminder would not arrive. It rings even if
-  the event is over by then. For tasks it is called **After due**; Aperio
-  shows it there but does not offer it anew.
+  the event is over by then. For tasks it is called **After due**.
 - **Before the end** and **At the end** (events only): how long before the
   event ends, with **Amount** and **Unit**, or exactly when it ends. Like
   "After start", they are only there where they arrive: in iCloud and other
@@ -61,14 +60,23 @@ You can add several reminders per entry. These types are there:
   start; a row there that has one anyway makes Aperio ask on save, as it
   would not arrive. On an all-day event the end is midnight after its last
   day.
-- **At fixed time**: on a date at a time.
+- **At fixed time**: on a date at a time. Google, Exchange and Outlook do not
+  store such a reminder on an event; there it is only offered as a reminder
+  **Only in Aperio**.
 - **On next app start after due**: Aperio tells you once the moment has
   passed: on the computer the next time it starts, on the phone the next
   time you open it, once on each device. For a repeating event or task
   that is once after each occurrence; several missed occurrences give one
-  reminder. A done or cancelled task stays quiet. This only works for
-  entries in Aperio's own calendars and lists, since no provider stores
-  this kind.
+  reminder. A done or cancelled task stays quiet. No provider stores this
+  kind: for events it is there only in Aperio's own calendars, for tasks in
+  every list.
+
+**For tasks every type works in every list.** Most providers store no reminders
+of tasks. What the list does not store, Aperio keeps itself: it rings on all
+devices you sync with Aperio, but not in the provider's app. Only the lists of
+your iPhone's Reminders app stay on the iPhone, so it rings there alone. A
+sentence below the task's reminders says that Aperio keeps them. If you move the
+task to another list, they come along.
 
 On an all-day event the list looks different, see
 [All-day events and birthdays](#all-day-events-and-birthdays).

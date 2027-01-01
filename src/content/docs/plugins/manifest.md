@@ -58,9 +58,8 @@ reads it to discover the plugin before loading any code.
 
 Optional per-capability objects refine what the UI offers. Most flags default
 permissively when absent, so you only set what differs. A few are opted into
-instead (`task_span`, `one_task_date`, `reminders.after_start`,
-`reminders.before_end`): they default to `false`, because claiming them
-wrongly costs more than missing them.
+instead (`task_span`, `one_task_date`, most of `reminders`): they default to
+`false`, because claiming them wrongly costs more than missing them.
 
 ### `tasks`
 
@@ -76,6 +75,7 @@ wrongly costs more than missing them.
 | `task_time_of_day` | The source stores a TIME on a task's dates, not just the day. Default `true`. Set `false` where the backend keeps whole days and drops anything finer without complaining (Google Tasks, Exchange) — the editor then leaves the time control out instead of losing the value on the round trip. |
 | `one_task_date` | The source has ONE date per task, so a deadline comes back as the planned day (Google Tasks). Default `false`. A change that waits to be sent is then kept the way the source will give it back. |
 | `create_lists` / `delete_lists` | The adapter can create/delete task lists at the source. |
+| `reminders` | What the source stores of a task's reminders, with the fields of [`reminders`](#reminders) below; the start is when the task is due. Absent means none. What the source does not store, Aperio keeps itself, syncs to the other devices and rings by, so the editors offer every kind for every list. Exchange says `{ "before_start": false, "at_start": true, "fixed_time": true, "only_one": true }`. |
 | `manageable` | The adapter supports managing list membership/sharing (shows the "manage members" UI). |
 | `member_add_by` | How members are added when `manageable`: `"search"` (directory search, e.g. Vikunja) or `"email"` (raw-email invite, e.g. Todoist). |
 
@@ -97,17 +97,28 @@ default to `false`:
 
 ### `reminders`
 
-What your calendars keep of an event's reminders beyond one before or at the
-start, which every calendar backend keeps.
+What your calendars keep of an event's reminders. The reminder editors offer a
+kind on the appointment only where it arrives. The others they offer as "Only in
+Aperio", or not at all: an e-mail, and a reminder for the next start of Aperio.
+Moving, copying and importing an appointment ask before one is lost.
+
+A field Aperio does not know refuses the whole manifest: a reminder said to
+arrive under an old name would be lost without a word.
 
 | Field | Meaning |
 |---|---|
+| `before_start` | The backend stores a reminder some minutes BEFORE the start. Default `true`, as every calendar backend does. Set `false` in the `reminders` of `tasks` where the source stores none relative to the due date. |
+| `at_start` | The backend stores a reminder AT the start, or on the day itself. Default `true`. |
 | `after_start` | The backend stores a reminder AFTER the start ("10 minutes after the start"; in iCalendar a positive `TRIGGER`), and with it an all-day reminder at a clock time on the day itself ("on the day, 09:00"). Default `false`. Set it only where such a reminder survives the round trip: the CalDAV adapter and the local store do; Google, Exchange and Outlook count only minutes before the start, and their adapters leave such a reminder out rather than fail the write. The reminder editors offer the kind only where this is `true`, or for a reminder that stays in Aperio. |
 | `before_end` | The backend stores a reminder counted from the END ("5 minutes before the end"; in iCalendar `TRIGGER;RELATED=END`). Default `false`. The CalDAV adapter and the local store do; Google, Exchange and Outlook count every reminder from the start, and their adapters leave such a reminder out rather than fail the write (the phone's calendar keeps no reminders at all). The reminder editors offer "before the end" and "at the end" only where this is `true`, or for a reminder that stays in Aperio. |
-| `one_before_start` | The backend keeps only ONE reminder before or at the start ("minutes before", 0 included) per event, and the adapter writes the first such reminder it is handed and leaves out the rest. Default `false`. Exchange and Outlook set it. The event editors, moving, copying and importing appointments, and the calendar settings ask before a second one is written, so nothing vanishes without a word. |
+| `fixed_time` | The backend stores a reminder at a day and a time of its own (in iCalendar `TRIGGER;VALUE=DATE-TIME`). Default `false`. The CalDAV adapter and the local store do. |
+| `email` | The backend sends the reminder as an e-mail itself; Aperio sends none. Default `false`. The CalDAV and Google adapters set it. |
+| `app_start` | A reminder for the next start of Aperio. Default `false`, and only the local store sets it: nothing but Aperio rings by it. |
+| `sounds` | The source stores the sound a reminder is to ring with. Default `false`. It counts for tasks only; an event's reminder goes to its calendar without one. |
+| `only_one` | The backend stores only ONE reminder per item. The adapter writes the first one it is handed that the source stores, and leaves out the rest. Default `false`. Exchange and Outlook set it. The event editors, moving, copying and importing appointments, and the calendar settings ask before a second one is written. |
 
 ```json
-"reminders": { "after_start": true, "before_end": true }
+"reminders": { "after_start": true, "before_end": true, "fixed_time": true }
 ```
 
 ## `adapter_kind` — the routing key
