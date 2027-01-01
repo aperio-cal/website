@@ -121,7 +121,9 @@ IP-Adresse, User-Agent) in Server-Logs, soweit zur Auslieferung der Seite
 technisch erforderlich; siehe
 [GitHubs Datenschutzerklärung](https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement).
 Diese Seite setzt keine Tracking-Cookies und bindet keine Drittanbieter-Analyse
-ein. Die Seitensuche läuft vollständig in deinem Browser.
+ein. Die Seitensuche läuft vollständig in deinem Browser. Welches Gerät du in den
+Anleitungen wählst und ob die Seite hell oder dunkel ist, merkt sich dein Browser
+für die nächste Seite. Beides verlässt ihn nicht.
 
 ## Deine Rechte
 
