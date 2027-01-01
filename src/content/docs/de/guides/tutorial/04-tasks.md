@@ -456,7 +456,10 @@ des täglichen/wöchentlichen/monatlichen Intervalls. Zwei Beispiele:
 > Lass ihn unangetastet – Aperio entfernt ihn beim Lesen wieder, sodass deine
 > Beschreibung sauber bleibt. Bei **CalDAV und Exchange**
 > reist sie stattdessen in einer unsichtbaren benutzerdefinierten Eigenschaft
-> mit, sodass in der Beschreibung gar nichts erscheint.
+> mit, sodass in der Beschreibung gar nichts erscheint. Die **Erinnerungen des
+> iPhones** unter **Dieses Gerät** wiederholt Apple selbst. Diese drei kann es
+> nicht speichern: Aperio sagt das und ändert nichts. Alle anderen
+> Wiederholungen kommen dort an; die Aufgabe braucht dafür ein Datum.
 
 ## Mitglieder und Zuweisungen
 

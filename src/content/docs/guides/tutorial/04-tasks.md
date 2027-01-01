@@ -401,7 +401,10 @@ daily/weekly/monthly interval. Two examples:
 > appended to the task's description, marked *"⚙ Aperio · please don't edit"*:
 > leave it untouched — Aperio strips it back out so your description stays
 > clean. On **CalDAV and Exchange** it rides an invisible
-> custom property instead, so nothing shows in the description at all.
+> custom property instead, so nothing shows in the description at all. The
+> **reminders of the iPhone** under **This device** are repeated by Apple
+> itself. It cannot store these three: Aperio says so and changes nothing. Every
+> other repeat arrives there; the task needs a date for it.
 
 ## Members and assignments
 
