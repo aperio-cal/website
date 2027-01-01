@@ -266,7 +266,12 @@ anderen Kalender an. Soll trotzdem eine Serie dorthin, weil du sie
 verschiebst, kopierst oder importierst oder weil du die Wiederholung vor dem
 Kalender gewählt hast, sagt Aperio, dass dieser Kalender keine Serientermine
 speichern kann, und ändert nichts: Eine Serie, die du verschieben wolltest,
-bleibt, wo sie ist.
+bleibt, wo sie ist. Serien, die du in der Kalender-App deines Handys angelegt
+hast, zeigt Aperio Termin für Termin. Änderst oder löschst du dort einen, gilt
+das immer **nur für diesen Termin**; die ganze Serie änderst du in der
+Kalender-App. Auf Android geht das nicht bei Serien in einem Kalender, der mit
+keinem Konto abgeglichen wird, und bei solchen, die noch nicht abgeglichen sind:
+Dann sagt Aperio es und ändert nichts.
 
 Beim Bearbeiten oder Löschen eines wiederkehrenden Termins fragt Aperio vorab,
 ob sich die Änderung auf **nur diesen Termin**, **diesen und alle folgenden**

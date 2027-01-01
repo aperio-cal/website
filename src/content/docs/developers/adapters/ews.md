@@ -42,6 +42,13 @@ The endpoint is discovered or user-supplied.
   deletes the exception by itself, as soon as Exchange takes that. A new contact whose photo upload fails is still
   returned, with `has_photo` false, and the editor says so. The GAL walk ends
   at the first busy prefix with that error, so the GAL cached before stays.
+- **A contact list is asked for its members.** Microsoft's own library does not
+  offer them for a `FindItem`, so a `GetItem` follows for the lists it found.
+  Exchange calls a member by the `Key` of its `<t:Member>`, which travels as the
+  member's `reference`. An edit reads the list and writes only who came
+  (`AppendToItemField`) and who went (`DeleteItemField` by the key), as that
+  library does: a member may be a contact, another list or somebody of the
+  organisation, and written anew it would be an address alone.
 - **Folder-complete events.** EWS keeps a per-folder in-memory view of
   *every* item it has seen, so its event read is **folder-complete**: it
   emits the full set with `ChangeSet.complete = true`, and the host stores

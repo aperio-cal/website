@@ -41,9 +41,10 @@ nur noch aus, welches deiner Konten den Datensatz hält.
    **Über … synchronisieren**. Aperio prüft die Verbindung, bevor die Wahl
    gespeichert wird – schlägt sie fehl, bleibt alles wie vorher. Liegt dort
    schon ein Datensatz anderer Geräte, fragt Aperio vorher: Dieses Gerät führt
-   seine Daten beim nächsten Abgleich mit ihm zusammen, und die anderen Geräte
-   bekommen sie auch. Ist der Datensatz dort verschlüsselt und kennt dieses
-   Gerät seine Passphrase noch nicht, erscheint beim Konto ein Feld dafür.
+   seine Daten mit ihm zusammen, und die anderen Geräte bekommen sie auch.
+   Kennen beide einen Eintrag, gilt die neuere Änderung. Ist der Datensatz
+   dort verschlüsselt und kennt dieses Gerät seine Passphrase noch nicht,
+   erscheint beim Konto ein Feld dafür.
 5. Richte denselben Speicher auf deinem zweiten Gerät ein. Beide Geräte
    teilen sich nun denselben Stand.
 
@@ -76,6 +77,15 @@ hat, etwa nach einer Neuinstallation des Servers. Der bestätigte
 Fingerabdruck steht beim Konto, daneben **Pin verwerfen**: Danach fragt die
 nächste Verbindung wie beim ersten Mal. Der Pin gehört allein diesem Gerät
 und wird nirgendwohin übertragen.
+
+Liegt der Datensatz nicht mehr an seinem Ort – ein Netzlaufwerk ohne
+Verbindung, ein abgezogener Stick, ein geleerter Ordner –, meldet die
+Synchronisation einen Fehler und schreibt dort nichts. Deine Änderungen
+bleiben auf diesem Gerät und gehen hinaus, sobald der Datensatz wieder da
+ist. Kommt er nicht wieder, wähle das Konto mit **… erneut versuchen** noch
+einmal: Aperio fragt, ob dort ein neuer Datensatz mit dem beginnen soll, was
+auf diesem Gerät ist. War der alte verschlüsselt, fragt es vorher nach einer
+Passphrase für den neuen.
 
 Welches Konto ein Gerät verwendet, ist eine **gerätelokale** Entscheidung:
 Die Konten selbst wandern zwischen deinen Geräten, die Wahl des Ziels nicht.

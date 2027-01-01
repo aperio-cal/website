@@ -47,7 +47,8 @@ your day or week, and work through them.
   shown — in the task list a finished task displays *“Completed: <date>”*
   in place of its due date, and the editor shows a *“Completed on”* line.
   It syncs both ways with every provider (Apple Reminders, Google, Vikunja,
-  Exchange, Todoist).
+  Exchange, Todoist). Of Todoist you see the tasks completed in the last 30
+  days.
 - **Edit:** Open it with `Enter` or a **double-click**. A single mouse click
   only **selects/focuses** the task, so you can pick one without the editor
   popping open.
@@ -357,8 +358,12 @@ check off a recurring task, Aperio automatically creates the next due date.
 > *monthly* — but has no *yearly*, no **weekday picker**, no fixed **day of
 > month** (it repeats on the due date's day) and no **end date**; those
 > fields are greyed out there. For **Google Tasks** and **Todoist** the
-> recurrence editor isn't shown at all — these providers don't store task
-> recurrence.
+> recurrence editor isn't shown at all: Google Tasks doesn't store a repeat, and
+> Todoist's are sentences that Aperio doesn't read.
+>
+> **Repeats made in Todoist:** A task you have repeat in Todoist stands on its
+> next day in Aperio. Check it off and Todoist moves it to the next one its
+> rule names. The rule stays, even if you change the day in Aperio.
 
 Not every chore repeats on a fixed calendar day — some come back **when
 they're needed** and should reappear in the **backlog** as a reminder rather
@@ -401,7 +406,10 @@ daily/weekly/monthly interval. Two examples:
 > appended to the task's description, marked *"⚙ Aperio · please don't edit"*:
 > leave it untouched — Aperio strips it back out so your description stays
 > clean. On **CalDAV and Exchange** it rides an invisible
-> custom property instead, so nothing shows in the description at all.
+> custom property instead, so nothing shows in the description at all. The
+> **reminders of the iPhone** under **This device** are repeated by Apple
+> itself. It cannot store these three: Aperio says so and changes nothing. Every
+> other repeat arrives there; the task needs a date for it.
 
 ## Members and assignments
 
@@ -421,15 +429,14 @@ exactly those. Pick them there and save — they arrive with the task. Go back
 to a list you just left and the people you had there are back. Drag a
 task to another list or move it with Move/Copy and it arrives there
 unassigned, as do its subtasks. If somebody other than you was assigned, Aperio
-says so afterwards; Todoist does not tell Aperio who you are, so there it says
-so for you as well. Only Vikunja and Todoist lists carry assignees; everywhere
+says so afterwards. Only Vikunja and Todoist lists carry assignees; everywhere
 else the field is not shown at all.
 
 ### Letting Aperio assign you automatically
 
-When a list's backend knows who *you* are (e.g. **Vikunja**), Aperio can keep
-ownership in sync. With **Settings → Tasks → "Assign shared-list tasks to me"**
-on (the default):
+When a list's backend knows who *you* are (**Vikunja** and **Todoist**), Aperio
+can keep ownership in sync. With **Settings → Tasks → "Assign shared-list tasks
+to me"** on (the default):
 
 - Setting an **unassigned** task to **in progress** or **done** assigns it to
   **you**; reopening it removes **only your** assignment (a colleague's stays).
