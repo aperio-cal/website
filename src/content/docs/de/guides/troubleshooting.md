@@ -781,3 +781,10 @@ selbst, danach steht das Ergebnis im Formular und wird angesagt. Das Formular is
 sichtbares Rätsel gegen Spam geschützt: Aperio löst eine kleine Rechenaufgabe
 selbst. Selbst gebaute Versionen von Aperio haben keinen Schlüssel für das
 Formular und sagen das an seiner Stelle.
+
+## Version und Lizenzen
+
+Ganz unten in den Einstellungen steht **Über Aperio**: die Version der App und
+ihres Kerns, die Lizenz von Aperio, der Weg zu dieser Seite und zum Quelltext.
+Darunter folgen alle Bibliotheken, aus denen die App gebaut ist. Öffnest du eine
+davon, liest du ihre Lizenz und kommst zu ihrer Seite.
