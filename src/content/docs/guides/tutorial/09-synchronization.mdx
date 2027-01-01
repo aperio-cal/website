@@ -2,6 +2,8 @@
 title: "09 – Synchronization"
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
 Accounts such as Google or iCloud are synced directly with the respective
 provider. **Local** calendars and task lists can additionally be
 synchronized across multiple devices through your **own storage**. That's
@@ -11,42 +13,73 @@ what this chapter is about.
 
 Aperio stores your local data as a change log and reconciles it through a
 storage location that **you** choose – for example WebDAV, Dropbox, your
-Google account's Drive, or another folder shared between your devices. There is no Aperio server; your
-data stays with you.
+Google account's Drive, or another folder shared between your devices. There is
+no Aperio server; your data stays with you.
 
 ## Setting up synchronization
 
-In Aperio a storage location is an **account** like any other: you add it
-under **Settings → Accounts**, and the synchronization settings only ask
-which of your accounts holds the dataset.
+In Aperio a storage location is an **account** like any other: you add it where
+you add your other accounts, and the synchronization settings only ask which of
+your accounts holds the dataset.
 
-1. Open the **settings** and go to **Accounts**.
-2. Add an account for your storage location (e.g. WebDAV, SFTP, FTPS or
-   Dropbox) and enter its address and credentials. Two entries need no
-   account of their own: **a folder on this device** is part of Aperio
-   itself, and **Google Drive** rides on a Google account you may already
-   have for your calendars. For either, skip this step and pick it in the
-   next one. **Google Drive is not a separate entry**: a Google account
-   can hold the dataset itself, so if you already have one for your
-   calendars, skip this step and pick it in the next one.
-   Fields that mean a **path on this machine** — the local store's folder, the
-   SSH key file for SFTP — have a **Browse …** button beside the input on the
-   desktop. Typing stays equal to it: the button is the convenience, the field
-   is the way in. Cancel the picker and whatever was in the field stays there.
-   There is no such button on the phone, because no system dialog there hands a
-   path back.
+Two storage locations need no account of their own: **a folder on this device**
+is part of Aperio itself, and **Google Drive** rides on a Google account you may
+already have for your calendars. Google Drive is therefore not a separate entry.
+For either, skip the first step and pick it in the next one.
 
-3. Switch to **Synchronization**. Under **Sync target** you'll find exactly
-   the accounts that can hold a dataset.
-4. Pick the one you want in the list and choose **Sync through …**. Aperio
-   probes the connection before the choice is saved — if it fails, nothing
-   changes. If the target already holds a dataset of other devices, Aperio
-   asks first: this device merges its data with it, and the other devices
-   get it too. Of an entry both know, the newer change counts. If the dataset
-   there is encrypted and this device does not know its passphrase yet, a
-   field for it appears at the account.
-5. Set up the same storage on your second device. Both devices now share the
-   same state.
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+1. Open the **settings** and go to **Accounts**. Add an account for your storage
+   location (e.g. WebDAV, SFTP, FTPS or Dropbox) and enter its address and
+   credentials.
+2. Switch to **Sync**. Under **Sync target** you'll find exactly the accounts
+   that can hold a dataset.
+3. Pick the one you want in the list and choose **Sync through …**.
+4. Set up the same storage on your second device.
+
+Fields that mean a **path on this machine** — the local store's folder, the SSH
+key file for SFTP — have a **Browse …** button beside the input. Typing stays
+equal to it: the button is the convenience, the field is the way in. Cancel the
+picker and whatever was in the field stays there.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+1. Open the **Settings** tab and then **Manage accounts**. Add an account for
+   your storage location (e.g. WebDAV, SFTP, FTPS or Dropbox) and enter its
+   address and credentials.
+2. Go back to the settings and open **Sync**. Under **Sync target** you'll find
+   exactly the accounts that can hold a dataset.
+3. Pick the one you want in the list and choose **Sync through …**.
+4. Set up the same storage on your second device.
+
+Fields that mean a **path on this device** — the local store's folder, the SSH key
+file for SFTP — you type in. There is no button to look for it, because no system
+dialog on the phone hands a path back.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+1. Tap **Menu** and then **Join the sync**.
+2. Choose where the dataset is, and enter the same location and the same
+   passphrase as on your other devices.
+
+On the tablet this works with WebDAV, SFTP and FTPS. Dropbox and Google sign you
+in on a web page, which the tablet cannot open.
+
+If you want to sync through another account later, open **Menu → Settings →
+Sync**, tap **Sync target** and choose **Sync through …** there.
+
+</TabItem>
+</Tabs>
+
+Aperio probes the connection before the choice is saved — if it fails, nothing
+changes. If the target already holds a dataset of other devices, Aperio asks
+first: this device merges its data with it, and the other devices get it too. Of
+an entry both know, the newer change counts. If the dataset there is encrypted
+and this device does not know its passphrase yet, a field for it appears at the
+account. After that, your devices share the same state.
 
 On the **very first launch** the setup wizard asks for the storage location
 directly. If a dataset is already there, Aperio asks before joining whether
@@ -55,8 +88,8 @@ it; on an empty target it starts a new one. In the field **Dataset
 passphrase** you enter the passphrase of an encrypted dataset. If there is
 none yet, the new one is encrypted with it; if you leave the field empty, it
 is not. Storage you sign in to in the browser, such as Dropbox or Google Drive,
-needs an account first: skip the step, add the account in the settings under
-**Accounts**, and then choose it there under **Sync**.
+needs an account first: skip the step, add the account in the settings, and then
+choose it there under **Sync**.
 
 If Aperio cannot start syncing through the chosen account after a restart —
 a locked keychain, a credential that is no longer there, a server
@@ -92,19 +125,60 @@ it over a share on the local network.
 
 - Reconciliation happens automatically in the background and on startup, at
   the refresh interval (see below).
-- You can also trigger a reconciliation **manually**.
+- You can also trigger a reconciliation **manually** (see below).
 - If two devices edit the same entry, Aperio detects the **conflict** and
-  resolves it in a comprehensible way, or asks which version should win.
-- Where an event differs in its time zone, the conflict dialog shows two
-  fields, **Start time zone** and **End time zone**, with the city on each
-  side, such as "Berlin" or "New York". Choose the same side for both, or
-  decide the whole event at once with **Keep all my versions** or **Take all
-  other versions**. Two spellings of the same zone (such as UTC and no
-  zone) are no conflict.
+  resolves it in a comprehensible way, or asks which version should win. For each
+  field you then choose **Keep my version** or **Take the other version**.
+- Where an event differs in its time zone, the conflict shows two fields,
+  **Start time zone** and **End time zone**, with the city on each side, such as
+  "Berlin" or "New York". Choose the same side for both, or decide the whole
+  event at once with **Keep all my versions** or **Take all other versions**. Two
+  spellings of the same zone (such as UTC and no zone) are no conflict.
 - **Settings** travel too, and they arrive while the app is running: change a
-  task setting on your phone and the open desktop window picks it up with the
-  next reconciliation, no restart. If the settings page happens to be open, the
-  change is announced.
+  task setting on your phone and the open window on the computer picks it up with
+  the next reconciliation, no restart. If the settings page happens to be open,
+  the change is announced.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Under **Settings → Sync** you reconcile at once with **Sync now**.
+
+At the end of the toolbar is the button **Sync status**, which says how the
+synchronization stands. If there are conflicts, it opens them, otherwise the
+synchronization settings.
+
+> **Screen-reader note:** The status of the last reconciliation (time,
+> success or error) is shown in the synchronization settings and is announced
+> through a live region when it changes. Conflict dialogs are marked up as
+> dialogs and are fully operable by keyboard.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+At the top right of the tasks, the calendar and the contacts is the button **Sync
+status**. It says how the synchronization stands, and a tap on it syncs at once
+and refreshes your accounts. Under **Settings → Sync** you find the same as **Sync
+now**.
+
+If there are conflicts, **Review conflicts** appears there. It leads to the list
+in which you decide them.
+
+> **Screen-reader note:** The name of the button contains the status, and the
+> result of a reconciliation is announced. In the list of conflicts each entry has
+> a heading.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Tap **Menu** and then **Sync now**. Under **Menu → Settings → Sync** you see
+whether it worked the last time.
+
+If there are conflicts, the line **Sync conflicts** appears there. Tap it to
+decide them.
+
+</TabItem>
+</Tabs>
 
 ## How often Aperio refreshes
 
@@ -120,12 +194,12 @@ One setting decides how often Aperio, while it is open, does all of this:
   rings on time, without you opening the calendar.
 
 It works with or without synchronization, and you can set it either way. The
-value travels: set it on one device, and your others use it too. The sections
-**Sync** and **Contacts** each say where it lives and have a button
-that takes you there.
+value travels: set it on one device, and your others use it too. On the computer
+and the phone, the sections **Sync** and **Contacts** each say where it lives and
+have a button that takes you there.
 
-On the phone this happens while Aperio is open. With background sync on, the
-phone also wakes Aperio now and then while it is closed; it asks for the
+The phone can do this while Aperio is closed, too. With **Settings → General →
+Sync in the background** on, the phone wakes Aperio now and then; it asks for the
 refresh interval, at least 15 minutes, and the system decides when.
 
 A short interval keeps everything current and asks your providers more
@@ -141,9 +215,9 @@ device made offline and uploads late arrives at the others too.
 
 After the update that brought this, every device **catches up once**: it goes
 through every change still kept, its own included. Changes it had missed
-arrive, and entries deleted elsewhere mostly disappear. A change only counts where it
-is newer than what the device already has, and no conflict is reported. Only
-where the device cannot tell when an entry last changed — a setting, a list, a
+arrive, and entries deleted elsewhere mostly disappear. A change only counts
+where it is newer than what the device already has, and no conflict is reported.
+Only where the device cannot tell when an entry last changed — a setting, a list, a
 calendar or a colour untouched since an older version, or a task or
 appointment deleted meanwhile — can an older change win once: something may
 look set back, or a deleted entry come back. Set it again, or delete it again.
@@ -152,8 +226,10 @@ device is removed.
 
 Aperio keeps the change logs for at least two weeks, and deletes none while a
 device still has to catch up over them. If you compact by hand, it names the
-devices it is waiting for. Once a device on this version has synced,
-devices on an older version are asked to update before they sync again.
+devices it is waiting for. The button for it is **Compact now** in the
+synchronization settings on the computer and the phone; the tablet does not have
+it. Once a device on this version has synced, devices on an older version are
+asked to update before they sync again.
 
 The same rule holds every day: a change that arrives late — written offline,
 say — does not win over a newer one. Deleting an entry wins over an edit made
@@ -162,7 +238,7 @@ elsewhere at the same time, so both devices end up the same.
 ## Your devices
 
 Every device that connects to your dataset registers itself there. **Settings →
-Synchronization → Devices** shows you the list and lets you keep it in order.
+Sync → Devices** shows you the list and lets you keep it in order.
 
 **Device name.** Enter what this device should be called on your other devices —
 "Work PC", "Phone". Without a name it shows up as a long string that tells
@@ -208,11 +284,6 @@ locally only.
 > **not** need this setup – they synchronize through their own service. The
 > synchronization described here only concerns your **local** calendars and
 > lists.
-
-> **Screen-reader note:** The status of the last reconciliation (time,
-> success or error) is shown in the synchronization settings and is announced
-> through a live region when it changes. Conflict dialogs are marked up as
-> dialogs and are fully operable by keyboard.
 
 ## Summary
 

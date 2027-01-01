@@ -1,0 +1,235 @@
+---
+title: "02 – Connecting Calendars and Task Lists"
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Aperio shows several sources at once. In this chapter you connect accounts
+and, if you like, create local calendars.
+
+## Adding an account
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+1. Open the **settings** and go to the **Accounts** section.
+2. Choose **Add account** and pick the right provider.
+3. Follow the provider-specific flow (see below).
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+1. Open the **Settings** tab and then **Manage accounts**.
+2. Choose **Add an account** below the list and pick the right provider.
+   **This device** is there too: it brings in the calendars already on your
+   phone.
+3. Follow the provider-specific flow (see below).
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+1. Tap **Menu**, then **Settings**, then **Accounts**.
+2. Tap **Add an account** and choose the provider under **Kind**.
+3. Fill in the fields, check them with **Test connection** and tap **Add**.
+
+Google, Microsoft 365 and Webex sign you in on a web page, which the tablet
+cannot open. Add such an account on the computer or the phone: with encrypted
+sync it arrives on the tablet already signed in.
+
+</TabItem>
+</Tabs>
+
+## The providers at a glance
+
+| Provider | Sign-in | What you get |
+|---|---|---|
+| **Google** | Browser sign-in (OAuth) | Calendars, tasks, contacts |
+| **iCloud / CalDAV** | Username + **app-specific password** | Calendars, tasks, contacts |
+| **Microsoft 365 / Outlook** | Browser sign-in (OAuth) | Calendars, contacts |
+| **Exchange (EWS)** | Username + password | Calendars, tasks, contacts |
+| **Vikunja** | API token + server address | Tasks only |
+| **Todoist** | API token | Tasks only |
+
+> **Google:** For now this requires your own **OAuth credentials** (client
+> ID + client secret) from the Google Cloud Console, created once — Aperio
+> does not ship a verified Google registration yet. The detailed
+> step-by-step guide lives at
+> [Connecting Google (OAuth guide)](/guides/google-oauth/).
+
+> **iCloud:** Apple requires an **app-specific password** (create one in
+> your Apple account under "Sign-In & Security"), **not** your regular Apple
+> password.
+
+> **Contacts-only (CardDAV):** A CardDAV-only server with no calendars
+> (e.g. Synology Contacts) can also be added under **iCloud / CalDAV** —
+> just enter its server address. Aperio detects that it only has contacts
+> and leaves the calendar/task sections empty.
+
+> **Vikunja / Todoist:** Create the API token in the developer or
+> integration settings of the respective service and paste it here.
+>
+> For Vikunja, give the token **full access**. Vikunja 2.4 added permissions
+> of its own for its newer interface, among them **users search** under
+> *Projects*, which Aperio needs to list the people a task can be assigned
+> to. Vikunja never adds a new permission to an existing token, so a token
+> made before your server ran 2.4 lacks it, even with everything ticked back
+> then. Aperio then says so in the task editor's *Assigned to* field. Create
+> a new token and enter it in the account's settings.
+
+## Creating a local calendar
+
+You don't need an account to get started. Local calendars and task lists
+live only on your device (and, if set up, are reconciled through your own
+[synchronization](/guides/tutorial/09-synchronization/)).
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+1. At the bottom of the **sidebar**, click the matching add button:
+   **+ New calendar**, **+ New task list** or **+ New address book**.
+2. In the dialog, enter a **name** and, for a calendar or an address book,
+   optionally a **color** (color label), then confirm. You give a task list
+   its color afterwards from its menu.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Calendar:** In the **Calendar** tab open **Calendars**, type the name into
+  **New calendar** and press the button of the same name.
+- **Task list:** In the **Tasks** tab open **Task lists**, type the name into
+  **New list** and press the button of the same name. With more than one
+  account you also choose which one the list belongs to.
+- **Address book:** In the **Contacts** tab open **Address books** and add it
+  under **New address book**.
+
+You choose the color (color label) afterwards: for a calendar with **Manage**,
+for a task list with **Manage list**, for an address book when you edit it.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+The tablet cannot create calendars, task lists or address books. Create a
+calendar or a task list on the computer or the phone: it arrives on the tablet
+with the next sync. Address books are not shown on the tablet.
+
+</TabItem>
+</Tabs>
+
+> **Colors come from color labels:** The color of a calendar or list is
+> bound to a color label. If you later recolor a label, every calendar bound
+> to it changes too. You manage color labels in the settings.
+
+## Managing multiple accounts
+
+You can connect as many accounts as you like at the same time – even
+several from the same provider (e.g. two Google accounts). Each source has
+its own name and color and can be shown or hidden individually. That goes
+for this device only, and it does not remind you of the events of a hidden
+calendar. Tasks remind you from a hidden list too.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+All sources are in the **sidebar**. There you show and hide them with their
+checkbox, or with the `Space` key.
+
+> **Screen-reader note:** In the sidebar, accounts, categories (calendars /
+> tasks / contacts) and the individual lists form a tree. Move up and down
+> with the arrow keys; expand and collapse levels with left and right. Reach
+> the context menu (Rename, Color, Members, Delete) with the Application
+> key. The add buttons (**+ New calendar** etc.) sit below the tree and are
+> reachable with `Tab`.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+The calendars are in the **Calendar** tab under **Calendars**, the task lists in
+the **Tasks** tab under **Task lists**. Each row is a switch that shows or hides
+the source.
+
+> **Screen-reader note:** Each row is one stop. **Manage** or **Manage list** is
+> among its **actions** too: with VoiceOver swipe up or down, with TalkBack open
+> the actions menu.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Tap **View** and then **Calendars and task lists**. There you choose what the
+tablet shows.
+
+</TabItem>
+</Tabs>
+
+### Editing an account
+
+Server URL, endpoint, username, password or token can all be changed later
+without re-adding the account.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+In **Settings → Accounts**, select the entry and choose **Edit**.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Open **Settings → Manage accounts** and choose **Edit** at the account. With a
+screen reader it is also among the row's actions.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Open **Menu → Settings → Accounts** and tap the account. Its form opens. If the
+tablet does not have the password of an account, the list says so, and you enter
+it in the same form.
+
+</TabItem>
+</Tabs>
+
+The form is the same one the account was added with, prefilled with the stored
+values — **password and token fields come back empty, and empty means "keep
+the stored one"**. Where the provider supports it, **Test connection**
+probes the new values (using the stored credential if you left the field
+blank) before you save. One limit: an optional stored password cannot be
+**removed** through an edit — blank always keeps it; to shed one entirely,
+delete and re-add the account.
+
+The changes synchronize: the new configuration reaches your other devices
+with the next sync round, and a changed password or token travels too when
+**end-to-end encryption** is enabled (see the synchronization chapter) — the
+other devices switch over without any re-entry. The sign-in identity of a
+Google/Microsoft/Webex account (the OAuth client) is not edited here; on the
+computer and the phone, use **Reconnect** for that.
+
+### Renaming an account
+
+You can change an account's display name at any time.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Either select the entry in **Settings → Accounts** and press **F2**, or open the
+**account row's context menu in the sidebar** (Application key → "Rename").
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Open **Settings → Manage accounts** and choose **Rename** in the account's row.
+A field opens there: type the new name and save.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Open **Menu → Settings → Accounts**, tap the account, change **Display name** and
+tap **Save**.
+
+</TabItem>
+</Tabs>
+
+The new name syncs across your devices; the local account can be renamed
+this way too.
+
+## Summary
+
+You have connected accounts and/or created local lists. Now let's create
+events.

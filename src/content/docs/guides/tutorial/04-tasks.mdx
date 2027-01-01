@@ -1,0 +1,840 @@
+---
+title: "04 – Tasks"
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+In this chapter you create tasks, assign them to lists, schedule them into
+your day or week, and work through them.
+
+## Creating a task
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+1. Press `Alt+N` in any view, or choose **New task** in the toolbar. The quick
+   dialog **Quick add task** opens. `Alt+Shift+N` opens the full form right
+   away. Your tasks are in the task view: **Tasks** in the toolbar, or `Ctrl+6`.
+2. Enter a **title**. Aperio offers earlier entries with that name: the arrow
+   keys choose one, `Enter` accepts it. From the quick dialog, the full form
+   then opens, already filled.
+3. **Create** saves the task. **More details …** opens the full form with what
+   you have entered so far.
+
+In the day, week or month view, the day selected there is already filled in as
+the **planned day**; in the agenda, the day of the selected entry. In the task,
+contacts and year views and in the backlog list the day stays empty, and the
+task lands in the backlog.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+1. Open the **Tasks** tab and tap **New task** at the top. With VoiceOver you
+   can also double-tap with two fingers there. A short form opens.
+2. Enter a **title**. Aperio lists earlier entries with that name below the
+   field. Tap one, and the full form opens, already filled.
+3. **Create** saves the task. **More details …** opens the full form with what
+   you have entered so far.
+
+On the **Tasks** tab the day stays empty, and the task lands in the backlog. For
+a task on a certain day, go to the **Calendar** tab: **New task** in the day
+view plans it for the day shown. In the week and month views and in the agenda,
+every day's heading has **New task** among its actions; by touch, hold the
+heading.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+1. In **Tasks**, tap **New task** at the top right. The full form opens. The day
+   stays empty, and the task lands in the backlog. For a task on a certain day,
+   tap **New event** in **Day** or **Week** instead, and choose **Task** at the
+   top of the form. It is then planned for the day shown; in the week for today,
+   or for the first day of the week if today is not in it.
+2. Enter a **title**. The tablet does not offer earlier entries.
+3. Tap **Save** at the top right.
+
+</TabItem>
+</Tabs>
+
+**What an earlier entry brings along:** When you accept one, the rest of the
+editor fills from it — the length or the priority and effort, the repetition,
+the description, the reminders, and the **task list** (for an event, the
+**calendar**) it was filed under. **The day stays as it was:** that is what
+makes this a new entry. And if you picked a list or calendar yourself in the
+quick-add before accepting the offer, **your pick stays** — an older entry does
+not overrule a choice you just made. What counts as a pick is what the picker
+shows when you accept the offer, if it differs from what the dialog suggested;
+just moving through the list does not count. If the same name exists in a list
+or calendar you can write to, that entry is offered first. An offer that only
+comes from a read-only calendar or list says "read-only", and on accepting it
+the editor says where the new entry goes instead.
+
+Besides the title, everything is optional:
+
+- the **task list** it is stored in,
+- a **planned day** (**Scheduled for**) and a **deadline** (**Due by**), each
+  with a time if you like. You can take them away one by one: **Remove the
+  time** strikes just the time and leaves the day standing, **Clear scheduled
+  day** and **Clear deadline** clear the whole entry,
+- a **priority**,
+- a **description**,
+- a **color label**,
+- for collaborative lists (e.g. Todoist), an **assignee**.
+
+## Completing and editing
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **Mark as done:** Select the task and check it off with `Space`; pressing
+  again unchecks it. With the mouse, click the circle in front of it.
+- **Edit:** Open it with `Enter` or a **double-click**. A single mouse click
+  only **selects/focuses** the task, so you can pick one without the editor
+  popping open.
+- **Delete:** Press `Delete`, or choose **Delete** in the context menu. The key
+  also works in the day, week and month views and in the backlog list; Aperio
+  asks first.
+- **Change the status or priority quickly:** Right-click the task, or press the
+  Menu key (`Shift+F10`), for a context menu with **Status** and **Priority**
+  submenus. Either changes in a single click without opening the editor; the
+  current value carries a check-mark.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+With a screen reader, most of this is among the task's **actions**: with
+VoiceOver swipe up or down on it, with TalkBack open the actions menu. By touch,
+hold the task, and the same actions open as a menu.
+
+- **Mark as done:** Choose **Complete** among the actions, or tap the circle in
+  front of the task. **Reopen** unchecks it.
+- **Edit:** Tap the task.
+- **Delete:** Choose **Delete** among the actions. Aperio asks first.
+- **Change the status or priority quickly:** **Status** and **Priority** are
+  among the actions, and each opens a second menu. You do not have to open the
+  editor for it.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+- **Mark as done:** Tap the box in front of the task; another tap unchecks it.
+  On the hour grid the box does nothing, as there is no room for a finger: open
+  the task there and change its **Status**.
+- **Edit:** Tap the task, and **Save** at the top right when you are done.
+- **Delete:** Open the task and tap **Delete** at the end of the form. Aperio
+  asks first.
+- **Change the status or priority:** Open the task. Both are fields of the form.
+
+</TabItem>
+</Tabs>
+
+When a task is done, the **completion date** is recorded and shown — in the task
+list a finished task displays *“Completed: \<date>”* in place of its due date,
+and the editor shows a *“Completed on”* line. It syncs both ways with every
+provider (Apple Reminders, Google, Vikunja, Exchange, Todoist). Of Todoist you
+see the tasks completed in the last 30 days.
+
+Some tasks cannot be deleted. If a task is in a list Aperio cannot edit, Aperio
+says so and deletes nothing; it can then only be deleted at the provider. If it
+is only a future occurrence of a repeating task, Aperio deletes nothing either:
+delete the task itself. The way there is under [Recurring
+tasks](#recurring-tasks).
+
+> **Tasks you can only read:** If a task is in a list Aperio cannot edit, its
+> menu offers only **Edit** and **Copy to …**. A subtask moves with its parent
+> task, so its menu has no entry for moving.
+
+> **Two levels instead of three:** Under *Settings → Tasks* you can switch the
+> whole app to a **two-level** priority system: a task is either **important** —
+> on the computer marked with a **star** — or normal, and normal carries no mark
+> at all. The editor then shows a single field **Important**, and the task's
+> menu a single entry for it. Priorities coming from providers with more levels
+> read as normal unless they are the top one. Nothing is rewritten: switch back
+> and low / medium / high are all still there, on every device (the setting
+> itself syncs).
+
+> **Priority & providers:** Every provider keeps a task's priority except
+> **Google Tasks**, which has no priority field of its own — a priority you set
+> on a Google task isn't stored on Google's side and reads back as *Medium*
+> after the next sync. Local lists, Apple Reminders / CalDAV, Exchange,
+> Vikunja and Todoist all keep it.
+
+> **"In progress" & providers:** Only providers with a real intermediate status
+> store **In progress**: **local** lists, **Apple Reminders / CalDAV**
+> (`IN-PROCESS`), **Exchange** and **Vikunja** (as its percentage done).
+> **Google Tasks and Todoist** only know *open / done* — setting a task there to
+> *In progress* falls back to *open* on the next sync. For those providers the
+> automatic **schedule-to-today** that a started task would otherwise trigger is
+> skipped too (it can't be remembered as "started" anyway). Scheduling it
+> **yourself** (see [Scheduling tasks](#scheduling-tasks)) still works exactly
+> as before. In the **status cycle** (see *Check-off behaviour*) the check-off
+> skips the *In progress* step for these providers: the cycle runs *open →
+> completed → open*, so checking off isn't trapped at *open*.
+
+> **Check-off behaviour:** By default checking off flips between *open* and
+> *completed*. Under **Settings → Tasks → Check-off behaviour** you can switch
+> to a status cycle instead: each check-off steps *open → in progress →
+> completed → open*, so the "in progress" state is reachable by checking off,
+> without opening the editor.
+
+> **Hiding completed tasks:** Checked-off tasks move into a collapsed **Done
+> (N)** group at the bottom of the list, so your open tasks stay uncluttered.
+> The group shows the count. It opens and closes like every other group (see
+> [Grouping the list](#grouping-the-list)).
+
+Some lists are divided into **sections**. This is where you manage them, and how
+you move a task to another section or another list:
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **Add, rename, delete a section:** You can do this in three places — whichever
+  is closest to hand: the section header's **⋮ menu** (or right-click /
+  `Shift+F10`) in the task view, a task list's **context menu in the sidebar**
+  (*Add section*), or the **Section** field in the task dialog.
+- **Give a section a color:** in the task dialog when you add or edit a section,
+  or right on the section header in the task view, via right-click or the **⋮**
+  button.
+- **Move a task:** Pick another **Section** or **List** in the task dialog, or
+  press `Shift+M` for the Move/Copy dialog. The context menu has it as **Move to
+  …** and **Copy to …**. If you leave the list as it is there and pick another
+  section, the task only changes its section.
+- **With the mouse (drag & drop):** Drag a task onto a **section header** (in
+  the task view) or onto a **list in the sidebar** to move it there; drag an
+  **event** onto a **calendar in the sidebar**. For keyboard and screen-reader
+  use, the Move/Copy dialog (or the Section field) remains the way.
+- **Duplicate a task:** `Ctrl+D`.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Add, rename, color, delete a section:** On the **Tasks** tab, tap **Task
+  lists**, then **Manage list** beside the list; with a screen reader it is
+  among the list's actions. The sections are under the heading **Sections**.
+- **Move a task:** Pick another **Section** or **List** in the editor, or choose
+  **Move / copy** among the task's actions. If you leave the list as it is there
+  and pick another section, the task only changes its section.
+- **Duplicate a task:** **Duplicate** is among its actions.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+- **Move a task:** Open it, pick another **Section** or **List**, and tap
+  **Save**.
+- Adding, renaming, coloring and deleting sections, and copying or duplicating a
+  task, is only possible on the computer and the phone.
+
+</TabItem>
+</Tabs>
+
+> **Section colors:** Task sections can carry their own color. Tasks **without**
+> their own color take on their section's color; moving such a task into another
+> section recolors it automatically. Order: task's own color → section → task
+> list.
+
+> **Creating, renaming, deleting sections** works on **local** lists and on
+> **Todoist** and **Vikunja**. The change is made at the provider. A section's
+> **color** always stays local: you can set it for any section (including
+> Todoist/Vikunja, which have no section-color of their own) and it's never sent
+> to the provider. Before a section is deleted, Aperio asks and says what
+> happens to its tasks: Todoist deletes them with it, elsewhere they stay in the
+> list.
+
+> **Moving tasks between sections** works for local lists, for Todoist, and for
+> Vikunja (0.24+). The subtasks in the same list go along. Pick **No section**
+> to pull a task out of its section entirely; on Vikunja that files it into the
+> default bucket, since Vikunja keeps every kanban task in a bucket. When a
+> Vikunja column has a task limit and is full, Vikunja takes no more tasks
+> there; Aperio says so, and the task stays where it was.
+
+> **Where sections show:** In the **task view**, the list and section appear as
+> groups of their own (Backlog → list → section) — including inside the
+> **Backlog** group, so a list's buckets (e.g. a Vikunja project's *To-Do /
+> Doing / Done*) are visible even when nothing is scheduled. A section is only a
+> grouping; a task's **status** (open / done) is independent of which section
+> it's in.
+
+> **Moving to another list:** When you pick another list in the editor, the
+> **Section** field offers the new list's sections; the one you pick arrives
+> with the task and its subtasks. The same goes for a section you pick when
+> moving the task in another way. Moving and copying take all subtasks along,
+> also the ones below them and those in other lists of the same account; only
+> what is being deleted stays behind. A duplicate stands beside the task without
+> its subtasks. If the provider creates the task but drops part of it — its
+> people, its section, its parent task or its done status — the move still
+> finishes: the original goes, and Aperio tells you what is missing and why. Set
+> the people, section or status again in the editor, a little later if the
+> provider was busy. A subtask without its parent task then stands on its own in
+> the list. If a subtask fails after the task itself has moved, Aperio first
+> says what happened to the task, then the error. If Aperio is closed while a
+> task with subtasks is moving to a list of an account, it finishes the move
+> after the next start.
+
+## Grouping the list
+
+You can group the task view in two ways, with **Group by**:
+
+- **State** (default): tasks are grouped by when they're due — **Overdue** (a
+  planned day already past), **Today**, the **Backlog** (no planned day, still
+  sub-grouped by list → section), **Upcoming** (tasks planned for a fixed future
+  day, plus deferred tasks waiting to resurface — soonest first), **Done**, and
+  **Cancelled** (tasks you've cancelled — kept out of the active groups, at the
+  very end). Done, Upcoming and Cancelled start collapsed.
+- **List**: every open / in-progress task is grouped under **its own list** (and
+  sections), regardless of whether it's scheduled, in the backlog, or deferred —
+  one place per list. **Done** still sits separately at the bottom, exactly as in
+  the State grouping. There is no separate Upcoming group here; deferred tasks
+  simply appear in their list.
+
+The choice is remembered **per device**.
+
+> **Overdue and the day-start review.** A task lands in **Overdue** on its
+> **planned day** alone — the deadline does not put it there. The review at the
+> start of the day asks about the two separately: missed **deadlines** first,
+> then plans that **slipped**. A task shows up in one section, never both. When
+> both of its dates lapsed on the same day, it is the **deadline** section that
+> asks — and answering *Deadline today* there moves the planned day up as well,
+> so the task really is settled and does not stay behind in Overdue.
+
+> **What the day start does on its own.** First, every open task of yours or
+> nobody's in the lists you show whose **deadline is today** gets today as its
+> planned day, unless it
+> still has open subtasks. Then the lists that carry lapsed tasks over on their
+> own move them to today or to the backlog. A task the first step looks after
+> never goes to the backlog this way, not even along with its parent: it goes
+> to today. A task that still has open subtasks moves as usual. A repeating
+> task whose provider cannot move a single occurrence (on the iPhone, one in
+> Reminders, say) does not move on its own: you are asked about it, and
+> **Today** takes it to its first occurrence from today on. Lists you can only
+> read are left out. If you choose **Today**,
+> **Tomorrow** or **Backlog** on a row yourself in the day-start review, all
+> its open subtasks go along when its list has **Couple parent and subtask
+> status** on (**Settings → Tasks**), someone else's and those planned for a
+> later day too; **All to today** and **All to backlog** take along only
+> subtasks that are yours or nobody's.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **Group by** is a selector in the header of the task view.
+- **Open and close groups:** Each group is a row of its own in the task tree,
+  and you reach it with the arrow keys. `Enter`/`Space` (or Right/Left arrow)
+  expands or collapses it — just like Right/Left does with a task that has
+  subtasks. Aperio remembers whether Done, Upcoming and Cancelled are open.
+- **Remind me later:** If now is not a good time for the review, this button
+  closes it and brings it back after four hours. Aperio has to be running then.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Group by** is at the top of the **Tasks** tab, with the two choices
+  **State** and **List**.
+- **Open and close groups:** Tap the heading of a group. A screen reader can
+  jump from one heading to the next. A task with subtasks has the entry for
+  opening and closing them among its actions. Aperio remembers whether Done,
+  Upcoming and Cancelled are open.
+- **Remind me later:** If now is not a good time for the review, this button
+  closes it and brings it back after four hours. A notification tells you then,
+  even while Aperio is closed.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+- **State** and **List** are buttons you tap in **Tasks**.
+- **Open and close groups:** Tap the heading of a group. After a new start of
+  Aperio, Done, Upcoming and Cancelled are collapsed again.
+- **No day-start review:** The tablet does not ask about missed tasks, and it
+  does not carry any over by itself. Your computer and your phone do that, and
+  the tablet shows what has changed.
+
+</TabItem>
+</Tabs>
+
+## Scheduling tasks
+
+Aperio distinguishes between tasks with and without a fixed date:
+
+- **Backlog:** Tasks without a **scheduled day** collect here — including
+  ones that have a deadline but no fixed work day.
+- **Schedule:** Give a task a scheduled day to schedule it firmly.
+- **Auto-schedule to today:** Setting a backlog task to **"In progress"**
+  schedules it for **today** automatically — you've started the work after
+  all. (Can be turned off under *Settings → Tasks*.)
+- **Deadline:** A task with a deadline shows up in the calendar as a **due
+  marker** on its deadline day ("due by …") — a single point, not a bar spanning
+  every day until then. As long as no work day is set, it **also stays in the
+  backlog**, so you can give it a concrete work day.
+
+This is how you schedule a task:
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **Plan:** Press `Shift+D` on the focused task, or choose **Plan** in its
+  context menu (right-click or `Shift+F10`). Take one of the days offered, or
+  enter another one and choose **Apply**. **Move back to backlog** takes the day
+  away again.
+- **With the mouse:** Drag the task onto a day in the week planner.
+- **Backlog list:** The **week and month views** show a fixed **Backlog** list
+  **to the left of the grid**, with every unscheduled task and every task with a
+  deadline. Drag a task from there onto a day to schedule it — or drag a
+  scheduled task back onto the list to return it to the backlog. Without a
+  mouse: focus a task in the list and press `Shift+D`, or use the context menu.
+  Drag the list's **right edge** to resize it (the width is saved) — the view
+  beside it adjusts accordingly.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Plan:** Choose **Plan** among the task's actions; by touch, hold the task
+  for them. Tap one of the days offered, or choose a **Custom date** and tap
+  **Apply**. **Move back to backlog** takes the day away again.
+- **Backlog:** It is a group on the **Tasks** tab. The calendar on the phone has
+  no backlog list beside it.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+- **Schedule:** Open the task and tap the line **Scheduled for**. Tap a day in
+  the month, or one of the days offered below it, then **Save**. **Clear
+  scheduled day** in the same place takes the day away, and the task is back in
+  the backlog.
+- **Backlog:** It is a group in **Tasks**. The calendar on the tablet has no
+  backlog list beside it.
+
+</TabItem>
+</Tabs>
+
+## Projects: a parent task with its own subtasks
+
+When a task has its own **subtasks**, Aperio treats the parent as a **project**
+and shifts the day-to-day work onto the subtasks:
+
+- **The parent stops nagging.** As long as the project still has open subtasks,
+  the **day-start review never asks you about the parent's missed deadline** —
+  you work the project through its subtasks. The parent simply keeps its
+  **deadline**, shown as a due marker on its deadline day in the planner. It is
+  never auto-pinned to today. Only a planned day you gave the parent itself
+  moves on, like any other task's, once it has passed. Where its list carries
+  lapsed tasks over on its own and has **Couple parent and subtask status** on,
+  its open subtasks that are yours or nobody's go along, even those with a day
+  of their own; where the list asks you, your choice on the parent's row works
+  as described under *What the day start does on its own* above.
+- **Plan the subtasks, not the parent.** Give each subtask its own day. A dated
+  subtask then appears as its **own entry** in the calendar, labelled with its
+  parent ("subtask of …"); on the computer and the phone it is also marked with
+  a leading **"↳"**. In the backlog list on the computer, a subtask that carries
+  its own deadline shows too, under **This week**, **Next week** or **Other**.
+  So the day-start review only ever asks you about the **subtask due that day**,
+  not the whole project.
+- **Closing the project.** Once **every** subtask is done (or cancelled), Aperio
+  completes the parent too. That also happens when you delete the last open one,
+  and if you add another later, the project goes on. With **Couple parent
+  and subtask status** turned off (**Settings → Tasks**), the parent returns to
+  the day-start review instead, so you can close it out yourself.
+
+A term paper (deadline in three weeks, a growing list of subtasks spread across
+the days) therefore plans itself through its subtasks, while the parent quietly
+holds the final deadline and stays out of your way until the work is finished.
+
+## Recurring tasks
+
+Like events, tasks can recur (daily, weekly, monthly, yearly). When you
+check off a recurring task, Aperio automatically creates the next due date.
+
+> **When the series ends:** a repeat can end **never**, stop **after a number**
+> of turns, or run **until a date**. A number counts the turn the task stands on
+> now, and every tick lowers it, so the editor shows how many are left. Turns
+> you missed count too. After the last one the task stays done. As with the
+> other fields, an end mode is only offered where the list can store it.
+
+> **Plan and deadline:** if a task has both a scheduled day and a deadline,
+> they stay as far apart on every turn. What you plan for Monday and have to
+> finish by Friday is due on Friday next week too.
+
+> **Moving one turn to another day:** the next turn counts from the day this one
+> was meant for. If a task comes up every two weeks on Friday and you take it
+> along to Monday, it still comes back on the Friday after next. That holds when
+> the day start carries it over, when you drag it, and when you move it with
+> "Plan". If you take it so far that it would have come up again by then, those
+> turns are done along with it: the next one comes after the new day. If a task
+> has only a deadline, the repeat counts from the deadline, and a day you plan it
+> for is for this turn alone. If you change the scheduled day or the deadline in
+> the editor, the repeat counts from the new day. **Vikunja** and **Exchange**
+> count on themselves, from the day that is set there.
+
+> **When you have missed days:** the next turn is the **last one that was
+> due** — not the next of the days you missed, and not the first one still
+> ahead. A daily task left for a week is therefore back in step after **one**
+> tick: yesterday's dose checked off this morning leaves today's, and only
+> today's. For a monthly task — rent on the 1st, July's paid on 2 August — the
+> next turn is **1 August**: a day overdue, but there, instead of a whole month
+> falling away in silence. Catching up never costs more than **one** extra tick.
+>
+> The task you ticked stays on **the day it was planned for**, so each day in
+> the calendar keeps its own turn instead of everything piling onto the day of
+> the tick.
+
+> **In the calendar:** A recurring task with a **scheduled day** now shows on
+> **every** planned day in the calendar — like a recurring event — not just its
+> next turn. Only the **current** instance is interactive; the future days are
+> read-only previews. Check one off, reschedule or edit it from the current
+> instance — completing that advances the whole series. This applies to
+> **scheduled** recurrences that count **from the task's date**; *from
+> completion* and *resurface-in-backlog* recurrences can't be projected ahead,
+> so they still show only on their next day.
+
+> **A planned block:** alongside a time you can give an **until**. The task
+> then occupies its hours on the grid the way an event does, instead of sitting
+> at a point — and is announced that way too ("09:00 to 10:30"). The field
+> appears only in lists whose source can store an end: **local**, **CalDAV**,
+> **Vikunja** and **Todoist**. The rest have nowhere to put one, so it is not
+> offered there.
+>
+> **Times of day & providers:** not every service can store a **time** on a
+> task. **Google Tasks** and **Exchange** keep whole days: a time used to be
+> accepted, dropped by the server, and silently gone after the next refresh. In
+> those lists the editor no longer offers a time at all, and says why. If a task
+> already has a time and you save it into such a list, Aperio asks first whether
+> to save it without the time; the same goes for the times of its subtasks,
+> which move along. Aperio asks the same when you move or copy it there in any
+> other way. If you drag a task onto the hour grid on the computer there, the
+> **day** is taken — and the announcement says so.
+>
+> **Recurrence & providers:** Whether — and how much of — a recurrence can be
+> stored depends on the provider. The editor only appears where the list can
+> store it, and **fields the provider can't do cannot be filled in**: they are
+> greyed out or missing (rather than being dropped silently on save). **Local**
+> lists and **Apple Reminders / CalDAV** (`RRULE` in the VTODO) support full
+> recurrence; **Exchange** too — only without a **yearly interval** (yearly
+> works as "every year" but not "every 2 years"). **Vikunja** stores simple
+> repeats — *daily*/*weekly* (with an interval, e.g. "every 2 weeks") and
+> *monthly* — but has no *yearly*, no **weekday picker**, no fixed **day of
+> month** (it repeats on the due date's day) and no **end date**; you cannot
+> fill in those fields there. For **Google Tasks** and **Todoist** the
+> recurrence editor isn't shown at all: Google Tasks doesn't store a repeat, and
+> Todoist's are sentences that Aperio doesn't read.
+>
+> **Repeats made in Todoist:** A task you have repeat in Todoist stands on its
+> next day in Aperio. Check it off and Todoist moves it to the next one its
+> rule names. The rule stays, even if you change the day in Aperio.
+
+Not every chore repeats on a fixed calendar day — some come back **when
+they're needed** and should reappear in the **backlog** as a reminder rather
+than landing on a date. The recurrence editor has two extra choices for this:
+
+- **Next instance** — *Schedule on a day* (the classic behaviour) or
+  *Resurface in the backlog*, where the next turn is undated and simply shows
+  up in the backlog again.
+- **Counts from** — *From the task's date* (advance from the due date, as
+  before) or *From completion* (advance from the day you actually finished it).
+
+With *Resurface in the backlog* you can set the interval to **0** — *straight
+back into the backlog on completion*. You can also give one or more **Fixed
+dates** (month + day); these drive the schedule instead of the
+daily/weekly/monthly interval. Two examples:
+
+- **Empty the dishwasher** — *Counts from: From completion*, *Next instance:
+  Resurface in the backlog*, interval **0**. Check it off and it's instantly
+  back in your backlog, ready for next time.
+- **Swap summer / winter shoes** — add the **Fixed dates** *1 April* and
+  *1 October* with *Resurface in the backlog*. It reappears around each date
+  every year instead of on a fixed interval.
+
+> **The "Upcoming (N)" group:** A backlog task set to resurface on a future date
+> doesn't clutter your active backlog until then — it waits in a collapsed
+> **Upcoming (N)** group at the bottom of the task view, next to **Done**, with
+> each task showing its resurface date (*"Resurfaces: …"*). A future resurface
+> date is a gentle reminder, not a deadline, so it never triggers the "missed
+> tasks" prompt.
+
+> **On-demand recurrence & providers:** *Resurface in the backlog*, *from
+> completion* and *fixed dates* aren't part of any provider's own recurrence,
+> so Aperio carries them itself and **creates the next instance for you on
+> every list** — a provider can't. On a **shared plain-text list** (Vikunja,
+> Todoist, Google Tasks) the extra data rides a small **managed block**
+> appended to the task's description, marked *"⚙ Aperio · please don't edit"*:
+> leave it untouched — Aperio strips it back out so your description stays
+> clean. On **CalDAV and Exchange** it rides an invisible
+> custom property instead, so nothing shows in the description at all. The
+> **reminders of the iPhone** under **This device** are repeated by Apple
+> itself. It cannot store these three: Aperio says so and changes nothing. Every
+> other repeat arrives there; the task needs a date for it.
+
+This is how you get from a preview to the current task, and how you bring a
+waiting task back sooner:
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **From a preview to the current task:** A preview shows a ↻ in place of the
+  checkbox and is announced *"recurring, planned"*. Choose **Go to the current
+  task** in its context menu (right-click or `Shift+F10`). The calendar jumps to
+  the day the real task sits on and selects it. If that day is in another week
+  and you show calendar weeks, Aperio names the week too. There you check the
+  task off, or press `Delete` to delete it. You can also delete it in its
+  editor.
+- **Bring a task back from "Upcoming":** Right-click it (or `Shift+F10`) and
+  choose **Bring to backlog** to pull it into the active backlog now.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **From a preview to the current task:** A preview shows a ↻ in place of the
+  checkbox and is announced *"recurring, planned"*. Choose **Go to the current
+  task** among its actions; by touch, hold the preview for them. The calendar
+  jumps to the day the real task sits on, and the focus is on it. If that day is
+  in another week and you show calendar weeks, Aperio names the week too. There
+  you check the task off or delete it with its actions. You can also delete it
+  in its editor.
+- **Bring a task back from "Upcoming":** Choose **Bring to backlog** among its
+  actions to pull it into the active backlog now.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+- **From a preview to the current task:** The box of a preview does nothing. Tap
+  the preview, and the task itself opens. There you change its status or delete
+  it.
+- **Move one turn only:** Use **Plan** on the computer or the phone for that. If
+  you change the scheduled day in the form on the tablet, the repeat counts from
+  the new day.
+- **Bring a task back from "Upcoming":** That is only possible on the computer
+  and the phone.
+
+</TabItem>
+</Tabs>
+
+## Members and assignments
+
+For shared lists (e.g. Todoist) you can **manage members** (invite, remove) and
+**assign a person** to individual tasks:
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **Manage members:** In the sidebar, open the context menu of the list
+  (right-click or `Shift+F10`) and choose **Manage members …**.
+- **Assign a person:** Open the task and choose under **Assigned to**.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Manage members:** On the **Tasks** tab, tap **Task lists**, then **Manage
+  list** beside the list; with a screen reader it is among the list's actions.
+  There you tap **Manage members**.
+- **Assign a person:** Open the task and choose under **Assigned to**.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+- **Manage members:** That is only possible on the computer and the phone.
+- **Assign a person:** Open the task and tap the line **Assigned to**.
+
+</TabItem>
+</Tabs>
+
+How many people a task can carry is the provider's answer, and the editor offers
+only what will still be there afterwards. **Vikunja** holds any number, so you
+can choose several people. **Todoist** holds exactly one, so there you get a
+single choice with "Nobody" as its first option: picking someone replaces the
+previous person instead of putting a second one beside them, which would be
+dropped on save. Change the list in the editor and Aperio clears the people: the
+new list has its own members, and the editor offers exactly those. Pick them
+there and save — they arrive with the task. Go back to a list you just left and
+the people you had there are back. When you move a task to another list without
+opening it, it arrives there unassigned, as do its subtasks. If somebody other
+than you was assigned, Aperio says so afterwards. Only Vikunja and Todoist lists
+carry assignees; everywhere else the field is not shown at all.
+
+### Letting Aperio assign you automatically
+
+When a list's backend knows who *you* are (**Vikunja** and **Todoist**), Aperio
+can keep ownership in sync. With **Settings → Tasks → "Assign shared-list tasks
+to me"** on (the default):
+
+- Setting an **unassigned** task to **in progress** or **done** assigns it to
+  **you**; reopening it removes **only your** assignment (a colleague's stays).
+- For a **recurring** task only the completed instance gets your name — the next
+  instance comes back **unassigned**, ready for whoever picks it up.
+- The **Done** group shows a split count, e.g. *"Done – 12 by me, 3 by others"*,
+  so you can see what you finished versus what teammates did.
+- The **day-start review** only ever offers tasks that are **yours or
+  unassigned**; a task assigned to someone else is left for them to handle.
+  When a list carries lapsed tasks to today or the backlog on its own, the
+  subtasks that move along are likewise only yours or unassigned — a
+  colleague's subtask keeps its day.
+- The **calendar views** (day, week, month) likewise show only tasks that are
+  **yours or unassigned** — a task assigned to someone else stays off your
+  calendar.
+
+Turn the toggle off to keep assignments fully manual.
+
+> **Vikunja – finding people:** In the **Manage members** dialog you search
+> for people. Vikunja matches a **username only exactly** (the full name,
+> case-insensitive) – a partial username is not enough. Partial matches work
+> only for the **display name**, and the **email** must again be exact. The
+> person must also have marked themselves **discoverable** in their Vikunja
+> settings (by name and/or by email). Vikunja deliberately offers no
+> "list all users". You change permissions (read / write / admin) afterwards
+> right in the member list.
+
+> **Screen-reader note:** Tasks are announced with title, status (done / open),
+> due date, priority and — if anyone is assigned — the **assignee** (in
+> **every** view: the task, week, day and month views, plus the backlog). In the
+> three-level system, the computer shows **high** priority as "!!!" too,
+> **medium** as "!!" and **low** as "!"; in the two-level one **important**
+> shows a star and everything else nothing at all. The **list and section** are
+> no longer repeated in each task's label — they come from the surrounding
+> **groups** (Backlog → list → section) you pass through on your way down the
+> list. Checking off is reported immediately as "done" or "open", without moving
+> the focus.
+
+## Quick dates
+
+Wherever you choose a day for a new task, Aperio makes four offers: today,
+tomorrow, the coming weekend, the start of next week. Each one says the date it
+will set, so you never have to accept one to find out what it was. In the
+quick-add they are behind the **Quick dates** button beside the date field; on
+the reMarkable they stand below the month. "Next week" follows the week start
+you chose under **Settings → General**.
+
+There is deliberately nothing to configure here. Four learnable buttons are
+worth more than a list nobody would maintain, and the date field beside them
+still takes any day at all.
+
+**Plan** offers the same four days.
+
+A task you leave dateless still goes to the backlog — the offers sit next to
+the field rather than filling it in for you.
+
+## Changes that have not arrived yet
+
+When a provider takes nothing right now, because it is busy, there is no
+connection or it wants you to sign in again, nothing you change in a task or
+create anew is lost: Aperio saves it on this device and sends it by itself as
+soon as the provider answers again. It says so when you save. The task shows
+your change at once, and its row says how things stand with it:
+
+- **not sent yet** – the change is waiting. You can still edit the task.
+- **not confirmed yet** – Aperio sent the change but got no clear answer. It
+  checks what has arrived and sends what is still missing.
+- **being deleted** – the provider does not know of your deletion yet. If you
+  save the task, it stays.
+- **waiting for your decision** – the same thing has changed at the provider
+  meanwhile, or the account has other settings than before. Aperio sends
+  nothing until you have decided. For a task you deleted it says **deletion
+  waiting for your decision**.
+- **saving failed** – the provider refused the change, all of it or a part.
+  The task shows again what the provider has.
+
+Creating, duplicating, copying, moving, editing, completing, rescheduling and
+deleting a task can wait like this, in the day start and with several tasks at
+once too. Creating, editing and deleting an event
+([chapter 03](/guides/tutorial/03-events/)) or a contact
+([chapter 05](/guides/tutorial/05-contacts/)) waits in the same way; each
+chapter says what cannot wait there. Changes to the lists themselves never
+wait: renaming calendars and address books at a provider, creating, renaming or
+deleting task lists and sections there, and managing members. The provider has
+to be reachable for these; otherwise nothing changes, and Aperio says so.
+
+A **new task** that waits is in its list at once, with its subtasks. You can
+edit it and complete it like any other, and unlike one the provider already has,
+you can move it to another list even now. If you delete it before it was sent,
+nothing goes out, not even a subtask that still waited below it. If the provider
+gave no clear answer when it was created, Aperio checks there, so that you do
+not get it twice. In CalDAV and Exchange accounts it recognizes the task for
+certain. If all it finds in another account is one with the same title and other
+content, it asks you. If the provider refuses it, it is only in the list of
+pending changes from then on. It gets a notification sound of its own once it
+has arrived.
+
+A task whose **move to another list** waits stands in the new list at once, with
+its subtasks. In the old list Aperio hides it on this device; other devices show
+it there until the move has arrived. Each task has its own entry in the list of
+pending changes. If you discard one, its task is back in the old list, and the
+tasks above it stay there too, as do its subtasks that are still waiting to
+move. If the provider refuses a task, that one also stays in the old list with
+the tasks above it. If somebody else changes the task in the old list meanwhile,
+that change comes along. If you both changed the same field, your version counts
+in the new list, and Aperio asks you before it deletes the task in the old list.
+
+While the check-off of a **repeating task** waits, the task shows as completed.
+Its next due date appears once the check-off has arrived. If you reopen the task
+before that, none is created. If somebody else has completed the same due date
+meanwhile, the next one stays open. If you delete the task before its check-off
+has arrived, a provider that moves it on to the next due date by itself deletes
+the whole repeating task. If you move it to another list before that, the
+check-off goes with it: the task is completed in the new list, and its next due
+date appears there.
+
+After the check-off Aperio creates something else at the provider: the next due
+date or, where the provider moves the task on by itself, an entry under
+**Done**. If only this second step does not arrive, it waits and has its own
+entry in the list.
+
+### The list of pending changes
+
+On the computer and the phone, **Settings → Pending changes** shows everything
+that has not arrived yet, by account, and the last changes that had to wait and
+arrived. Each entry says what it changes, why it is waiting and when Aperio
+tries next. There you can:
+
+- **Try now**, without waiting for the pause to end. This also works for a
+  change that was refused.
+- **Discard** what you do not want after all. Aperio then shows the provider's
+  version again.
+- **Decide** where both sides changed the same thing: **Send my change** or
+  **Keep the provider's version**. The entry names both.
+- **Open task**, **Open event** or **Open contact**.
+- **Pause** an account and **resume** it later. While it is paused, Aperio
+  sends no waiting change there by itself; it is still shown and refreshed.
+
+When a waiting change arrives, fails or needs your decision, Aperio says so
+once. That includes what Aperio changes by itself, such as carrying tasks over
+to today in the morning.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **When Aperio is not in front:** A notification says what failed or needs you.
+  On Windows it opens the list.
+- **At a glance:** The button **External data** in the toolbar (`F5` presses it
+  from anywhere) says how many changes are pending and when Aperio tries again.
+  A number on it says how many failed or are waiting for you.
+- **When you quit Aperio:** It only sends changes while it is running. If
+  something is still waiting, it asks first.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **When Aperio is not in front:** A notification says what failed or needs you,
+  and opens the list.
+- **At a glance:** The button for refreshing and syncing at the top says how
+  many changes are pending and when Aperio tries again. A number on the
+  **Settings** tab says how many failed or are waiting for you.
+- **When you leave Aperio:** Sending goes on afterwards, see [Mobile
+  app](/guides/mobile/#pending-changes-while-aperio-is-not-open).
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+- **No list:** The tablet does not have this list. The row of a task and its
+  form say how things stand with a change, and Aperio sends it by itself as long
+  as it is open.
+- **No messages:** The tablet does not tell you when a change has arrived later,
+  has failed or needs your decision. Trying it again at once, discarding it or
+  deciding is not possible there.
+
+</TabItem>
+</Tabs>
+
+> **On this device only:** Your other devices see a waiting change once it has
+> reached the provider, and their list does not show it either. When you remove
+> an account, the question says how many changes have not arrived there yet;
+> they are then not sent any more.
+
+## Summary
+
+You can create, check off, schedule and repeat tasks, and assign them in
+shared lists. In the next chapter you'll set up your address book.

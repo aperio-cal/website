@@ -6,6 +6,9 @@ Aperio is fully operable by keyboard. In this chapter you learn the most
 important shortcuts. A complete list is in the
 [shortcut reference](/guides/keyboard-shortcuts/).
 
+These shortcuts are for the desktop app; on the phone you find the same things
+among an item's **actions**, see [Mobile app](/guides/mobile/).
+
 ## The most important shortcuts
 
 | Action | Shortcut |

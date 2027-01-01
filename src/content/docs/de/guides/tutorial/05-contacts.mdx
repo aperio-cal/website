@@ -2,8 +2,10 @@
 title: "05 – Kontakte"
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
 In diesem Kapitel richtest du dein Adressbuch ein, lernst, wie eine
-Telefonnummer sagt, welches Telefon sie ist, und siehst, woher die Geburtstage
+Telefonnummer sagt, welches Handy sie ist, und siehst, woher die Geburtstage
 kommen.
 
 Aperio führt Kontakte neben deinen Kalendern und Aufgabenlisten, aus denselben
@@ -17,29 +19,60 @@ Aus den Kontakten schöpft die Teilnehmerauswahl, wenn du jemanden zu einem
 Termin einlädst ([Kapitel 03](/de/guides/tutorial/03-events/)), und aus ihnen
 entstehen die **Geburtstagskalender**.
 
+Auf dem reMarkable gibt es keine Kontakte. Dieses Kapitel handelt von Aperio am
+Computer und am Handy.
+
 ## Der Überblick
 
-Öffne **Kontakte** in der Seitenleiste (am Telefon: den Reiter **Kontakte**).
 Die Liste ist nach Adressbuch gruppiert, die Anzahl der Einträge steht in der
-Gruppenüberschrift.
+Gruppenüberschrift. Die **Suche** greift in deine eigenen Adressbücher *und* in
+verbundene Verzeichnisse wie die Globale Adressliste – auch auf Personen, die in
+keinem deiner Bücher stehen.
 
-- `Eingabe` öffnet den ausgewählten Kontakt zum Bearbeiten.
-- `Einfügen` legt einen neuen an.
-- `Entfernen` löscht den ausgewählten Kontakt (mit Rückfrage).
-- Die Kontextmenü-Taste oder `Umschalt+F10` öffnet sein Menü.
-- Die **Suche** greift in deine eigenen Adressbücher *und* in verbundene
-  Verzeichnisse wie die Globale Adressliste – auch auf Personen, die in keinem
-  deiner Bücher stehen.
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
 
-Am Telefon sind die Adressbücher **standardmäßig zugeklappt**: Du bekommst eine
-kurze Liste von Buch-Überschriften und klappst nur das auf, das du brauchst –
-so begräbt ein Firmenverzeichnis mit tausenden Einträgen nicht dein
-persönliches Buch. Jede Kontaktzeile trägt **Bearbeiten** und **Löschen** als
-Aktionen an der Zeile selbst.
+- **Die Kontakte öffnen:** Wähle **Kontakte** in der Symbolleiste oder drücke
+  `Strg+7`.
+- **Einen Kontakt anlegen:** Drücke `Einfügen` oder wähle **Kontakt
+  hinzufügen**.
+- **Bearbeiten:** `Eingabe` öffnet den ausgewählten Kontakt.
+- **Löschen:** `Entfernen` löscht den ausgewählten Kontakt (mit Rückfrage).
+- **Kontextmenü:** Die Kontextmenü-Taste oder `Umschalt+F10` öffnet es.
+- **Suchen:** Gib einen Namen oder eine E-Mail-Adresse in das Feld **Kontakte
+  durchsuchen** ein.
+- **Ein Verzeichnis anzeigen:** Wähle es in der Seitenleiste an.
 
-Ein Verzeichnis steht erst in der Liste, wenn du es anwählst: am Desktop in der
-Seitenleiste, am Telefon unter den Adressbüchern. Jedes Gerät merkt sich das für
-sich. Die Suche findet darin auch ohne das.
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Die Kontakte öffnen:** Tippe auf den Tab **Kontakte**.
+- **Ein Adressbuch öffnen:** Die Adressbücher sind **standardmäßig zugeklappt**:
+  Du bekommst eine kurze Liste von Buch-Überschriften und klappst nur das auf,
+  das du brauchst – so begräbt ein Firmenverzeichnis mit tausenden Einträgen
+  nicht dein persönliches Buch. Tippe auf eine Überschrift, um das Buch auf-
+  oder zuzuklappen.
+- **Einen Kontakt anlegen:** Tippe oben auf **Neuer Kontakt**. Mit VoiceOver
+  kannst du auch mit zwei Fingern doppeltippen.
+- **Bearbeiten:** Tippe auf den Kontakt.
+- **Löschen:** Tippe auf **Löschen** neben dem Kontakt (mit Rückfrage). Mit
+  einem Screenreader stehen **Kontakt bearbeiten** und **Löschen** unter den
+  Aktionen des Kontakts selbst.
+- **Suchen:** Gib einen Namen oder eine E-Mail-Adresse in das Feld **Kontakte
+  durchsuchen** ein.
+- **Ein Verzeichnis anzeigen:** Tippe auf **Kontaktbücher** und wähle es dort
+  an.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Auf dem Tablet gibt es keine Kontakte; du führst sie am Computer oder am Handy.
+
+</TabItem>
+</Tabs>
+
+Ein Verzeichnis steht erst in der Liste, wenn du es anwählst. Jedes Gerät merkt
+sich das für sich. Die Suche findet darin auch ohne das.
 
 > **Nur-Lese-Bücher.** Verzeichnisse – die Globale Adressliste, Google
 > Directory und „Weitere Kontakte", Microsofts „Vorgeschlagene Personen" – sind
@@ -62,12 +95,12 @@ sich. Die Suche findet darin auch ohne das.
   Bezeichnung: Privat, Dienstlich, Sonstige oder ein eigenes Wort.
 - **Geburtstag** und **Jahrestag**.
 - **Notizen**.
-- Ein **Foto**, das du aus einer Datei setzen kannst (am Telefon aus der
+- Ein **Foto**, das du aus einer Datei setzen kannst (am Handy aus der
   Fotomediathek) und wieder entfernen. Es ändert sich erst, wenn du den Kontakt
   speicherst; *Abbrechen* lässt das alte stehen.
 
-Ein Kontakt kann auch eine **Verteilerliste** sein: Setze den Haken bei *Dies
-ist eine Verteilerliste (Gruppe)*, und die Personenfelder weichen einem
+Ein Kontakt kann auch eine **Verteilerliste** sein: Setze den Haken bei
+*Verteilerliste (Gruppe)*, und die Personenfelder weichen einem
 Mitglieder-Editor – ein Mitglied pro Zeile, entweder
 `Name <adresse@example.com>` oder eine nackte E-Mail-Adresse. Fehlt einer neuen
 Zeile die Adresse, speichert Aperio nicht und nennt sie dir. Organisation und
@@ -89,10 +122,26 @@ Wert. Jede steht in ihrer eigenen Zeile, und davor steht eine **Bezeichnung**:
 Wählst du **Eigene …**, erscheint ein Textfeld – dann heißt eine Nummer eben
 *Ferienhaus* oder *Empfang*, wenn sie das ist.
 
-Am Desktop ist die Bezeichnung eine Auswahlliste oben in der Zeile. Am Telefon
-ist sie ein **Knopf**, der die Auswahl in einem Dialog öffnet; der Knopf sagt
-selbst, was gewählt ist – du hörst „Telefonnummer 2, Bezeichnung: Mobil", ohne
-irgendetwas zu öffnen.
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Die Bezeichnung ist eine Auswahlliste oben in der Zeile.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Die Bezeichnung ist ein **Knopf**, der die Auswahl in einem Dialog öffnet. Der
+Knopf sagt selbst, was gewählt ist – du hörst „Telefonnummer 2, Bezeichnung:
+Mobil", ohne irgendetwas zu öffnen.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Auf dem Tablet gibt es keine Kontakte; Bezeichnungen setzt du am Computer oder
+am Handy.
+
+</TabItem>
+</Tabs>
 
 Eine Zeile fügst du mit **Telefonnummer hinzufügen** an (bzw. *E-Mail-Adresse
 hinzufügen* / *Webseite hinzufügen*), entfernst sie mit dem Knopf **Entfernen**
@@ -119,7 +168,7 @@ Konto übersetzt es beim Hinausschreiben:
   die es kein Wort hat, rutscht auf den nächsten freien Sprech-Platz – **die
   Nummer reist immer mit, nur das Wort kann ersetzt werden.** Eine fünfte
   Sprechnummer lässt sich gar nicht ablegen.
-- **Outlook / Microsoft 365** hat drei Telefon-Sammlungen – eine Mobilnummer,
+- **Outlook / Microsoft 365** hat drei Handy-Sammlungen – eine Mobilnummer,
   private Nummern, geschäftliche Nummern. Eine zweite Nummer mit der
   Bezeichnung *mobil* landet bei den geschäftlichen, statt die erste zu
   verdrängen.

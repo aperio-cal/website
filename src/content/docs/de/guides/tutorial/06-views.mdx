@@ -1,0 +1,457 @@
+---
+title: "06 – Ansichten"
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
+Aperio zeigt deine Termine und Aufgaben in mehreren Ansichten. In diesem
+Kapitel lernst du sie kennen und wechselst zwischen ihnen.
+
+## Die Ansichten im Überblick
+
+| Ansicht | Zeigt |
+|---|---|
+| **Tag** | ein einzelner Tag, im Stundenraster oder als Liste |
+| **Woche** | die sieben Tage einer Woche |
+| **Monat** | alle Tage eines Monats |
+| **Jahr** | Monatsübersicht eines ganzen Jahres |
+| **Agenda** | eine fortlaufende Liste kommender Termine |
+| **Aufgaben** | deine Aufgaben, getrennt nach geplant und Backlog |
+
+Computer und Handy haben alle davon, das reMarkable hat Tag, Woche und
+Aufgaben. Kontakte haben eine eigene Ansicht, siehe
+[Kapitel 05](/de/guides/tutorial/05-contacts/).
+
+## Zwischen Ansichten wechseln
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- Mit den Schaltflächen der Ansichten in der **Symbolleiste**: **Tag**,
+  **Woche**, **Monat** und so weiter. Im Tag und in der Woche wählst du dort
+  auch zwischen **Stundenraster** und **Liste**.
+- Per Tastatur: `Strg+1` bis `Strg+7` wechseln zur Tages-, Wochen-, Monats-,
+  Jahres-, Agenda-, Aufgaben- und Kontaktansicht; alle Tasten stehen in der
+  [Kürzel-Übersicht](/de/guides/keyboard-shortcuts/).
+
+> **Screenreader-Hinweis:** Beim Ansichtswechsel wird die neue Ansicht und
+> der aktuell fokussierte Zeitpunkt angesagt (z. B. „Monatsansicht, Juni
+> 2026"). Innerhalb einer Ansicht bewegst du dich rein mit den Pfeiltasten;
+> ein Wechsel in den Lesemodus ist nicht nötig.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Öffne den Tab **Kalender**. Oben wechselst du zwischen **Tag**, **Woche**,
+**Monat**, **Agenda** und **Jahr**. Im Tag wählst du auch zwischen
+**Stundenraster** und **Liste**. Die Aufgaben und die Kontakte haben unten
+eigene Tabs.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Tippe unter dem Titel auf **Tag**, **Woche** oder **Aufgaben**. Unter
+**Ansicht** wählst du für den Tag und für die Woche zwischen **Liste** und
+**Stundenraster**.
+
+</TabItem>
+</Tabs>
+
+## Navigieren in einer Ansicht
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+- **Pfeiltasten:** bewegen die Markierung (Tag/Stunde/Termin). In der Woche
+  liegen die sieben Tage nebeneinander, im Monat bilden sie ein Raster.
+- **Eine Liste pro Tag:** In der Tagesansicht liegen Termine **und** Aufgaben in
+  derselben Liste — erst alles mit Uhrzeit, danach die Aufgaben ohne. Du
+  brauchst die Liste also nicht zu verlassen, um zu erfahren, was der Tag noch
+  bringt. Das Band unter dem Raster zeigt dieselben Aufgaben für sehende
+  Nutzer.
+- **Vor und zurück:** mit `Strg+←` / `Strg+→` blätterst du in jeder Ansicht
+  zum vorigen/nächsten Zeitraum (Tag, Woche, Monat …); im Wochen- und
+  Monatsraster tun `Bild auf` / `Bild ab` dasselbe.
+- **Heute:** `Strg+T` oder „Heute" in der Symbolleiste springt zurück auf den
+  aktuellen Tag.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- **Vor und zurück:** Im Tag drückst du **Vorheriger Tag** oder **Nächster Tag**,
+  in den anderen Ansichten **Zurück** oder **Vor**. Oder du wischst seitwärts;
+  mit VoiceOver wischst du mit drei Fingern, mit TalkBack nimmst du die
+  Schaltflächen.
+- **Heute** springt zurück auf den aktuellen Tag.
+- **Zu Datum springen** bringt dich zu jedem Tag. Das Jahr hat diese
+  Schaltfläche nicht.
+- **Eine Liste pro Tag:** Der Tag zeigt Termine **und** Aufgaben zusammen — erst
+  alles mit Uhrzeit, danach die Aufgaben ohne.
+- **Woche und Monat** sind Listen: Die Tage stehen untereinander, jeder mit einer
+  Überschrift. Im **Jahr** öffnet ein Tipp auf einen Monat diesen Monat.
+
+> **Screenreader-Hinweis:** Jeder Termin und jede Aufgabe ist ein einziger Halt;
+> was du damit tun kannst, steht in seinen **Aktionen**. Die Tage in der Woche,
+> im Monat und in der Agenda sind Überschriften, du kannst also von Tag zu Tag
+> springen. Auch so eine Überschrift hat Aktionen: **Neuer Termin** und **Neue
+> Aufgabe** an diesem Tag. Ohne Screenreader bekommst du dasselbe, wenn du lange
+> darauf drückst.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+- **Vor und zurück:** **Zurück** und **Vor** unter dem Titel gehen zum Tag oder
+  zur Woche davor oder danach.
+- **Heute** springt zurück auf den aktuellen Tag.
+- In der Woche öffnet ein Tipp auf den Namen eines Tages diesen Tag.
+- Was nicht auf eine Seite passt, steht auf mehreren: Du blätterst, statt zu
+  scrollen.
+
+</TabItem>
+</Tabs>
+
+## Kalenderwochen
+
+Aperio zeigt die Kalenderwoche, auf Deutsch etwa „KW 45“, auf Englisch
+„Week 45“. Die Nummern folgen in jeder Sprache ISO 8601; beginnt deine Woche
+nicht am Montag, trägt eine Woche die Nummer der ISO-Woche, in die die meisten
+ihrer Tage fallen.
+
+**Einstellungen → Allgemein → Kalenderwochen anzeigen und ansagen** schaltet
+die Nummern und die gesprochene Woche gemeinsam ab, auf allen Geräten, die du
+synchronisierst.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Die Woche steht in der Überschrift der Wochenansicht, in den Zeilen der
+Monatsansicht und neben dem Datum in der Symbolleiste.
+
+> **Tastatur & Screenreader:** Der Screenreader hört die Woche in Worten,
+> nicht als Buchstaben: Überschrift und Raster der Wochenansicht sagen
+> „Kalenderwoche 45, 2. bis 8. November 2026“. Im Wochen- und Monatsraster
+> trägt der Name eines Tages die Woche nur, wenn du in eine andere Woche
+> wechselst – `↓` geht zum selben Tag der nächsten Woche und nennt diese
+> Woche, `→` innerhalb der Woche nicht, `→` über ihren letzten Tag hinaus
+> schon. Wochennummern und Wochentage am Rand des Monatsrasters sind fürs
+> Auge; der Name des Tages sagt alles. In der Agenda nennt der Eintrag, zu dem
+> du gehst, die Woche, wenn er in einer anderen liegt als der vorige, vorwärts
+> wie rückwärts, und die Trenner der Tage zeigen sie, wo eine Woche beginnt.
+> Mit `K` hörst du in der Tages-, Wochen-, Monats-, Jahres- und Agendaansicht
+> die Woche des Tages, auf dem du stehst, mit ihren Tagen. `K` antwortet auch
+> dann, wenn die Wochennummern abgeschaltet sind.
+
+> **Blättern ist nie stumm:** Liegt der Fokus außerhalb des Rasters – etwa auf
+> einem Knopf der Symbolleiste –, sagen Zurück, Heute und Vor (und `Strg+←`,
+> `Strg+T`, `Strg+→`) den neuen Zeitraum an: die Woche wie oben, den Tag mit
+> seinem Datum (und der Woche, wenn du in eine andere wechselst), den Monat
+> („Dezember 2026“), das Jahr und den Tag, mit dem die Agenda jetzt beginnt.
+> Liegt der Fokus im Raster, sagt es die Zelle oder der Eintrag, auf dem du
+> landest, wenn das Blättern ihn verändert hat: In der Tagesansicht nennt der
+> Eintrag, auf dem du stehst, vorn das neue Datum, bis du zu einem anderen
+> Eintrag gehst. Wo sich nichts verändert – derselbe Termin bleibt in der
+> Agenda vorn, ein leerer Tag, Heute auf heute –, hörst du die Ansage.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+- Die Überschrift der **Wochenansicht** nennt die Woche, auch wenn du zu einer
+  anderen blätterst. VoiceOver und TalkBack sagen „Kalenderwoche 45, 2. bis 8.
+  November 2026“.
+- Die **Tagesansicht** nennt die Woche, wenn du in eine andere blätterst.
+- Im **Monat** nennt sie der erste Tag jeder Woche, in der **Agenda** der erste
+  Tag, den sie in einer Woche erreicht.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Der Titel der Wochenansicht nennt die Woche, zusammen mit ihren Tagen.
+
+</TabItem>
+</Tabs>
+
+## Sichtbare Stunden im Stundenraster
+
+Standardmäßig zeigt das Stundenraster den ganzen Tag von 0 bis 24 Uhr. Du kannst
+Anfang und Ende festlegen – z. B. 7:00 bis 23:00 –, in
+**Halbstunden-Schritten**. Das Raster zeigt dann nur dieses Fenster, sodass deine
+üblichen Stunden mehr Platz bekommen.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Tages- und Wochenansicht haben das Stundenraster. Die Stunden stellst du unter
+**Einstellungen → Kalender → „Sichtbare Stunden"** ein.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Die Tagesansicht hat das Stundenraster. Die Stunden stellst du unter
+**Einstellungen → Allgemein → „Sichtbare Stunden"** ein.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Tag und Woche haben das Stundenraster, wenn du es unter **Ansicht** wählst. Die
+Stunden stellst du unter **Menü → Einstellungen** im Abschnitt **Kalender** ein,
+mit **Tag beginnt um** und **Tag endet um**. Solange der ganze Tag eingestellt
+ist, zeigt das Raster auf dem Tablet 7:00 bis 22:00.
+
+</TabItem>
+</Tabs>
+
+Wählst du einen Anfang, der auf oder hinter dem Ende liegt, behält Aperio deinen
+Anfang und schiebt das Ende eine halbe Stunde dahinter; ein Ende auf oder vor dem
+Anfang schiebt den Anfang eine halbe Stunde davor. Die andere Uhrzeit zeigt dann
+den neuen Wert, und mit Screenreader sagt Aperio ihn dir an.
+
+Termine oder Aufgaben **außerhalb** des Fensters gehen nicht verloren: Sie
+erscheinen in einem kompakten **Band** über (vor Fensterbeginn) bzw. unter (nach
+Fensterende) dem Raster, in Zeitreihenfolge. Mit **Tastatur und Screenreader**
+erreichst du sie auch dort, mit ihrer echten Uhrzeit im Namen.
+
+Die Einstellung wird **geräteübergreifend synchronisiert**. Sie betrifft nur das
+Stundenraster; die kompakte Listenansicht zeigt weiterhin alle Einträge.
+
+## Seitenleiste ein- und ausklappen
+
+Am Computer lässt sich die **Seitenleiste** (Konten, Kalender und
+Aufgabenlisten) über die Schaltfläche am **linken Rand** ein- und ausklappen.
+Eingeklappt bekommt die Ansicht – und in der Wochen-/Monatsplanung auch die
+Backlog-Liste – **mehr Platz**. Der Zustand bleibt über Neustarts erhalten.
+
+> **Tastatur & Screenreader:** Die Schaltfläche liegt in der Tab-Reihenfolge
+> **vor** der Seitenleiste – nach dem Aufklappen erreichst du die Seitenleiste
+> mit einem weiteren Tab, eingeklappt überspringst du sie. Mit `F6` oder
+> `Strg+Tab` springst du zwischen den Bereichen: Seitenleiste, die Schaltfläche
+> der aktiven Ansicht in der Symbolleiste, der Backlog (Woche und Monat) und die
+> Ansicht selbst — ihr Raster, ihre Liste oder ihr Baum, nicht die Schaltfläche
+> darüber. `Umschalt+F6` und `Strg+Umschalt+Tab` gehen rückwärts.
+
+## Der Backlog (Wochen- und Monatsplanung)
+
+Im **Backlog** liegen deine übergeordneten Aufgaben, die noch **keinem Tag**
+zugeordnet sind. Von dort verteilst du sie auf die Tage.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Der Backlog liegt links neben dem Wochen-/Monatsraster. Er ist dreigeteilt, nach
+der Nähe der Deadline:
+
+- **Diese Woche** (oben): Deadlines in der **laufenden Kalenderwoche**. Das sind
+  nicht „die nächsten sieben Tage" – der Abschnitt endet, wenn die Woche endet,
+  je nachdem, worauf dein Wochenbeginn eingestellt ist. **Überfällige** Deadlines
+  stehen ebenfalls hier, ganz oben.
+- **Nächste Woche**: Deadlines in der folgenden Kalenderwoche, nach derselben
+  Regel.
+- **Weiteres**: zuerst die Deadlines danach (weiterhin das **früheste Datum
+  zuerst**), darunter der übrige Backlog – Aufgaben **ohne** Deadline, **höchste
+  Priorität zuerst**.
+
+Jede offene oder begonnene Aufgabe mit Deadline erscheint hier, auch eine bereits
+auf einen Tag geplante – so siehst du an einer Stelle, was als Nächstes fällig
+ist. Diese Einträge zeigen jeweils ihr Fälligkeitsdatum.
+
+Ziehe einen Eintrag auf eine Tageszelle, um ihn dort **einzuplanen**, oder lege
+eine geplante Aufgabe wieder auf dem Backlog ab, um Tag und Deadline zu
+**entfernen**.
+
+> **Tastatur & Screenreader:** Der Backlog ist **eine Listbox** mit einer
+> Gruppe je Teil: Tab oder `F6` landet einmal darauf, und die Pfeiltasten gehen
+> durch alle Aufgaben, von einem Teil in den nächsten — ein Screenreader nennt
+> den Teil, sobald du hineinkommst, mit seiner Woche und der Zahl seiner
+> Aufgaben: „Diese Woche, Kalenderwoche 45, 3 Aufgaben“; sichtbar steht dort
+> „Diese Woche (3) · KW 45“. `Bild auf`/`Bild ab` springen zum Teil davor
+> oder danach, `Pos1`/`Ende` zur ersten oder letzten Aufgabe. `Eingabe` öffnet
+> eine Aufgabe, `Umschalt+D` öffnet den Plan-Dialog (Tag zuweisen), und die
+> Kontextmenü-Taste (oder `Umschalt+F10`) öffnet das Aufgabenmenü.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Der Backlog ist eine Gruppe im Tab **Aufgaben**, wenn die Aufgaben nach
+**Zustand** gruppiert sind: **Backlog**, mit der Zahl seiner Aufgaben.
+
+Zum Einplanen nimmst du die Aktion **Einplanen** der Aufgabe: Mit VoiceOver
+wischst du nach oben oder unten, mit TalkBack öffnest du das Aktionsmenü, ohne
+Screenreader drückst du lange auf die Aufgabe. Wähle einen der vorgeschlagenen
+Tage oder ein eigenes Datum. **Zurück in den Backlog** an derselben Stelle nimmt
+den Tag wieder weg.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Der Backlog ist eine Gruppe in der Ansicht **Aufgaben**, wenn die Aufgaben nach
+**Zustand** gruppiert sind: **Backlog**, mit der Zahl seiner Aufgaben. Zum
+Einplanen tippst du auf eine Aufgabe und wählst den Tag unter **Geplant für**.
+
+</TabItem>
+</Tabs>
+
+### Welche Listen der Backlog zeigt
+
+Am Computer hat der Backlog einen eigenen Knopf **Listen**. Hakst du dort eine
+Liste ab, verschwindet sie nur aus dem Backlog — ihre Aufgaben bleiben an ihren
+Kalendertagen, und die Seitenleiste bleibt unberührt.
+
+Das ist bewusst ein zweiter, engerer Schalter. Der in der Seitenleiste nimmt
+eine Liste aus *allem* heraus, und das ist die falsche Größe für eine lange
+Haushaltsliste: Ihre datierten Aufgaben gehören weiter auf ihre Tage, während
+ihre hundert undatierten die Spalte zuschütten, in der du planst. Eine Liste,
+die du nie abgehakt hast, wird angezeigt — so verschwindet nichts still, was
+später dazukommt.
+
+Diese eine Einstellung merkt sich **nur dieses Gerät** und wird nicht
+synchronisiert: Ein breiter Schreibtischmonitor und ein schmales Notebook
+wollen vom selben Backlog Unterschiedliches.
+
+## Die Monatsansicht
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+In der Monatsansicht ist jede Tageszelle **gleich groß**, und das Raster
+füllt die verfügbare Fensterhöhe: Vergrößerst du das Fenster, werden die
+Zellen höher und zeigen entsprechend **mehr Termine pro Tag**. Passen nicht
+alle Termine hinein, werden die Titel gekürzt (mit „…") und die übrigen als
+Hinweis zusammengefasst. Markierst du einen Termin, bekommst du immer den
+**vollständigen** Titel angesagt – die Kürzung ist nur optisch.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Der Monat ist eine Liste: alle seine Tage untereinander. Die Überschrift eines
+Tages nennt das Datum und wie viele Einträge er hat, dann kommen seine Termine
+und Aufgaben. Für ein ganzes Jahr auf einmal wechselst du zu **Jahr** und tippst
+dort auf einen Monat, um ihn zu öffnen.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Das Tablet hat keine Monatsansicht. Blättere dort durch die Wochen, oder sieh dir
+den Monat am Computer oder am Handy an.
+
+</TabItem>
+</Tabs>
+
+## Check-in: wie ein Tag war
+
+Neben den Terminen und Aufgaben kann ein Tag auch eine Notiz über **sich
+selbst** tragen — die Dinge, die du verfolgen und nicht abarbeiten willst. Eine
+Gewohnheit, eine Stimmung, eine Tatsache, an die du dich später erinnern
+möchtest.
+
+### Deine eigene Liste
+
+Die Liste baust du selbst. Aperio bringt keine mit: Eine geratene Auswahl wären
+die Gewohnheiten von jemand anderem. Du entscheidest, was einen Check-in wert
+ist und wie ausführlich — ein Wort, ein ganzer Satz oder nur ein Emoji.
+
+Jeder Punkt hat:
+
+- einen **Namen**, und der wird vorgelesen,
+- ein optionales **Kurzzeichen** (meist ein Emoji) für die kompakten Ansichten,
+- optional eine **Farbe** aus deiner vorhandenen Palette, die du am Computer
+  wählst,
+- eine **Position**, damit die Liste so zurückliest, wie du sie gebaut hast.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Die Liste ist unter **Einstellungen → Check-in**. Einen ausgewählten Punkt kannst
+du **bearbeiten**, **löschen** und **umsortieren**. Die Liste ist ein einziger
+Pfeiltasten-Stopp: Die Pfeiltasten bewegen die Auswahl, die Eingabetaste öffnet
+den ausgewählten Punkt, und die Knöpfe unter der Liste wirken auf ihn — jeder
+nennt dabei den Punkt, den er trifft. Mit der Maus wählst du per Klick aus,
+öffnest per Doppelklick, oder **ziehst eine Zeile** einfach an ihren neuen Platz.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Die Liste ist unter **Einstellungen → Check-in**. Ganz unten fügst du mit **Punkt
+hinzufügen** einen Punkt hinzu. Jeder Punkt hat seine eigenen Felder und Knöpfe:
+Name und Kurzzeichen änderst du direkt dort, und sie werden gespeichert, wenn du
+das Feld verlässt. **Nach oben** und **Nach unten** ändern die Reihenfolge,
+**Punkt löschen** entfernt ihn.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Das Tablet hat kein Check-in. Baue deine Liste am Computer oder am Handy.
+
+</TabItem>
+</Tabs>
+
+Einen Punkt zu löschen lässt deine bisherigen Check-ins unberührt. Er taucht
+dort einfach nicht mehr auf — nichts schreibt deine Historie um, und legst du
+ihn neu an, ist er wieder da.
+
+### Einchecken
+
+Die Kalenderansichten haben einen Knopf **Check-in**. Er öffnet ein
+Kontrollkästchen je Punkt. Jedes Häkchen **speichert sofort** — es gibt keinen
+Speichern-Knopf, weil das Festhalten eines Tages fast nichts kosten darf. Das
+heißt zugleich: Das Abwählen ist die Rücknahme, es gibt nichts abzubrechen.
+
+Einen Knopf je Tag gibt es bewusst nicht — sieben oder einunddreißig davon kosten
+mehr Wege, als sie einbringen. Der gesprochene Name des Knopfes nennt immer
+seinen Tag, es ist also nie unklar, welchen du gerade öffnest.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Der Knopf wirkt auf den Tag, auf dem die Ansicht gerade steht: im Wochen- und
+Monatsraster ist das die fokussierte Tageszelle, in der Tagesansicht dieser Tag,
+in der Agenda der Tag, mit dem die Liste beginnt. Die Jahresansicht hat keinen
+solchen Knopf.
+
+Die Kontrollkästchen sind eine Liste und ein Tabstopp: Die Pfeiltasten wandern
+hindurch, die Leertaste hakt ab.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Der Knopf steht bei den Knöpfen oben im Kalender und wirkt auf den Tag, auf dem
+die Ansicht gerade steht. Für einen anderen Tag der Woche oder des Monats nimmst
+du die Überschrift des Tages: **Check-in** ist eine ihrer Aktionen, oder du
+drückst lange darauf.
+
+Jeder Punkt ist ein eigenes Kontrollkästchen. **Schließen** bringt dich zurück
+zum Kalender.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Das Tablet hat kein Check-in. Checke am Computer oder am Handy ein.
+
+</TabItem>
+</Tabs>
+
+### Die Übersicht
+
+Ein Tag, der etwas sagt, sagt es **in seiner eigenen Überschrift**: „Montag,
+17. August 2026. Check-in: Sport, Gelesen." Im Wochen- und Monatsraster am
+Computer sagt die Tageszelle dasselbe nach Datum und Anzahl. Sehende sehen die
+Symbole neben dem Datum.
+
+Nichts davon ist ein eigener Stopp zum Vorbeiwischen — die Zusammenfassung ist
+Teil des Namens, den der Tag ohnehin schon hatte.
+
+> **Was hier keine Aufgabe ist.** Check-in-Punkte liegen bewusst außerhalb
+> deiner Aufgabenlisten. Sie sind keine Arbeit, die erledigt werden muss, tauchen
+> also nie im Planer auf, tragen weder Fristen noch Erinnerungen und erscheinen
+> nicht in der Tageswechsel-Übersicht.
+
+> **Datenschutz und Sync.** Check-ins liegen **nur auf deinen Geräten** und
+> reisen über deine eigene Geräte-Synchronisation — nie zu Google, Microsoft
+> oder einem CalDAV-Server. Keiner davon kennt „wie war Dienstag", und das hier
+> ist das Privateste in der App. Ein Check-in am Handy erreicht den Rechner
+> mit der nächsten Sync-Runde, ohne Neustart. Bearbeiten zwei Geräte denselben
+> Tag zwischen zwei Runden, gewinnt die spätere Fassung, statt zusammengeführt
+> zu werden.
+
+## Zusammenfassung
+
+Du kennst nun die Ansichten und weißt, wie du zwischen ihnen wechselst und
+in ihnen navigierst. Als Nächstes richten wir Erinnerungen ein.
