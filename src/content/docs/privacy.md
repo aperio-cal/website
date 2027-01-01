@@ -113,7 +113,9 @@ may process technical access data (e.g. IP address, user agent) in server logs
 as far as technically necessary to deliver the site; see
 [GitHub's Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 This site sets no tracking cookies and embeds no third-party analytics. The
-on-page search runs entirely in your browser.
+on-page search runs entirely in your browser. Which device you choose in the
+guides, and whether the site is light or dark, your browser remembers for the
+next page. Neither leaves it.
 
 ## Your rights
 
