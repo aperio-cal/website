@@ -150,8 +150,8 @@ it over a share on the local network.
 Under **Settings → Sync** you reconcile at once with **Sync now**.
 
 At the end of the toolbar is the button **Sync status**, which says how the
-synchronization stands. If there are conflicts, it opens them, otherwise the
-synchronization settings.
+synchronization stands. If syncing waits for your answer, it opens the question;
+if there are conflicts, it opens them; otherwise the synchronization settings.
 
 > **Screen-reader note:** The status of the last reconciliation (time,
 > success or error) is shown in the synchronization settings and is announced
@@ -184,6 +184,54 @@ decide them.
 
 </TabItem>
 </Tabs>
+
+## When syncing waits for you
+
+Some things Aperio does not decide by itself. Syncing then pauses on this device,
+and the **sync status** says **Waiting for your answer**. Until you answer, nothing
+goes out and nothing comes in; your changes stay on this device. There are four such
+questions:
+
+- **This device was offline for a long time.** The others have condensed the change
+  log in the meantime. With **Continue**, Aperio fetches the current state and merges
+  it with what you changed here.
+- **The dataset is encrypted now.** Another device switched encryption on or changed the
+  passphrase. Enter the passphrase that belongs to the dataset.
+- **Encryption was switched off on another device.** Aperio doesn't switch it off by
+  itself: afterwards, whatever this device syncs is readable in the storage.
+- **The sync storage holds another dataset.** Someone started syncing over on
+  another device, or the account now leads to another folder or server. With **Merge
+  …**, Aperio looks at the dataset and then asks as it does when you first join. If
+  it is encrypted, you enter its passphrase first. If you don't want to merge,
+  choose another account in the settings, or **Disconnect**.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+The question opens once by itself as soon as no other dialog is open and you are not
+typing in a field. **Later** closes it. After that you reach it with the **Sync status** button at the end of the
+toolbar, and at the very top of **Settings → Sync**.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Aperio asks once in an alert, as soon as no form is open. If it needs a passphrase,
+the answer leads to **Settings → Sync**, which has the field for it. You find the
+question there as well if you chose **Later**.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+The question is under **Menu → Settings → Sync**.
+
+</TabItem>
+</Tabs>
+
+While one of these questions is open, encryption can't be switched on this device.
+
+If a **single file** in the sync folder **cannot be read**, that holds nothing up.
+Aperio syncs everything else, keeps trying the file, and says in the sync settings
+which device it came from.
 
 ## How often Aperio refreshes
 
@@ -237,8 +285,11 @@ it. Once a device on this version has synced, devices on an older version are
 asked to update before they sync again.
 
 The same rule holds every day: a change that arrives late — written offline,
-say — does not win over a newer one. Deleting an entry wins over an edit made
-elsewhere at the same time, so both devices end up the same.
+say — does not win over a newer one. For events, tasks, lists, calendars and
+colours every field counts for itself: rename an event on a device that doesn't
+know its new location yet, and both the new title and the new location hold.
+Deleting an entry wins over an edit made elsewhere at the same time, so both
+devices end up the same.
 
 ## Your devices
 
