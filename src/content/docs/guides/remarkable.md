@@ -163,7 +163,11 @@ names it. You do not see its events on the tablet then.
   calendar, a task in the task list. A new event can still be switched to a task
   and back.
 - Tap an event or a task to open it. The **box** of a task ticks it off.
+- If you have check-in items, **Check-in** is at the very top of the day. There you
+  tick what applies to it.
 - You tap the day in a month, and the time in a grid.
+- What Aperio has to tell you is at the bottom of the page. If something went well, the sentence
+  goes after ten seconds. What went wrong stays until you tap.
 - To **close** Aperio, drag down from the middle of the top edge. Save first: what
   stands in an open form is lost otherwise.
 
@@ -186,13 +190,15 @@ the week are wider.
 
 You find the **Settings** in the **Menu**. They apply on all your devices:
 
-- **General:** language, first day of the week, time steps, week numbers, and how
-  often Aperio looks for changes.
+- **General:** language, date format, first day of the week, time steps, week
+  numbers, and how often Aperio looks for changes.
 - **Calendars:** the visible hours, cancelled events, and whether hidden calendars
   are offered for a new event.
 - **Tasks:** what a tap on the box does, whether tasks and subtasks follow each
   other, two or three priorities and more. Under **Per task list** you decide some
   of it for a single list.
+- **Check-in:** the items you record
+  [what a day was like](/guides/tutorial/06-views/#check-in-what-a-day-was-like) with.
 
 Only the **time zone** is for this tablet alone. Reminders and sounds you still set
 on the computer or the phone.

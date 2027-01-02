@@ -171,7 +171,11 @@ dir. Seine Termine siehst du auf dem Tablet dann nicht.
   wechseln und zurück.
 - Tippe auf einen Termin oder eine Aufgabe, um sie zu öffnen. Das **Kästchen**
   einer Aufgabe hakt sie ab.
+- Hast du Check-in-Punkte, steht **Check-in** ganz oben am Tag. Dort hakst du ab,
+  was auf ihn zutrifft.
 - Tag und Uhrzeit tippst du in einem Monat und einem Raster an.
+- Was Aperio dir meldet, steht unten auf der Seite. Ist etwas gelungen, verschwindet der
+  Satz nach zehn Sekunden. Was schiefging, bleibt stehen, bis du tippst.
 - Zum **Schließen** ziehst du oben in der Mitte nach unten. Speichere vorher:
   Was in einem offenen Formular steht, ist sonst weg.
 
@@ -194,13 +198,15 @@ der Woche breiter.
 
 Die **Einstellungen** findest du im **Menü**. Sie gelten auf allen deinen Geräten:
 
-- **Allgemein:** Sprache, Wochenanfang, Zeitschritte, Kalenderwochen und wie oft
-  Aperio nach Neuem sieht.
+- **Allgemein:** Sprache, Datumsformat, Wochenanfang, Zeitschritte, Kalenderwochen
+  und wie oft Aperio nach Neuem sieht.
 - **Kalender:** die sichtbaren Stunden, abgesagte Termine und ob ausgeblendete
   Kalender für einen neuen Termin angeboten werden.
 - **Aufgaben:** was ein Tipp auf das Kästchen macht, ob Aufgaben und
   Unteraufgaben einander folgen, zwei oder drei Prioritäten und mehr. Unter **Pro
   Aufgabenliste** legst du einiges davon für eine einzelne Liste fest.
+- **Check-in:** die Punkte, mit denen du festhältst,
+  [wie ein Tag war](/de/guides/tutorial/06-views/#check-in-wie-ein-tag-war).
 
 Nur die **Zeitzone** gilt allein für dieses Tablet. Erinnerungen und Klänge
 stellst du weiter am Computer oder am Handy ein.

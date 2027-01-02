@@ -69,7 +69,7 @@ von VoiceOver und TalkBack:
   die Tage füllen sich, sobald ihre Termine gelesen sind – auch während deine
   Konten aktualisiert werden.
 - **Kalenderwochen.** Die Überschrift der Wochenansicht nennt die Woche,
-  sichtbar als „KW 45 · 2. November 2026 – 8. November 2026“ und gesprochen
+  sichtbar als „KW 45: 02.11.2026 – 08.11.2026“ und gesprochen
   als „Kalenderwoche 45, 2. bis 8. November 2026“ – auch wenn du zu einer
   anderen Woche blätterst. Die Tagesansicht nennt die Woche, wenn du in eine
   andere blätterst: „Montag, 9. November 2026, Kalenderwoche 46“. In der
@@ -283,10 +283,12 @@ Startbildschirm. Hinzufügen wie gewohnt: Startbildschirm gedrückt halten,
 VoiceOver liest jede Zeile als einen Satz – Titel, Tag, Uhrzeit – statt als
 einzelne Bruchstücke, zwischen denen du wischen musst.
 
-Die Widgets folgen **Aperios Sprache**, nicht der des Telefons – hast du Aperio
-also auf einem englischen Telefon auf Deutsch gestellt, sind auch die Widgets
-deutsch. Uhrzeitformat und Datumsreihenfolge bleiben die Regionseinstellungen des
-Telefons, so wie sich jede andere Uhr auf dem Startbildschirm verhält.
+Die Widgets folgen **Aperios Sprache**, nicht der des Handys – hast du Aperio
+also auf einem englischen Handy auf Deutsch gestellt, sind auch die Widgets
+deutsch. Auch ein Datum schreiben sie so, wie du es in Aperio
+[eingestellt hast](/de/guides/tutorial/01-installation/#datumsformat). Die Uhrzeit
+folgt den Regionseinstellungen des Handys, so wie sich jede andere Uhr auf dem
+Startbildschirm verhält.
 
 Das Widget liest aus einer kleinen Übersicht, die die App aktuell hält und die
 die nächsten sieben Tage abdeckt. Sie wird jedes Mal erneuert, wenn die App
