@@ -421,10 +421,8 @@ appointments have none. Some calendars keep less:
   for the first time takes the series' time zone.
 - **Exchange**: an occurrence of a series changed on its own always has the
   series' time zone there; Exchange cannot keep one of its own for it. An
-  occurrence that Aperio turns into an appointment of its own takes the
-  series' time zone as well: when you change an occurrence for the first time,
-  move a changed one onto or past another occurrence of its series, or make it
-  reach into the next one.
+  occurrence that leaves its series and becomes an appointment of its own takes
+  the series' time zone as well.
 - **Microsoft 365**: Aperio reads series there only as single occurrences.
   Every occurrence of a series still goes out in UTC, at the right time, until
   Aperio reads Microsoft 365 series. An appointment that is not a series and

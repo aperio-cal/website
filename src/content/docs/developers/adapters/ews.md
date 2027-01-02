@@ -111,24 +111,25 @@ The endpoint is discovered or user-supplied.
   far from the mailbox's zone finds the day it names, and a neighbour, a whole
   day away, never comes within the tolerance. Without a zone it compares the
   raw instants as before and aborts rather than trust a sampled day.
-- **Exceptions keep their rule field.** Editing one changed occurrence writes
-  to the exception's own item, which the override id finds from the series
-  head on every write. That update never sends `DeleteItemField
-  calendar:Recurrence`: Exchange refuses it on an exception
+- **One occurrence is changed in its series.** An update of an occurrence goes
+  to the occurrence's own item, which makes an exception of it on the first
+  change (`stores_occurrence_exceptions`). The override id finds the item from
+  the series head on every write: among the exceptions by their original start,
+  else by its place in the series (`locate_in`). One that was deleted there is
+  gone, and one that cannot be found is refused before anything is sent. A
+  description or a place that was taken away is set empty, as the series' would
+  show otherwise.
+- **Exceptions keep their rule field.** An update of an exception never sends
+  `DeleteItemField calendar:Recurrence`: Exchange refuses it on an exception
   (`ErrorInvalidPropertyDelete`) and fails the whole update. The returned event
   keeps the override id.
 - **An exception cannot pass its neighbours.** Exchange refuses to move an
   exception onto or past a neighbouring occurrence of its series
   (`ErrorOccurrenceCrossingBoundary`; Outlook has the same rule), and one whose
-  time would overlap another (`ErrorOccurrenceTimeSpanTooBig`). The adapter
-  then detaches it the way Aperio moves any unchanged occurrence on its own:
-  it creates a single at the new time and deletes the exception's item
-  without a cancellation. The event that comes back is the new single. If the
-  delete fails, the move stands: the single comes back with
-  `original_left_in`, and the host deletes the exception as soon as Exchange
-  takes that. The single is created in the zones the exception's row carries, its
-  series' (DESIGN-event-time-zone.md, E6; step 4e); one the server cannot
-  store or does not list falls away (F3, 41a).
+  time would overlap another (`ErrorOccurrenceTimeSpanTooBig`). Nothing is
+  written then, and the adapter says which it was
+  (`WriteRefusal::OccurrenceCrossesNeighbour`). The core asks whether the
+  occurrence shall leave its series, and detaches it where the answer is yes.
 - **A range's dates carry a zone.** Exchange appends a zone to a series'
   `StartDate`. Measured is `Z`, both times `2026-10-19Z` on an all-day
   series: once on one Aperio created without a zone (live round 2), and once

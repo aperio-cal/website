@@ -44,8 +44,10 @@ create that is sent again after a lost answer makes no second task.
   Named colours become the hex values Todoist shows.
 - **Sections** stand in the order of their `order_key`.
 - **Status.** A task is done or not. In progress and cancelled stand as open.
-- **Repeating tasks.** The rule is a sentence (`every other monday`). Aperio
-  neither shows nor loses it: a new date is sent along with it. Checking such a
+- **Repeating tasks.** The rule is a sentence (`every other monday`). The task
+  carries it as it is said (`UnreadRepeat::Said`), the editor shows it to read,
+  and a new date is sent along with it. It is part of the date there, so a task
+  whose day is taken away does not repeat any more. Checking such a
   task off moves it to its next date, as in Todoist, and the next read shows
   that.
 - **Date.** `due.date` is a day, a day with a time that is the same everywhere,

@@ -177,16 +177,30 @@ Apple's well-known endpoints.
   change falls back to one tolerant `uid → id` listing; if that read
   fails the delta fails too (token not advanced) rather than caching a
   falsified flat parent. Writes strip the composite id back to the UID;
-  removing the parent just regenerates the VTODO without the property.
+  removing the parent takes the line that names it and leaves the others.
+- **A save of a task edits the server's text.** `update_task` reads the
+  resource and replaces only the lines that say something else now
+  (`task_text::Stored`), group by group: the start, the deadline with the
+  length, the status with its moment, and so on. Everything else stays byte for
+  byte: alarms, organizer and attendees, categories, a turn another program
+  wrote down beside the task. An alarm that rings before a start or an end goes
+  with the last of those, and one at a moment of its own moves along when a turn
+  is completed. A save that changes nothing sends nothing.
 - **A completed turn moves a repeating VTODO on.** The server only keeps the
   `RRULE`; whoever completes a turn has to move the task on, and other clients
   (Nextcloud Tasks among them) do. So `update_task` writes the check-off of a
   task that repeats natively as the task on its next turn
   (`cal_core::moved_on`): `NEEDS-ACTION`, `DTSTART` and `DUE` as far apart as
   before, `COUNT` lowered by the turns that are over. After the last turn it
-  stays `COMPLETED`. Every save of such a task reads its resource first: an
-  edit of a task that stands completed already must not open it again, and the
-  rule has to be seen as it is written there.
+  stays `COMPLETED`. An edit of a task that stands completed already does not
+  open it again.
+- **A rule Aperio cannot read stays.** `FREQ=HOURLY` and the like have no place
+  in Aperio's model, so the task carries the text
+  (`Task::unread_repeat`), and every save leaves the line alone. Completing a
+  turn still moves the task on (`unread_rule::next_turn`), on the clock of the
+  zone its start is in, with `COUNT` lowered. Where nobody can say which turn is
+  next, the check-off is refused (`no-next-turn`): done for good, the task would
+  lose all of them.
 - **A task's rule may say more than Aperio reads.** Another client can write
   "the second Monday" (`BYDAY=2MO`) or `BYSETPOS`; Aperio's own model has no
   place for them. The next turn is then taken from the text of the rule (the
@@ -225,9 +239,16 @@ Apple's well-known endpoints.
     it across its own years.
   - Skipping an occurrence (`add_event_exdate`, and `delete_event` with an
     override id) adds the `EXDATE` to the master and drops the override in
-    that slot. The master is rebuilt from core fields, as for any master
-    write, so properties Aperio does not model are lost there. The other
-    overrides go back byte for byte, and so does every `VTIMEZONE` they name.
+    that slot. The other overrides go back byte for byte, and so does every
+    `VTIMEZONE` they name.
+  - A VEVENT that is written anew takes along what Aperio writes no line of, as
+    the server's own text (`ical_mapping::foreign_parts`): `TRANSP`, `CLASS`,
+    attachments, `X-APPLE-CREATOR-IDENTITY`. What says more about a field the
+    save changes, such as the coordinates of a place, goes with the old value.
+  - A series that moves takes its overrides along. `Event::moved_occurrences`
+    names the old and the new slot of each, and the adapter writes the
+    `RECURRENCE-ID` anew. One that never had a time of its own takes the
+    series' new time; one that had keeps it.
     A resource that holds overrides without their master (an invitation to
     single occurrences) loses the one block, and the resource itself goes
     with its last block.

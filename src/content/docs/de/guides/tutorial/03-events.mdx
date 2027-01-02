@@ -576,13 +576,15 @@ Kalender-App einzeln geändert hat, steht keine Zeile da.
 
 > **Einzeln geänderte oder gelöschte Termine:** Verschiebst du eine ganze Serie
 > auf einen anderen Tag oder eine andere Uhrzeit, per Ziehen oder im Formular,
-> bleiben manche Einzeltermine an ihrem alten Datum hängen: Termine, die in
-> einem externen Kalender (iCloud, Google) für sich geändert wurden, und
-> Termine, die in einem Google-Kalender gelöscht wurden, auch wenn du sie in
-> Aperio gelöscht hast. Nach dem Verschieben kann ein gelöschter Termin wieder
+> gehen in iCloud und anderen CalDAV-Kalendern auch die Termine mit, die für
+> sich geändert wurden. Hat so ein Termin nur einen anderen Titel oder Ort,
+> findet er danach zur neuen Zeit der Serie statt. Hat er eine eigene Zeit,
+> bleibt er, wo er war. In einem Google-Kalender bleiben geänderte und
+> gelöschte Termine dagegen an ihrem alten Datum hängen, auch wenn du sie in
+> Aperio gelöscht hast: Nach dem Verschieben kann ein gelöschter Termin wieder
 > auftauchen, ein geänderter doppelt erscheinen, und an der alten Stelle kann
 > ein anderer Termin fehlen. Aperio kann das nicht reparieren. Sieh dir die
-> Serie danach in der App des Kalenders an; dort lassen sich solche
+> Serie danach in Google Kalender an; dort lassen sich solche
 > Einzeländerungen rückgängig machen. Bei Exchange fragt Aperio vorher, egal
 > wie du die Serie verschiebst: Exchange verwirft beim
 > Verschieben jeden einzeln geänderten Termin, er nimmt wieder die Angaben der
@@ -653,16 +655,15 @@ Kalender-App einzeln geändert hat, steht keine Zeile da.
 > speichern (siehe [Fehlersuche &
 > Protokolle](/de/guides/troubleshooting/#eine-neue-serie-steht-möglicherweise-zusätzlich-im-kalender)).
 
-> **Einen schon geänderten Termin wieder ändern:** Ein Termin einer Serie, der
-> in der App des Kalenders (iCloud, Google, Exchange) für sich geändert wurde,
-> bleibt Teil seiner Serie, wenn du wieder nur diesen Termin änderst oder
-> verschiebst, im Formular oder per Ziehen. Einen Termin, den du in Aperio für
-> sich geändert hast, hat Aperio
-> schon zu einem eigenen Termin gemacht. Eine Ausnahme macht Exchange: Dort darf
-> so ein Termin nicht auf oder über einen anderen Termin derselben Serie rücken
-> und nicht in den nächsten hineinragen. Aperio macht ihn dann zu einem eigenen
-> Termin zur neuen Zeit, so wie jeden anderen Termin, den du einzeln
-> verschiebst.
+> **Nur diesen Termin ändern:** Änderst oder verschiebst du nur einen Termin
+> einer Serie, im Formular oder per Ziehen, bleibt er ein Teil seiner Serie: in
+> iCloud und anderen CalDAV-Kalendern, bei Google und Exchange und in den
+> Kalendern deines Handys. In Aperios eigenen Kalendern wird er ein eigener
+> Termin. Exchange lässt so einen Termin nicht auf oder über einen anderen
+> Termin derselben Serie rücken und nicht in den nächsten hineinragen. Aperio
+> fragt dich dann, ob er die Serie verlassen und ein eigener Termin werden soll.
+> Hat er Teilnehmer und lässt du sie benachrichtigen, bekommen sie dafür eine
+> Absage und eine neue Einladung.
 
 > **Tipp:** Wiederkehrende Termine aus externen Kalendern (z. B. iCloud)
 > werden in allen Ansichten korrekt aufgeklappt – auch dann, wenn die erste
@@ -1062,6 +1063,11 @@ Mitgezogen wird nur, was der Termin IST: Titel, wann, wo, Beschreibung.
 **Erinnerungen bleiben bei jeder Kopie** — die Privatkopie gibt es meist genau
 deshalb, weil sie eine Erinnerung trägt, die die Arbeitskopie nicht hat. Farbe,
 Kalender und Teilnehmer bleiben aus demselben Grund pro Kopie.
+
+Stehen an einer Kopie Teilnehmer, die du eingeladen hast, hat die Frage zwei
+Knöpfe: **Mitziehen & Teilnehmer benachrichtigen** und **Ohne Benachrichtigung
+mitziehen**. Informiert der Anbieter die Teilnehmer von sich aus, wie iCloud und
+Microsoft 365, steht das in der Frage.
 
 Die Frage kommt nach dem Speichern, nie davor: Deine eigene Änderung steht damit
 nie auf dem Spiel, und Abbrechen kostet nichts.

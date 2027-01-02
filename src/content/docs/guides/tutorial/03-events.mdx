@@ -528,13 +528,15 @@ series' clock. For an occurrence another calendar app changed on its own, no
 line stands there.
 
 > **Single changed or deleted occurrences:** When a whole series moves to
-> another day or time, by dragging it or in the form, some single occurrences
-> stay tied to their old date: occurrences changed on their own in an external
-> calendar (iCloud, Google), and occurrences deleted in a Google calendar, also
-> when you deleted them in Aperio. After the move a deleted occurrence can come
-> back, a changed one can show up twice, and another occurrence can be missing
-> where the old one was. Aperio cannot repair this. Check the series afterwards
-> in the calendar's own app, where such single changes can be undone. On
+> another day or time, by dragging it or in the form, the occurrences changed
+> on their own go along in iCloud and other CalDAV calendars. One that only has
+> another title or place takes place at the series' new time afterwards. One
+> with a time of its own stays where it was. In a Google calendar, changed and
+> deleted occurrences stay tied to their old date instead, also when you deleted
+> them in Aperio: after the move a deleted occurrence can come back, a changed
+> one can show up twice, and another occurrence can be missing where the old one
+> was. Aperio cannot repair this. Check the series afterwards in Google
+> Calendar, where such single changes can be undone. On
 > Exchange, Aperio asks first, whichever way you move the series:
 > Exchange drops every occurrence changed on its own when the series
 > moves, so it takes the series' details again, and deleted occurrences Aperio
@@ -603,14 +605,15 @@ line stands there.
 > [Troubleshooting &
 > Logs](/guides/troubleshooting/#a-new-series-may-stand-in-the-calendar-as-well)).
 
-> **Changing an occurrence that was already changed:** An occurrence changed
-> on its own in the calendar's own app (iCloud, Google, Exchange) stays part of
-> its series when you change or move only this occurrence again, in the form or
-> by dragging it. An occurrence you changed on its own in Aperio already is an
-> appointment of its own. Exchange is the exception: there such an occurrence
-> may not move onto or past another occurrence of the same series, or reach
-> into the next one. Aperio then makes it an appointment of its own at the new
-> time, as it does with any other occurrence you move on its own.
+> **Changing only this occurrence:** When you change or move only one
+> occurrence of a series, in the form or by dragging it, it stays part of its
+> series: in iCloud and other CalDAV calendars, with Google and Exchange, and in
+> the calendars of your phone. In Aperio's own calendars it becomes an
+> appointment of its own. Exchange does not let such an occurrence move onto or
+> past another occurrence of the same series, or reach into the next one. Aperio
+> then asks you whether it shall leave the series and become an appointment of
+> its own. If it has attendees and you have them notified, they get a
+> cancellation and a new invitation for that.
 
 > **Tip:** Recurring events from external calendars (e.g. iCloud) expand
 > correctly in every view – even when the first occurrence lies in the past.
@@ -984,6 +987,11 @@ Only what the appointment IS travels: title, when, where, and the description.
 Reminders stay with each copy — the private copy usually exists precisely
 because it carries a reminder the work one does not. Colour, calendar and
 attendees stay per copy for the same reason.
+
+When a copy has attendees you invited, the question has two buttons:
+**Carry over & notify attendees** and **Carry over without notifying**. Where
+the provider notifies the attendees by itself, as iCloud and Microsoft 365 do,
+the question says so.
 
 The question comes after the save, never before, so your own change is never at
 stake and cancelling costs nothing.

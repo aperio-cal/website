@@ -88,6 +88,12 @@ differences the adapter bridges:
 - **Priority** maps by label: Vikunja 1/2/3 (Low/Medium/High) ↔ Aperio
   Low/Medium/High. Unset (0) reads as Low; Urgent (4) and DO NOW (5) collapse
   to High and write back as High (3) — Aperio has only three levels.
+- **Repeats.** `repeat_after` counts seconds. Whole days and weeks are a rule
+  of Aperio's, and so is the monthly mode; a period of hours or minutes is
+  shown to read (`Task::unread_repeat`). An update writes both fields, so the
+  adapter reads the task first and sends back what stands there where the save
+  does not change the repeat: a period Aperio cannot show, and that it counts
+  from the completion (mode 2).
 - **Status / in-progress.** Vikunja has no boolean "in progress", only
   `done` + `percent_done`. Aperio rides `percent_done`: Completed →
   `done = true`; **InProgress → `done = false`, `percent_done = 0.5`**;
