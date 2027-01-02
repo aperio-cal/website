@@ -168,8 +168,8 @@ Unter **Einstellungen → Synchronisation** gleichst du mit **Jetzt
 synchronisieren** sofort ab.
 
 Am Ende der Symbolleiste ist die Schaltfläche **Sync-Status**, die sagt, wie es um
-die Synchronisation steht. Gibt es Konflikte, öffnet sie diese, sonst die
-Einstellungen der Synchronisation.
+die Synchronisation steht. Wartet der Abgleich auf deine Antwort, öffnet sie die
+Frage, bei Konflikten diese, sonst die Einstellungen der Synchronisation.
 
 > **Screenreader-Hinweis:** Der Status des letzten Abgleichs (Zeitpunkt,
 > Erfolg oder Fehler) steht in den Synchronisations-Einstellungen und wird
@@ -202,6 +202,60 @@ sie zu entscheiden.
 
 </TabItem>
 </Tabs>
+
+## Wenn der Abgleich auf dich wartet
+
+Manches entscheidet Aperio nicht allein. Dann hält der Abgleich auf diesem Gerät
+an, und der **Sync-Status** sagt **Wartet auf deine Antwort**. Bis du antwortest,
+geht nichts hinaus und kommt nichts herein; deine Änderungen bleiben auf diesem
+Gerät. Diese vier Fragen gibt es:
+
+- **Dieses Gerät war lange offline.** Die anderen haben das Änderungsprotokoll
+  inzwischen zusammengefasst. Mit **Fortfahren** holt Aperio den aktuellen Stand
+  und führt ihn mit dem zusammen, was du hier geändert hast.
+- **Der Datensatz ist jetzt verschlüsselt.** Ein anderes Gerät hat die
+  Verschlüsselung eingeschaltet oder die Passphrase geändert. Gib die Passphrase
+  ein, die für den Datensatz gilt.
+- **Die Verschlüsselung wurde auf einem anderen Gerät ausgeschaltet.** Aperio
+  schaltet sie nicht von sich aus ab: Danach liegt lesbar im Speicher, was dieses
+  Gerät synchronisiert.
+- **Im Sync-Speicher liegt ein anderer Datensatz.** Jemand hat die Synchronisation
+  auf einem anderen Gerät neu begonnen, oder das Konto führt jetzt zu einem anderen
+  Ordner oder Server. Mit **Zusammenführen …** sieht Aperio sich den Datensatz an
+  und fragt dann wie beim ersten Beitreten. Ist er verschlüsselt, gibst du vorher
+  seine Passphrase ein. Willst du nicht zusammenführen, wähle in den
+  Einstellungen ein anderes Konto oder **Trennen**.
+
+<Tabs syncKey="device">
+<TabItem label="Desktop" icon="laptop">
+
+Die Frage öffnet sich einmal von selbst, sobald kein anderer Dialog offen ist und
+du in kein Feld schreibst. Mit **Später** schließt du sie. Danach erreichst du sie über die Schaltfläche
+**Sync-Status** am Ende der Symbolleiste und ganz oben unter **Einstellungen →
+Synchronisation**.
+
+</TabItem>
+<TabItem label="iPhone & Android" icon="phone">
+
+Aperio fragt einmal in einem Fenster, sobald kein Formular offen ist. Braucht es
+eine Passphrase, führt die Antwort zu **Einstellungen → Synchronisierung**, wo
+das Feld dafür steht. Dort findest du die Frage auch, wenn du **Später** gewählt
+hast.
+
+</TabItem>
+<TabItem label="reMarkable" icon="pen">
+
+Die Frage steht unter **Menü → Einstellungen → Synchronisierung**.
+
+</TabItem>
+</Tabs>
+
+Solange eine dieser Fragen offen ist, lässt sich die Verschlüsselung auf diesem
+Gerät nicht umstellen.
+
+Lässt sich im Sync-Ordner eine **einzelne Datei nicht lesen**, hält das nichts auf.
+Aperio gleicht alles andere ab, versucht die Datei weiter und sagt in den
+Einstellungen der Synchronisation, von welchem Gerät sie stammt.
 
 ## Wie oft Aperio aktualisiert
 
@@ -264,7 +318,10 @@ Version synchronisiert hat, werden Geräte mit einer älteren Version um ein Upd
 gebeten, bevor sie wieder synchronisieren.
 
 Dieselbe Regel gilt jeden Tag: Eine Änderung, die spät ankommt, etwa offline
-geschrieben, gewinnt nicht gegen eine neuere. Das Löschen eines Eintrags
+geschrieben, gewinnt nicht gegen eine neuere. Bei Terminen, Aufgaben, Listen,
+Kalendern und Farben zählt dabei jedes Feld für sich: Benennst du einen Termin auf
+einem Gerät um, das seinen neuen Ort noch nicht kennt, gelten der neue Titel und
+der neue Ort. Das Löschen eines Eintrags
 gewinnt gegen eine gleichzeitige Bearbeitung auf einem anderen Gerät, damit
 beide Geräte gleich bleiben.
 
