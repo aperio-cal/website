@@ -65,7 +65,7 @@ concepts), adapted to the way VoiceOver and TalkBack work:
   as soon as their events are read – also while your accounts are being
   refreshed.
 - **Calendar weeks.** The week view's heading names the week, shown as
-  "Week 45 · November 2, 2026 – November 8, 2026" and spoken as "Week 45,
+  "Week 45: 11/02/2026 – 11/08/2026" and spoken as "Week 45,
   November 2 to 8, 2026" — also when you page to another week. The day view
   names the week when you page into another one: "Monday, November 9, 2026,
   Week 46". In the month view the first day of each week names it: "Monday,
@@ -260,9 +260,10 @@ and pick a size. VoiceOver reads each row as one sentence – title, day, time �
 rather than as separate fragments you have to swipe between.
 
 Widgets follow **Aperio's language**, not the phone's — so if you have set
-Aperio to German on an English phone, the widgets are German too. Clock format
-and date order stay the phone's regional settings, the way every other clock on
-the home screen behaves.
+Aperio to German on an English phone, the widgets are German too. They also write a
+date the way you [set it in Aperio](/guides/tutorial/01-installation/#date-format).
+The time follows the phone's regional settings, the way every other clock on the
+home screen behaves.
 
 The widget draws from a small snapshot the app keeps up to date, covering the
 next seven days. That snapshot is refreshed whenever the app runs and on each
