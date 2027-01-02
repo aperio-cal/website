@@ -206,7 +206,12 @@ Die **Einstellungen** findest du im **Menü**. Sie gelten auf allen deinen Gerä
   Unteraufgaben einander folgen, zwei oder drei Prioritäten und mehr. Unter **Pro
   Aufgabenliste** legst du einiges davon für eine einzelne Liste fest.
 - **Check-in:** die Punkte, mit denen du festhältst,
-  [wie ein Tag war](/de/guides/tutorial/06-views/#check-in-wie-ein-tag-war).
+  [wie ein Tag war](/de/guides/tutorial/06-views/#check-in-wie-ein-tag-war). Ein
+  Emoji dafür tippst du unter **Emoji auswählen** an, denn die Tastatur des Tablets
+  hat keine.
+
+Emojis zeigt Aperio auch in den Titeln von Terminen und Aufgaben: auf dem Paper Pro
+und dem Paper Pro Move in Farbe, auf den anderen Tablets als Umriss.
 
 Nur die **Zeitzone** gilt allein für dieses Tablet. Erinnerungen und Klänge
 stellst du weiter am Computer oder am Handy ein.

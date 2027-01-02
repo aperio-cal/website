@@ -199,6 +199,11 @@ You find the **Settings** in the **Menu**. They apply on all your devices:
   of it for a single list.
 - **Check-in:** the items you record
   [what a day was like](/guides/tutorial/06-views/#check-in-what-a-day-was-like) with.
+  Tap an emoji for one under **Choose an emoji**, as the keyboard of the tablet has
+  none.
+
+Aperio shows emojis in the titles of events and tasks as well: in color on the Paper Pro
+and the Paper Pro Move, as an outline on the other tablets.
 
 Only the **time zone** is for this tablet alone. Reminders and sounds you still set
 on the computer or the phone.
